@@ -2,18 +2,20 @@ using System.Collections.Immutable;
 
 namespace Nolan.Core.Rules;
 
-/// <summary>内存检查点保留余额及完整周期的计算起点。恢复时不重新发放初值。</summary>
+/// <summary>内存检查点保留余额、标志和增长周期起点。活动费用及外部输入由其所属模块另行保存。</summary>
 public sealed record RuleSnapshot
 {
     public long CurrentMinute { get; internal init; }
     public ImmutableDictionary<string, decimal> Balances { get; internal init; }
+    public ImmutableHashSet<string> Flags { get; internal init; }
     internal long InitialMinute { get; }
     internal ImmutableSortedDictionary<string, ResourceAccount> Accounts { get; }
 
-    internal RuleSnapshot(IEnumerable<ResourceAccount> accounts, long initialMinute)
+    internal RuleSnapshot(IEnumerable<ResourceAccount> accounts, long initialMinute, IEnumerable<string>? flags)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(initialMinute);
         CurrentMinute = InitialMinute = initialMinute;
+        Flags = RuleContext.IdSet(flags);
         ArgumentNullException.ThrowIfNull(accounts);
         var definitions = ImmutableSortedDictionary.CreateBuilder<string, ResourceAccount>(StringComparer.Ordinal);
         foreach (var account in accounts)

@@ -5,8 +5,8 @@ public sealed class RuleSession
 {
     private RuleSnapshot _state;
 
-    public RuleSession(IEnumerable<ResourceAccount> accounts, long initialMinute = 0)
-        : this(new RuleSnapshot(accounts, initialMinute)) { }
+    public RuleSession(IEnumerable<ResourceAccount> accounts, long initialMinute = 0, IEnumerable<string>? flags = null)
+        : this(new RuleSnapshot(accounts, initialMinute, flags)) { }
 
     private RuleSession(RuleSnapshot snapshot) => _state = snapshot;
 
@@ -15,6 +15,7 @@ public sealed class RuleSession
     public static RuleSession Restore(RuleSnapshot snapshot) =>
         new(snapshot ?? throw new ArgumentNullException(nameof(snapshot)));
 
+    /// <summary>预检整个批次。只查询显隐或门槛时可只填写 Requires。</summary>
     public RuleResult Check(RuleBatch batch, RuleContext? context = null) => Execute(batch, context, commit: false);
 
     public RuleResult Apply(RuleBatch batch, RuleContext? context = null) => Execute(batch, context, commit: true);
@@ -22,8 +23,15 @@ public sealed class RuleSession
     private RuleResult Execute(RuleBatch batch, RuleContext? context, bool commit)
     {
         ArgumentNullException.ThrowIfNull(batch);
-        if (batch.Costs.IsDefault)
-            throw new ArgumentException("Missing cost list.", nameof(batch));
+        if (batch.Costs.IsDefault || batch.Effects.IsDefault)
+            throw new ArgumentException("Missing cost or effect list.", nameof(batch));
+        if (batch.Requires is { } requirement)
+        {
+            var check = ConditionEvaluator.Evaluate(requirement, _state, context);
+            if (!check.Success)
+                return check;
+        }
+
         var ledger = new ResourceLedger(_state);
         var result = ledger.Configure(context);
         if (!result.Success)
@@ -38,8 +46,28 @@ public sealed class RuleSession
                 return result;
         }
 
+        var flags = _state.Flags;
+        foreach (var effect in batch.Effects)
+        {
+            if (string.IsNullOrWhiteSpace(effect?.Id))
+                return new(RuleFailure.InvalidEffect, effect?.Id);
+            switch (effect)
+            {
+                case Effect.ChangeResource change:
+                    result = ledger.Change(change.Id, change.Delta);
+                    if (!result.Success)
+                        return result;
+                    break;
+                case Effect.SetFlag flag:
+                    flags = flag.Value ? flags.Add(flag.Id) : flags.Remove(flag.Id);
+                    break;
+                default:
+                    return new(RuleFailure.InvalidEffect, effect.Id);
+            }
+        }
+
         if (commit)
-            _state = _state with { Balances = ledger.Balances.ToImmutable() };
+            _state = _state with { Balances = ledger.Balances.ToImmutable(), Flags = flags };
         return default;
     }
 

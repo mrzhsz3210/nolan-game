@@ -1,4 +1,6 @@
 using Nolan.Core.Rules;
+using static Nolan.Core.Rules.Condition;
+using static Nolan.Core.Rules.Effect;
 using static Nolan.Core.Rules.RuleFailure;
 using static Nolan.Core.Rules.SettlementOrder;
 
@@ -14,7 +16,18 @@ var cases = new (string Name, Action Test)[]
     ("effective growth and cap are separate inputs", Overrides),
     ("invalid costs and rates cannot credit an account", InvalidTerms),
     ("invalid initial data is rejected and inputs are detached", Inputs),
-    ("time extremes and arithmetic overflow are atomic", Extremes)
+    ("time extremes and arithmetic overflow are atomic", Extremes),
+    ("visibility and eligibility can be queried separately", Visibility),
+    ("thresholds never spend and at equality still pass", Thresholds),
+    ("all, any and not compose across condition types", Composition),
+    ("missing data cannot be inverted into permission", MissingInputs),
+    ("commit rechecks permission and current funds", Recheck),
+    ("costs precede ordered effects, including repeated targets", OrderedEffects),
+    ("late failure rolls back costs, flags and earlier effects", AtomicEffects),
+    ("external inputs and restored branches are independent", Branches),
+    ("restore a paid start between two maintenance dates", StartAndResume),
+    ("successful calls are not deduplicated here", Repeat),
+    ("malformed definitions are rejected", InvalidDefinitions)
 };
 
 int failed = 0;
@@ -246,7 +259,215 @@ static void Extremes()
     Reject(session, new() { Costs = [new("x", .001m)] }, NumericOverflow, "x");
 }
 
-static void Reject(RuleSession session, RuleBatch batch, RuleFailure failure, string id, RuleContext? context = null)
+static void Visibility()
+{
+    var session = new RuleSession([new("x", 3m)], flags: ["known"]);
+    var visible = new RuleBatch { Requires = new Flag("known") };
+    var action = new RuleBatch
+    {
+        Requires = new All([visible.Requires, new Permission("issue"), new ExternalState("open")]),
+        Costs = [new("x", 1m)],
+        Effects = [new SetFlag("known", false), new SetFlag("done", true)]
+    };
+    var before = session.Capture();
+    Ok(session.Check(visible));
+    Reject(session, action, PermissionDenied, "issue", new(states: new Dictionary<string, bool> { ["open"] = true }));
+    var context = new RuleContext(permissions: ["issue"], states: new Dictionary<string, bool> { ["open"] = true });
+    Ok(session.Check(action, context));
+    Equal(before, session.Capture());
+    Ok(session.Apply(action, context));
+    Equal(2m, session.Capture().Balances["x"]);
+    Equal("done", session.Capture().Flags.Single());
+    Reject(session, visible, FlagMissing, "known");
+}
+
+static void Thresholds()
+{
+    var session = new RuleSession([new("limit", 2.25m), new("wallet", 2.25m)]);
+    var threshold = new RuleBatch { Requires = new AtLeast("limit", 2.25m) };
+    Ok(session.Check(threshold));
+    Ok(session.Apply(threshold));
+    Reject(session, new() { Requires = new AtLeast("limit", 2.251m) }, BelowThreshold, "limit");
+    Ok(session.Apply(threshold with { Costs = [new("wallet", 2.25m)] }));
+    Equal(2.25m, session.Capture().Balances["limit"]);
+    Equal(0m, session.Capture().Balances["wallet"]);
+}
+
+static void Composition()
+{
+    var session = new RuleSession([new("x", .5m)], flags: ["a"]);
+    var context = new RuleContext(states: new Dictionary<string, bool> { ["closed"] = false });
+    var group = new All([new Not(new ExternalState("closed")), new Flag("a"),
+        new Any([new Permission("special"), new AtLeast("x", .5m)])]);
+    Ok(session.Check(new() { Requires = group }, context));
+    Reject(session, new() { Requires = new Not(new Flag("a")) }, NegatedConditionMet, "a");
+    Reject(session, new() { Requires = new ExternalState("closed") }, StateInactive, "closed", context);
+    Reject(session, new() { Requires = new Any([new Flag("b"), new AtLeast("x", 1m)]) }, NoAlternative, null);
+    Ok(session.Check(new() { Requires = new All([]) }));
+    Reject(session, new() { Requires = new Any([]) }, NoAlternative, null);
+}
+
+static void MissingInputs()
+{
+    var session = new RuleSession([], flags: ["known"]);
+    Reject(session, new() { Requires = new Not(new AtLeast("missing", 0m)) }, UnknownAccount, "missing");
+    Reject(session, new() { Requires = new Not(new ExternalState("unknown")) }, UnknownState, "unknown");
+    Reject(session, new() { Requires = new Any([new Flag("known"), new AtLeast("bad", 0m)]) }, UnknownAccount, "bad");
+    Reject(session, new() { Requires = new Not(new All([new Flag("absent"), new ExternalState("bad")])) },
+        UnknownState, "bad");
+}
+
+static void Recheck()
+{
+    var session = new RuleSession([new("x", 2m)]);
+    var allowed = new RuleContext(permissions: ["work"]);
+    var batch = new RuleBatch { Requires = new Permission("work"), Costs = [new("x", 2m)] };
+    Ok(session.Check(batch, allowed));
+    Reject(session, batch, PermissionDenied, "work");
+    Ok(session.Apply(new() { Costs = [new("x", .25m)] }));
+    Reject(session, batch, InsufficientBalance, "x", allowed);
+}
+
+static void OrderedEffects()
+{
+    var session = new RuleSession([new("x", 2m, Cap: 2m)]);
+    var batch = new RuleBatch
+    {
+        Requires = new AtLeast("x", 2m),
+        Costs = [new("x", 1m)],
+        Effects = [new ChangeResource("x", 4m), new SetFlag("a", true),
+            new ChangeResource("x", -.75m), new SetFlag("a", false)]
+    };
+    var before = session.Capture();
+    var context = new RuleContext(resources: [new("x", Cap: 3m)]);
+    Ok(session.Check(batch, context));
+    Equal(before, session.Capture());
+    Ok(session.Apply(batch, context));
+    Equal(2.25m, session.Capture().Balances["x"]);
+    Equal(0, session.Capture().Flags.Count);
+    Reject(session, new() { Costs = [new("x", 3m)], Effects = [new ChangeResource("x", 1m)] },
+        InsufficientBalance, "x");
+}
+
+static void AtomicEffects()
+{
+    var session = new RuleSession([new("cash", 3m), new("x", 0m), new("y", decimal.MaxValue)], flags: ["old"]);
+    foreach (var (delta, failure) in new[]
+    {
+        (new ChangeResource("x", -1.01m), InsufficientBalance),
+        (new ChangeResource("y", 1m), NumericOverflow),
+        (new ChangeResource("missing", 1m), UnknownAccount)
+    })
+    {
+        var batch = new RuleBatch
+        {
+            Costs = [new("cash", 3m)],
+            Effects = [new SetFlag("old", false), new SetFlag("new", true), new ChangeResource("x", 1m),
+                delta, new ChangeResource("x", 1m)]
+        };
+        Reject(session, batch, failure, delta.Id);
+    }
+}
+
+static void Branches()
+{
+    string[] flags = ["before"];
+    string[] permissions = ["start"];
+    var states = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase) { ["ready"] = true };
+    var context = new RuleContext(permissions: permissions, states: states);
+    var session = new RuleSession([new("x", 2m, Growth: .25m, PeriodMinutes: 3)], flags: flags);
+    flags[0] = permissions[0] = "mutated";
+    states.Clear();
+    Ok(session.AdvanceTo(2));
+    var before = session.Capture();
+    var branch = RuleSession.Restore(before);
+    var batch = new RuleBatch
+    {
+        Requires = new All([new Flag("before"), new Permission("start"), new ExternalState("ready")]),
+        Costs = [new("x", .75m)],
+        Effects = [new SetFlag("before", false), new SetFlag("after", true)]
+    };
+    Reject(session, new() { Requires = new ExternalState("READY") }, UnknownState, "READY", context);
+    Ok(session.Apply(batch, context));
+    Ok(session.AdvanceTo(3));
+    Equal(1.5m, session.Capture().Balances["x"]);
+    Equal("after", session.Capture().Flags.Single());
+    Ok(branch.Check(batch, context));
+    Ok(branch.AdvanceTo(6));
+    Equal(2.5m, branch.Capture().Balances["x"]);
+    Equal("before", branch.Capture().Flags.Single());
+    Equal(2m, before.Balances["x"]);
+    Equal("before", before.Flags.Single());
+    var replay = RuleSession.Restore(before);
+    Ok(replay.Apply(batch, context));
+    Ok(replay.AdvanceTo(3));
+    Equal(session.Capture().Balances["x"], replay.Capture().Balances["x"]);
+    Equal(true, session.Capture().Flags.SetEquals(replay.Capture().Flags));
+}
+
+static void StartAndResume()
+{
+    var session = new RuleSession([
+        new("points", 1m, Cap: 1m, Growth: .1m, PeriodMinutes: 4),
+        new("limit", 2m), new("cash", 2m)], initialMinute: 3);
+    Ok(session.AdvanceTo(5));
+    var context = new RuleContext(resources: [new("points", Growth: .25m)], permissions: ["run"]);
+    var job = new RuleBatch
+    {
+        Requires = new All([new Permission("run"), new AtLeast("limit", 2m), new Not(new Flag("busy"))]),
+        Costs = [new("points", Upfront: .5m, Upkeep: .5m, PeriodMinutes: 3), new("cash", 2m)],
+        Effects = [new SetFlag("busy", true)]
+    };
+    Ok(session.Check(job, context));
+    Ok(session.Apply(job, context));
+
+    // The instance owner retains the fee and its original start alongside the rules checkpoint.
+    ActiveCost[] active = [new(job.Costs[0], session.Capture().CurrentMinute)];
+    Ok(session.AdvanceTo(10, active, GrowthFirst, context));
+    var saved = session.Capture();
+    Equal(.25m, saved.Balances["points"]);
+    Equal(0m, saved.Balances["cash"]);
+    Equal(2m, saved.Balances["limit"]);
+    var resumed = RuleSession.Restore(saved);
+    Equal(new RuleResult(InsufficientBalance, "points", 14), resumed.AdvanceTo(15, active, GrowthFirst, context));
+    Equal(saved, resumed.Capture());
+    Ok(resumed.AdvanceTo(11, active, GrowthFirst, context));
+    Equal(0m, resumed.Capture().Balances["points"]);
+    Equal(true, resumed.Capture().Flags.Contains("busy"));
+
+    Ok(session.Apply(new() { Effects = [new SetFlag("busy", false)] }));
+    Ok(session.AdvanceTo(15, context));
+    Equal(.75m, session.Capture().Balances["points"]);
+    Equal(true, resumed.Capture().Flags.Contains("busy"));
+}
+
+static void Repeat()
+{
+    var session = new RuleSession([new("x", 1m)]);
+    var job = new RuleBatch { Costs = [new("x", .5m)], Effects = [new SetFlag("running", true)] };
+    Ok(session.Apply(job));
+    Ok(session.Apply(job));
+    Equal(0m, session.Capture().Balances["x"]);
+    Equal("running", session.Capture().Flags.Single());
+}
+
+static void InvalidDefinitions()
+{
+    var session = new RuleSession([new("x", 1m)]);
+    Invalid(() => new RuleSession([], flags: [" "]));
+    Invalid(() => new RuleContext(permissions: [""]));
+    Invalid(() => new RuleContext(states: new Dictionary<string, bool> { [" "] = true }));
+    Invalid(() => session.Check(new() { Effects = default }));
+    Invalid(() => session.Apply(new() { Costs = default }));
+    Reject(session, new() { Requires = new Not(new Flag(" ")) }, InvalidCondition, " ");
+    Reject(session, new() { Requires = new All(default) }, InvalidCondition, null);
+    Reject(session, new() { Requires = new Not(null!) }, InvalidCondition, null);
+    Reject(session, new() { Requires = new AtLeast("x", -.1m) }, InvalidCondition, "x");
+    Reject(session, new() { Costs = [new("x", 1m)], Effects = [new SetFlag("", true)] }, InvalidEffect, "");
+    Reject(session, new() { Effects = [null!] }, InvalidEffect, null);
+}
+
+static void Reject(RuleSession session, RuleBatch batch, RuleFailure failure, string? id, RuleContext? context = null)
 {
     var before = session.Capture();
     var expected = new RuleResult(failure, id);
