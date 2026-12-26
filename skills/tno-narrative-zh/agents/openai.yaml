@@ -1,0 +1,4 @@
+interface:
+  display_name: "道阻且长 · TNO 中文剧情文案"
+  short_description: "从主菜单、人物和国情写到事件与尾声，按诺岚策划校对五人声音和分支"
+  default_prompt: "请用 $tno-narrative-zh 核对当前项目资料，按指定人物、时点与文体写一份原创中文候选稿，先给玩家看到的文字。"
