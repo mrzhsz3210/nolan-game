@@ -1,4 +1,4 @@
-# Windows bootstrap checks. No gameplay is exercised here.
+# Independent .NET checks, then optional Godot and Windows export checks.
 [CmdletBinding()]
 param(
     [switch]$CoreOnly,
@@ -7,6 +7,8 @@ param(
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+# Inspect native exit codes explicitly, including under PowerShell 7.
+$PSNativeCommandUseErrorActionPreference = $false
 if ($CoreOnly -and $Export) { throw 'Choose either -CoreOnly or -Export.' }
 $root = Split-Path -Parent $PSScriptRoot
 $game = Join-Path $root 'game'
@@ -76,6 +78,14 @@ try {
     $report = & $dotnet (Join-Path $consoleDir 'Nolan.Console.dll')
     if ($LASTEXITCODE -ne 0 -or -not ($report -match '^NOLAN_CONSOLE_OK')) { throw 'Standalone smoke check failed.' }
     $report | Write-Host
+    foreach ($suite in 'Nolan.Timeline.Tests', 'Nolan.Narrative.Tests', 'Nolan.Assembly.Tests', 'Nolan.Integration.Tests') {
+        Write-Host "Running $suite"
+        & $dotnet (Join-Path $root "tests\$suite\bin\Release\net10.0\$suite.dll")
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "FAIL $suite exited with $LASTEXITCODE"
+            exit $LASTEXITCODE
+        }
+    }
     Write-Host 'PASS independent .NET'
     if ($CoreOnly) { return }
 

@@ -5,4 +5,10 @@
     <Project Path="src/Nolan.Persistence/Nolan.Persistence.csproj" />
     <Project Path="src/Nolan.Console/Nolan.Console.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Nolan.Timeline.Tests/Nolan.Timeline.Tests.csproj" />
+    <Project Path="tests/Nolan.Narrative.Tests/Nolan.Narrative.Tests.csproj" />
+    <Project Path="tests/Nolan.Assembly.Tests/Nolan.Assembly.Tests.csproj" />
+    <Project Path="tests/Nolan.Integration.Tests/Nolan.Integration.Tests.csproj" />
+  </Folder>
 </Solution>

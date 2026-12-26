@@ -2,7 +2,7 @@
 
 一款面向 Windows PC 的本地单机游戏。这里维护程序、工程规范和可复现的构建检查。世界观原稿与本机策划案另行保管。
 
-**当前里程碑为工程初始化。** 两个入口分别从控制台和 Godot 空场景加载同一组 C# 程序集。模拟规则、可玩内容、存读档、正式界面和内容编辑器都尚未实现。
+**当前可在控制台验证独立模拟核心。** 分钟事件队列与叙事选择已联动，支持角色材料查询和内存快照恢复。议会名册与出席门槛可独立检查。Godot 仍是加载程序集的空场景。尚无磁盘存读档、正式内容或可玩界面。
 
 ## 先运行哪一部分
 
@@ -13,14 +13,17 @@
 | 用 IDE 调试引擎端 C# | [game/Nolan.Game.sln](game/Nolan.Game.sln) | 同上 |
 | 自动检查及 Windows x64 导出 | [tools/Verify.ps1](tools/Verify.ps1) | 前两项环境、Windows、匹配的 .NET 导出模板 |
 
-从仓库根目录执行下列两条命令即可检查独立程序。控制台应当依次报告三个程序集已加载，最后输出 `NOLAN_CONSOLE_OK`。
+从仓库根目录构建。无参运行检查三个程序集并输出 `NOLAN_CONSOLE_OK`，加 `--demo` 运行非交互式中文演示。
 
 ```sh
 dotnet build Nolan.slnx -c Release
 dotnet run --project src/Nolan.Console -c Release --no-build
+dotnet run --project src/Nolan.Console -c Release --no-build -- --demo
 ```
 
-需要验证完整链路时，按[构建与验证](docs/构建与验证.md)配置编辑器路径，然后运行 `./tools/Verify.ps1 -Export`。构建产物和诊断日志留在本地。
+演示使用合成数据。外地报贩不在印刷所，玩家代夜班编辑决定印数。调试输出可比较两条分支，报贩收件后只看到《发货单》。最后单独核对议会出席人数。
+
+Windows 下运行 `./tools/Verify.ps1 -CoreOnly` 可一次完成构建、加载检查和四套测试。需要验证完整链路时，按[构建与验证](docs/构建与验证.md)配置编辑器路径，然后运行 `./tools/Verify.ps1 -Export`。构建产物和诊断日志留在本地。
 
 ## 从哪里读起
 

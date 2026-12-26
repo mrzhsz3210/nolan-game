@@ -1,6 +1,12 @@
-// Smoke check only. The simulation and content are not implemented yet.
 using System.Reflection;
 using System.Runtime.InteropServices;
+
+if (args is ["--demo"])
+{
+    Console.OutputEncoding = System.Text.Encoding.UTF8;
+    Demo.Run();
+    return;
+}
 
 foreach (string name in new[] { "Nolan.Core", "Nolan.Content", "Nolan.Persistence" })
 {
