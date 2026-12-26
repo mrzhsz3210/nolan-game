@@ -9,7 +9,21 @@ internal static partial class Program
             OrdinaryRatesAddBeforeLimits,
             FlatAndStagedFactors,
             ExplainContributionsInStableOrder,
-            RejectInvalidModifiersAndOverflow
+            RejectInvalidModifiersAndOverflow,
+            SeparateBillsFallBackAndExpire,
+            RefreshUpdatesOnlyThisSource,
+            SuppressionDoesNotStopTime,
+            RepeatedAndOverlappingSuppression,
+            StageJumpAndIndependentBranches,
+            PermanentFlagsPrehistoryAndPublicSources,
+            AdditiveAndConfiguredMerge,
+            ReplaceAllOldSourcesWithoutResurrection,
+            PriorityAndSimultaneousConflicts,
+            MutualConflictsAndSuppressionChain,
+            ExplicitStageChangeCancelsOldPlan,
+            WeightedFactorsAndPrivateFlags,
+            ManySourcesMatchMinuteReplayAcrossRestores,
+            InvalidDefinitionsGrantsAndFailedBatchAreAtomic
         ];
 
         int failed = 0;
