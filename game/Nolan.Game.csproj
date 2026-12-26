@@ -1,0 +1,11 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../src/Nolan.Core/Nolan.Core.csproj" />
+    <ProjectReference Include="../src/Nolan.Content/Nolan.Content.csproj" />
+    <ProjectReference Include="../src/Nolan.Persistence/Nolan.Persistence.csproj" />
+  </ItemGroup>
+</Project>

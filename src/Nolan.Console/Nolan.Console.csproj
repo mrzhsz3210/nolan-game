@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Nolan.Core/Nolan.Core.csproj" />
+    <ProjectReference Include="../Nolan.Content/Nolan.Content.csproj" />
+    <ProjectReference Include="../Nolan.Persistence/Nolan.Persistence.csproj" />
+  </ItemGroup>
+</Project>

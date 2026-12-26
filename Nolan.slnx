@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Nolan.Core/Nolan.Core.csproj" />
+    <Project Path="src/Nolan.Content/Nolan.Content.csproj" />
+    <Project Path="src/Nolan.Persistence/Nolan.Persistence.csproj" />
+    <Project Path="src/Nolan.Console/Nolan.Console.csproj" />
+  </Folder>
+</Solution>

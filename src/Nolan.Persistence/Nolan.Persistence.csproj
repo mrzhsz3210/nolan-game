@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Nolan.Core/Nolan.Core.csproj" />
+  </ItemGroup>
+</Project>
