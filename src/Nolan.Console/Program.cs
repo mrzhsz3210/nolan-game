@@ -1,10 +1,15 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 
-if (args is ["--demo"])
+if (args is ["--demo" or "--granary"])
 {
     Console.OutputEncoding = System.Text.Encoding.UTF8;
-    Demo.Run();
+    if (args[0] == "--demo")
+    {
+        Demo.Run();
+        Console.WriteLine();
+    }
+    GranaryDemo.Run();
     return;
 }
 

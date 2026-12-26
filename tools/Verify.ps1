@@ -78,7 +78,12 @@ try {
     $report = & $dotnet (Join-Path $consoleDir 'Nolan.Console.dll')
     if ($LASTEXITCODE -ne 0 -or -not ($report -match '^NOLAN_CONSOLE_OK')) { throw 'Standalone smoke check failed.' }
     $report | Write-Host
-    foreach ($suite in 'Nolan.Timeline.Tests', 'Nolan.Narrative.Tests', 'Nolan.Assembly.Tests', 'Nolan.Integration.Tests') {
+    $suites = @(
+        'Nolan.Timeline.Tests', 'Nolan.Narrative.Tests', 'Nolan.Assembly.Tests', 'Nolan.Integration.Tests',
+        'Nolan.Rules.Tests', 'Nolan.Statuses.Tests', 'Nolan.Chance.Tests', 'Nolan.Decisions.Tests',
+        'Nolan.Operations.Tests'
+    )
+    foreach ($suite in $suites) {
         Write-Host "Running $suite"
         & $dotnet (Join-Path $root "tests\$suite\bin\Release\net10.0\$suite.dll")
         if ($LASTEXITCODE -ne 0) {

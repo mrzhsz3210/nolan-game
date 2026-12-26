@@ -10,5 +10,10 @@
     <Project Path="tests/Nolan.Narrative.Tests/Nolan.Narrative.Tests.csproj" />
     <Project Path="tests/Nolan.Assembly.Tests/Nolan.Assembly.Tests.csproj" />
     <Project Path="tests/Nolan.Integration.Tests/Nolan.Integration.Tests.csproj" />
+    <Project Path="tests/Nolan.Rules.Tests/Nolan.Rules.Tests.csproj" />
+    <Project Path="tests/Nolan.Statuses.Tests/Nolan.Statuses.Tests.csproj" />
+    <Project Path="tests/Nolan.Chance.Tests/Nolan.Chance.Tests.csproj" />
+    <Project Path="tests/Nolan.Decisions.Tests/Nolan.Decisions.Tests.csproj" />
+    <Project Path="tests/Nolan.Operations.Tests/Nolan.Operations.Tests.csproj" />
   </Folder>
 </Solution>
