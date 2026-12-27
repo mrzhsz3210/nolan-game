@@ -5,6 +5,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../tests/Godot/GranaryTraversal.cs" Link="Checks/GranaryTraversal.cs" />
+    <Compile Include="../tests/Godot/WinterPrintProof.cs" Link="Checks/WinterPrintProof.cs" />
+    <Compile Include="../tests/Godot/WinterTraversal.cs" Link="Checks/WinterTraversal.cs" />
     <ProjectReference Include="../src/Nolan.Core/Nolan.Core.csproj" />
     <ProjectReference Include="../src/Nolan.Content/Nolan.Content.csproj" />
     <ProjectReference Include="../src/Nolan.Persistence/Nolan.Persistence.csproj" />

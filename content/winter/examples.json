@@ -1,0 +1,129 @@
+[
+  {
+    "Name": "基准",
+    "Picks": {}
+  },
+  {
+    "Name": "改为对账",
+    "Picks": {
+      "probe": "books"
+    }
+  },
+  {
+    "Name": "对账并连续誊写",
+    "Picks": {
+      "probe": "books",
+      "copies": "repeat"
+    }
+  },
+  {
+    "Name": "只用原件",
+    "Picks": {
+      "copies": "none"
+    }
+  },
+  {
+    "Name": "不催办",
+    "Picks": {
+      "expedite": "no"
+    }
+  },
+  {
+    "Name": "先留核册组",
+    "Picks": {
+      "plan": "ledger"
+    }
+  },
+  {
+    "Name": "仅保留原册",
+    "Picks": {
+      "response": "hold"
+    }
+  },
+  {
+    "Name": "等煤",
+    "Picks": {
+      "coal": "wait"
+    }
+  },
+  {
+    "Name": "等煤并绕行",
+    "Picks": {
+      "coal": "wait",
+      "route": "reroute"
+    }
+  },
+  {
+    "Name": "等煤且不扩建",
+    "Picks": {
+      "coal": "wait",
+      "yard": "skip"
+    }
+  },
+  {
+    "Name": "等煤，改研究余热",
+    "Picks": {
+      "coal": "wait",
+      "study": "heat"
+    }
+  },
+  {
+    "Name": "先办预算，十二月签准",
+    "Picks": {
+      "agenda": "budget"
+    }
+  },
+  {
+    "Name": "退回一次，十二月签准",
+    "Picks": {
+      "seal": "return"
+    }
+  },
+  {
+    "Name": "二次退回",
+    "Picks": {
+      "seal": "return",
+      "reviewSeal": "return"
+    }
+  },
+  {
+    "Name": "决胜反对",
+    "Picks": {
+      "vote": "no"
+    }
+  },
+  {
+    "Name": "全托管，改走急递",
+    "Picks": {
+      "travel": "rush"
+    }
+  },
+  {
+    "Name": "全面管理，常递",
+    "Picks": {
+      "bank": "full"
+    }
+  },
+  {
+    "Name": "全面管理，急递不借",
+    "Picks": {
+      "bank": "full",
+      "travel": "rush"
+    }
+  },
+  {
+    "Name": "全面管理，急递加授信",
+    "Picks": {
+      "bank": "full",
+      "travel": "loan"
+    }
+  },
+  {
+    "Name": "全面管理，急递不借，只对账",
+    "Picks": {
+      "bank": "full",
+      "travel": "rush",
+      "probe": "books"
+    }
+  }
+]

@@ -23,6 +23,7 @@ function Invoke-NolanGodot {
         [string]$Directory,
         [string[]]$Options,
         [switch]$Scene,
+        [switch]$Winter,
         [int]$Timeout = 120
     )
     $log = Join-Path $checks "$Name.log"
@@ -61,6 +62,16 @@ function Invoke-NolanGodot {
             }
         }
     }
+    if ($Winter) {
+        foreach ($marker in 'NOLAN_WINTER_READY','PASS winter artwork','PASS winter imperial','PASS winter all five',
+            'PASS winter alternate route','PASS winter rival and oath','PASS winter 20 live ledgers','PASS winter chapter index','PASS winter hearing and cabinet','PASS winter economy 20 comparisons','PASS winter politics 16 comparisons',
+            'PASS winter office 25 comparisons','PASS winter fork and comparisons',
+            'PASS winter recover damaged resume','NOLAN_WINTER_PLAYTHROUGH_OK') {
+            if (-not (Select-String -LiteralPath $log -Pattern $marker -SimpleMatch -Quiet)) {
+                throw "$Name is missing '$marker'. See $log"
+            }
+        }
+    }
     Write-Host "PASS $Name"
 }
 
@@ -82,7 +93,8 @@ try {
     $suites = @(
         'Nolan.Timeline.Tests', 'Nolan.Narrative.Tests', 'Nolan.Assembly.Tests', 'Nolan.Integration.Tests',
         'Nolan.Rules.Tests', 'Nolan.Statuses.Tests', 'Nolan.Chance.Tests', 'Nolan.Decisions.Tests',
-        'Nolan.Operations.Tests', 'Nolan.Finance.Tests'
+        'Nolan.Operations.Tests', 'Nolan.Finance.Tests',
+        'Nolan.WinterPolitics.Tests', 'Nolan.WinterOffice.Tests', 'Nolan.WinterEconomy.Tests', 'Nolan.Winter.Tests'
     )
     foreach ($suite in $suites) {
         Write-Host "Running $suite"
@@ -92,6 +104,8 @@ try {
             exit $LASTEXITCODE
         }
     }
+    & $dotnet (Join-Path $root 'tests\Nolan.Winter.Tests\bin\Release\net10.0\Nolan.Winter.Tests.dll') --study --check
+    if ($LASTEXITCODE -ne 0) { throw 'Winter comparison failed. Inspect the generated ledger.' }
     & $dotnet run --project 'tests/Nolan.GranaryClient.Tests' -c Release
     if ($LASTEXITCODE -ne 0) { throw 'Granary client adapter checks failed.' }
     Write-Host 'PASS independent .NET'
@@ -114,6 +128,8 @@ try {
     Invoke-NolanGodot -Name 'import' -Binary $Godot -Directory $game -Options ($editorArgs + @('--import'))
     $playthrough = @('--fixed-fps', '30', '--', '--check-granary')
     Invoke-NolanGodot -Name 'scene' -Binary $Godot -Directory $game -Options ($projectArgs + $playthrough) -Scene
+    $winterArgs = @('--fixed-fps', '30', '--', '--check-winter')
+    Invoke-NolanGodot -Name 'winter-scene' -Binary $Godot -Directory $game -Options ($projectArgs + $winterArgs) -Winter -Timeout 240
     if ($Export) {
         $null = New-Item -ItemType Directory -Path $windows -Force
         $exe = Join-Path $windows 'Nolan.exe'
@@ -123,6 +139,7 @@ try {
         $pck = Get-Item -LiteralPath (Join-Path $windows 'Nolan.pck')
         if ($pck.Length -eq 0 -or $pck.LastWriteTimeUtc -lt $begin.AddSeconds(-2)) { throw 'No fresh resource pack.' }
         Invoke-NolanGodot -Name 'standalone' -Binary $exe -Directory $windows -Options $playthrough -Scene
+        Invoke-NolanGodot -Name 'winter-standalone' -Binary $exe -Directory $windows -Options $winterArgs -Winter -Timeout 240
         Write-Host "Windows x64 export at $windows"
     }
     Write-Host "Logs at $checks"

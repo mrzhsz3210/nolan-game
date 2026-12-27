@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="../Nolan.Core/Nolan.Core.csproj" />
+    <EmbeddedResource Include="../../content/winter/examples.json" LogicalName="Winter.Examples.json" />
+    <EmbeddedResource Include="../../content/winter/field-guide.json" LogicalName="Winter.Index.json" />
+    <EmbeddedResource Include="../../content/winter/white-elm.json" LogicalName="Winter.Elm.json" />
   </ItemGroup>
 </Project>

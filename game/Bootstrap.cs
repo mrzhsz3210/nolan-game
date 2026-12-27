@@ -31,7 +31,17 @@ public partial class Bootstrap : Control
             GD.Print($"Loaded {Assembly.Load(name).GetName().Name}");
 
         bool checking = OS.GetCmdlineUserArgs().Contains("--check-granary");
-        ConfigureWindow(GetWindow(), checking);
+        bool winter = !checking && !OS.GetCmdlineUserArgs().Contains("--granary");
+        ConfigureWindow(GetWindow(), checking || OS.GetCmdlineUserArgs().Contains("--check-winter"));
+        if (winter)
+        {
+            SetProcess(false);
+            SetProcessInput(false);
+            GetWindow().Title = "道阻且长  ·  白榆冬赈";
+            var slice = new Winter.WinterGame { Name = "WinterPlay" };
+            this.Put(slice).Fill();
+            return;
+        }
         Theme = _ui.Theme();
         var desk = this.Put(new Control { Name = "Desk" }).Fill();
         _dialogs = new Dialogs(this, desk, _ui);

@@ -16,5 +16,9 @@
     <Project Path="tests/Nolan.Decisions.Tests/Nolan.Decisions.Tests.csproj" />
     <Project Path="tests/Nolan.Operations.Tests/Nolan.Operations.Tests.csproj" />
     <Project Path="tests/Nolan.Finance.Tests/Nolan.Finance.Tests.csproj" />
+    <Project Path="tests/Nolan.WinterPolitics.Tests/Nolan.WinterPolitics.Tests.csproj" />
+    <Project Path="tests/Nolan.WinterOffice.Tests/Nolan.WinterOffice.Tests.csproj" />
+    <Project Path="tests/Nolan.WinterEconomy.Tests/Nolan.WinterEconomy.Tests.csproj" />
+    <Project Path="tests/Nolan.Winter.Tests/Nolan.Winter.Tests.csproj" />
   </Folder>
 </Solution>
