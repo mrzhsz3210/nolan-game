@@ -9,6 +9,15 @@ static void Check(bool ok, [CallerArgumentExpression(nameof(ok))] string? what =
         throw new InvalidOperationException(what);
 }
 
+Check(GranaryCalendar.At(0) is { Month: "1028 年 1 月", MonthProgress: 0 });
+Check(GranaryCalendar.At(31 * Day - 1).MonthProgress is > 0.999 and < 1);
+Check(GranaryCalendar.At(31 * Day) is { Month: "1028 年 2 月", MonthProgress: 0 });
+Check(GranaryCalendar.At(59 * Day).DocumentDate == "1028 年 2 月 29 日");
+Check(GranaryCalendar.At(60 * Day) is { Month: "1028 年 3 月", MonthProgress: 0 });
+Check(GranaryCalendar.At(366 * Day) is { Month: "1029 年 1 月", MonthProgress: 0 });
+Check(GranaryCalendar.At((366 + 59) * Day).DocumentDate == "1029 年 3 月 1 日");
+Console.WriteLine("PASS demo month boundaries / leap year");
+
 foreach (var first in new[] { Entry.City, Entry.Overview })
 {
     var game = new GranaryClient();

@@ -7,16 +7,17 @@ namespace Nolan.Game.Granary;
 /// <summary>白榆平原示意图。邻城只是地标，只有白榆是可选目标。</summary>
 internal sealed class RegionMap
 {
-    private const float X = .49f, Y = .473f;
+    private const float X = .5f, Y = .46f;
     private readonly Ui _ui;
+    public MapCamera Camera { get; }
 
-    public RegionMap(Control host, Ui ui, Action openCity)
+    public RegionMap(Control host, Ui ui, Action openCity, bool checking)
     {
         _ui = ui;
         host.ClipContents = true;
-        host.Put(new InkDrawing(Terrain)).Fill();
+        var terrain = host.Put(new InkDrawing(Terrain) { Name = "Terrain" }).Fill();
         var pin = ui.Button(host, "WhiteElm", "", "白榆  ·  查看城市信息与建设决议", openCity)
-            .At(-80, -69, 160, 156, X, Y);
+            .At(0, 0, 160, 156);
         foreach (var state in new[] { "normal", "pressed", "hover", "focus" })
             pin.AddThemeStyleboxOverride(state, new StyleBoxEmpty());
         var marker = pin.Put(new InkDrawing(d => Marker(d, pin.IsHovered() || pin.HasFocus()))).Fill();
@@ -24,6 +25,8 @@ internal sealed class RegionMap
         pin.MouseExited += marker.QueueRedraw;
         pin.FocusEntered += marker.QueueRedraw;
         pin.FocusExited += marker.QueueRedraw;
+        Camera = new MapCamera(host, terrain, pin, new(X, Y), checking);
+        host.Put(new InkDrawing(Frame)).Fill();
     }
 
     private void Terrain(InkDrawing d)
@@ -67,8 +70,8 @@ internal sealed class RegionMap
         for (int y = 0; y < h; y += 96)
             d.DrawLine(new(0, y), new(w, y), new Color("aabbaa1c"));
 
-        var river = Curve(P(-.1f, .19f), P(.1f, .25f), P(.21f, .23f), P(.39f, .3f),
-            P(.54f, .24f), P(.69f, .227f), P(.85f, .37f), P(.93f, .36f), P(1.1f, .44f));
+        var river = Curve(P(-.1f, .19f), P(.1f, .3f), P(.21f, .29f), P(.39f, .33f),
+            P(.54f, .28f), P(.66f, .30f), P(.8f, .395f), P(.93f, .36f), P(1.1f, .44f));
         d.Stroke(new Color("6c9693"), 21, river);
         d.Stroke(new Color("153545"), 19, river);
         d.Stroke(new Color("21516a"), 16, river);
@@ -76,11 +79,11 @@ internal sealed class RegionMap
         for (var i = 2; i < river.Length; i += 3)
             d.DrawLine(river[i - 1], river[i], new Color("87b1c4aa"), 1, true);
 
-        var west = P(.158f, .49f);
+        var west = P(.2f, .49f);
         var city = P(X, Y);
-        var south = P(.345f, .71f);
-        var east = P(.85f, .37f);
-        var capital = P(.69f, .183f);
+        var south = P(.36f, .69f);
+        var east = P(.8f, .395f);
+        var capital = P(.62f, .235f);
         void Road(params Vector2[] p)
         {
             var line = Curve(p);
@@ -91,7 +94,7 @@ internal sealed class RegionMap
         Road(west, P(.23f, .63f), south, P(.4f, .875f), P(.43f, 1.1f));
         Road(south, P(.5f, .64f), P(.64f, .593f), east);
         Road(P(.53f, -.1f), capital, P(.8f, .1f), P(.85f, -.1f));
-        var rail = Curve(P(.16f, 1.1f), south, city, P(.61f, .33f), capital, P(.688f, -.1f));
+        var rail = Curve(P(.16f, 1.1f), south, city, P(.58f, .33f), capital, P(.63f, -.1f));
         d.Stroke(Ink, 7, rail);
         d.Stroke(new Color("ccb587"), 3, rail);
         for (var i = 1; i < rail.Length; ++i)
@@ -116,7 +119,13 @@ internal sealed class RegionMap
         Town(south, "科恩费尔德");
         Town(east, "魏登哈芬");
         Town(capital, "洛维恩", true);
-        d.Caption(_ui.Body, P(.335f, .237f), "瓦 尔 道 河", 16, new Color("b4d5dc"), 4);
+        d.Caption(_ui.Body, P(.335f, .277f), "瓦 尔 道 河", 16, new Color("b4d5dc"), 4);
+    }
+
+    private void Frame(InkDrawing d)
+    {
+        var w = d.Size.X;
+        var h = d.Size.Y;
         for (var i = 0; i < 34; i++)
             d.DrawRect(new Rect2(i * 2, i * 2, w - i * 4, h - i * 4), new Color(Ink, .03f), false, 2);
         d.DrawRect(new Rect2(18, 18, 193, 70), new Color(Ink, .84f));

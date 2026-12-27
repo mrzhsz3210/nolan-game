@@ -9,10 +9,8 @@ namespace Nolan.Game.Granary;
 internal static class GranaryText
 {
     public static string Number(decimal? value) => value?.ToString("#,0.##", CultureInfo.InvariantCulture) ?? "未知";
-    public static string Date(long minute) => $"第 {minute / Day} 日";
-    public static string Time(long minute) => $"{minute % Day / 60:00}:{minute % 60:00}";
-    public static string Duration(long minutes) => minutes % Day == 0 ? $"{minutes / Day} 日" :
-        $"{minutes / Day} 日 {Time(minutes)}";
+    public static string Date(long minute) => GranaryCalendar.At(minute).DocumentDate;
+    public static string Duration(long minutes) => $"{minutes / Day} 日";
 
     public static string Trait(string id) => id switch
     {
@@ -55,7 +53,7 @@ internal static class GranaryText
         DecisionBlock.InProgress => "已受理，办理期间不能撤销或重复申请。",
         DecisionBlock.Waiting => "请先答复待处理的事件。",
         DecisionBlock.CoolingDown when view.CooldownUntil is long until =>
-            $"冷却中，{Date(until)} {Time(until)} 可再次申请。",
+            $"冷却中，{Date(until)} 可再次申请。",
         DecisionBlock.AlreadyFinished => "此项决议已办结。",
         DecisionBlock.Conditions => view.PublicReasonKey switch
         {
@@ -69,18 +67,22 @@ internal static class GranaryText
         _ => "当前不可办理。"
     };
 
-    public static string Guide(GranaryView view, bool region, bool running)
+    public static string Guide(GranaryView view, Page page, bool running)
     {
         if (view.Question != null)
             return "重大事件已截停时间，请选择调度方式。";
+        if (page is Page.Finance or Page.Transport or Page.Archive || page == Page.Region && view.Work?.Active != null)
+            return view.Work?.Active != null
+                ? "从「建设」查看工期或快进至完工。切换页面不会中断施工。"
+                : "从「决议」查看白榆当前可以办理的事项。";
         if (view.Work?.Active != null)
-            return running ? "施工中。可随时暂停，或快进至下一次需要你处理的事项。"
-                : "点「继续」观察施工，或点「快进至完工」。有重大事件时会自动暂停。";
+            return running ? "施工中。按空格暂停，或快进至下一次需要你处理的事项。"
+                : "按空格继续，或快进至完工。有重大事件时会自动暂停。";
         if (view.Inspection?.Block == DecisionBlock.None)
-            return "仓场已完工。可从白榆或决议总览办理「检查白榆粮仓」。";
+            return "仓场已完工。可从「城市」或「决议」办理「检查白榆粮仓」。";
         if (view.Inspection?.Block == DecisionBlock.AlreadyFinished)
             return "检查已办结。本轮试玩完成，可重新试玩，体验另一种调度方式。";
-        return region ? "点击地图上的「白榆」，或从「决议总览」办理仓场扩建。"
+        return page == Page.Region ? "点击地图上的「白榆」，或从顶栏「决议」办理仓场扩建。"
             : "核对拨款与工期，点击「批准扩建」开工。";
     }
 }
