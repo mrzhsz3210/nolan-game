@@ -1,0 +1,60 @@
+using System.Runtime.CompilerServices;
+using Nolan.Game.Client;
+using static Nolan.Content.Examples.GranaryExample;
+using static Nolan.Core.Decisions.DecisionBlock;
+
+static void Check(bool ok, [CallerArgumentExpression(nameof(ok))] string? what = null)
+{
+    if (!ok)
+        throw new InvalidOperationException(what);
+}
+
+foreach (var first in new[] { Entry.City, Entry.Overview })
+{
+    var game = new GranaryClient();
+    Check(!game.Tick(1) && game.View.Minute == 0);
+    Check(game.View.Transport?.Growth?.Value == 100 && game.View.Inspection is null);
+    Check(game.Start(first) == None);
+    Check(game.Start(first == Entry.City ? Entry.Overview : Entry.City) == InProgress);
+    Check(game.View.Work?.Active?.InstanceId == FirstRequest);
+    Check(game.View.Politics?.Balance == 35 && game.View.Allocation?.Balance == 30000);
+    Check(game.View.Treasury?.Balance == 25000 && game.View.CityFunds?.Balance == 12000);
+    Check(game.View.Has(Restricted) && game.View.Transport?.Growth?.Value == 80);
+    game.Play();
+    Check(game.Tick(1) && game.View.Minute == Day);
+    game.Pause();
+    Check(!game.Tick(10) && game.View.Minute == Day);
+    game.SelectSpeed(4);
+    game.Play();
+    Check(game.Tick(1) && game.View.Minute == 5 * Day);
+    game.FastForward();
+    Check(!game.Running && game.View.Minute == ReviewAt && game.View.Transport?.Balance == 1600);
+    var prompt = game.View.Question!;
+    game.Play();
+    Check(!game.Tick(1));
+    game.FastForward();
+    Check(game.Result == Waiting && game.View.Minute == ReviewAt);
+    Check(game.Answer(prompt, "invalid") == Denied && game.View.Question != null);
+    var choice = first == Entry.City ? Reroute : Stagger;
+    Check(game.Answer(prompt, choice) == None && !game.Running && game.View.Question == null);
+    Check(game.Answer(prompt, Reroute) == Stale && game.View.LastAnswer == choice);
+    game.SelectSpeed(12);
+    game.Play();
+    Check(game.Tick(5) && !game.Running && game.View.Minute == FinishAt);
+    Check(game.View.Transport is { Balance: 3600, Growth.Value: 110 });
+    Check(game.View.Has(Expanded) && !game.View.Has(Restricted));
+    Check(game.View.Inspection?.Block == None && game.Inspect() == None && game.Inspect() == AlreadyFinished);
+    Check(game.Start(first) == CoolingDown);
+    game.FastForward();
+    Check(game.View.Work?.Block == None && game.Start(first) == None && game.View.LastAnswer is null);
+    game.FastForward();
+    if (game.View.Question is { } another)
+    {
+        Check(game.Answer(another, another.Options[0]) == None);
+        game.FastForward();
+    }
+    Check(game.View.Work is { Block: Conditions, PublicReasonKey: Points });
+    game = new GranaryClient();
+    Check(game.View is { Minute: 0, Politics.Balance: 60, Inspection: null, LastAnswer: null });
+    Console.WriteLine($"PASS {first} / {choice}");
+}
