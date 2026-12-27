@@ -13,12 +13,28 @@ config_version=5
 config/name="Nolan"
 run/main_scene="res://Bootstrap.tscn"
 config/features=PackedStringArray("4.8", "C#", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.04, 0.086, 0.13, 1)
+run/max_fps=60
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/dpi/allow_hidpi=true
 
 [dotnet]
 
 project/assembly_name="Nolan.Game"
 
+[gui]
+
+timers/tooltip_delay_sec=0.4
+
 [rendering]
 
+2d/snap/snap_2d_transforms_to_pixel=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

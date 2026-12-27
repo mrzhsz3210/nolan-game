@@ -54,7 +54,8 @@ function Invoke-NolanGodot {
         throw "Expected the Godot 4.8 stable .NET build. See $log"
     }
     if ($Scene) {
-        foreach ($marker in 'Loaded Nolan.Core', 'Loaded Nolan.Content', 'Loaded Nolan.Persistence', 'NOLAN_GODOT_OK') {
+        foreach ($marker in 'Loaded Nolan.Core', 'Loaded Nolan.Content', 'Loaded Nolan.Persistence',
+            'NOLAN_GRANARY_READY', 'PASS city / reroute', 'PASS overview / stagger', 'NOLAN_GRANARY_PLAYTHROUGH_OK') {
             if (-not (Select-String -LiteralPath $log -Pattern $marker -SimpleMatch -Quiet)) {
                 throw "$Name is missing '$marker'. See $log"
             }
@@ -91,6 +92,8 @@ try {
             exit $LASTEXITCODE
         }
     }
+    & $dotnet run --project 'tests/Nolan.GranaryClient.Tests' -c Release
+    if ($LASTEXITCODE -ne 0) { throw 'Granary client adapter checks failed.' }
     Write-Host 'PASS independent .NET'
     if ($CoreOnly) { return }
 
@@ -109,7 +112,8 @@ try {
     $projectArgs = @('--path', ('"{0}"' -f $game))
     $editorArgs = $projectArgs + @('--language', 'zh_CN')
     Invoke-NolanGodot -Name 'import' -Binary $Godot -Directory $game -Options ($editorArgs + @('--import'))
-    Invoke-NolanGodot -Name 'scene' -Binary $Godot -Directory $game -Options ($projectArgs + @('--quit-after', '3')) -Scene
+    $playthrough = @('--fixed-fps', '30', '--', '--check-granary')
+    Invoke-NolanGodot -Name 'scene' -Binary $Godot -Directory $game -Options ($projectArgs + $playthrough) -Scene
     if ($Export) {
         $null = New-Item -ItemType Directory -Path $windows -Force
         $exe = Join-Path $windows 'Nolan.exe'
@@ -118,7 +122,7 @@ try {
         Invoke-NolanGodot -Name 'export' -Binary $Godot -Directory $game -Options $exportArgs -Timeout 600
         $pck = Get-Item -LiteralPath (Join-Path $windows 'Nolan.pck')
         if ($pck.Length -eq 0 -or $pck.LastWriteTimeUtc -lt $begin.AddSeconds(-2)) { throw 'No fresh resource pack.' }
-        Invoke-NolanGodot -Name 'standalone' -Binary $exe -Directory $windows -Options @('--quit-after', '3') -Scene
+        Invoke-NolanGodot -Name 'standalone' -Binary $exe -Directory $windows -Options $playthrough -Scene
         Write-Host "Windows x64 export at $windows"
     }
     Write-Host "Logs at $checks"

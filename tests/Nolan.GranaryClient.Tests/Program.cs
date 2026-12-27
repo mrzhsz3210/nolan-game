@@ -58,3 +58,20 @@ foreach (var first in new[] { Entry.City, Entry.Overview })
     Check(game.View is { Minute: 0, Politics.Balance: 60, Inspection: null, LastAnswer: null });
     Console.WriteLine($"PASS {first} / {choice}");
 }
+
+// 晚开工，通过连续帧而非按钮快进，确认暂停、送达与完工均跟随核心时间。
+var late = new GranaryClient();
+late.Play();
+Check(late.Tick(2.5) && late.View.Minute == 3600);
+Check(late.Start(Entry.Overview) == None);
+late.SelectSpeed(12);
+for (int frame = 0; frame < 150; frame++)
+    late.Tick(1d / 60);
+Check(!late.Running && late.View.Minute == 3600 + ReviewAt);
+Check(late.View.Work?.Active?.ElapsedMinutes == ReviewAt);
+Check(late.Answer(late.View.Question!, Stagger) == None);
+late.Play();
+for (int frame = 0; frame < 180; frame++)
+    late.Tick(1d / 60);
+Check(!late.Running && late.View.Minute == 3600 + FinishAt && late.View.Inspection?.Block == None);
+Console.WriteLine("PASS delayed start / frame playback");
