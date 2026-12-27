@@ -64,11 +64,23 @@ internal sealed class OperationBranch
         if (plan.VisibleWhen != null && !_rules.Check(new() { Requires = plan.VisibleWhen }, context).Success)
             return hidden;
 
-        var eligibility = _rules.Check(plan.Start, context);
+        var eligibility = SettleStart(plan, context, commit: false);
         string? reason = eligibility.Failure == RuleFailure.InsufficientBalance &&
             Scenario.Accounts.Any(x => x.IsPublic && x.Resource.Id == eligibility.Id) ? eligibility.Id : null;
         string? assessment = plan.Incident is { } incident ? incident.Scale.Preview(incident.MajorPercent).Text : null;
         return new(Scenario.ActorId, true, eligibility.Success, reason, assessment);
+    }
+
+    private RuleResult SettleStart(OperationDefinition plan, RuleContext context, bool commit)
+    {
+        var batch = plan.Start;
+        if (plan.StartFinancing is { } financing)
+        {
+            var result = financing.Prepare(_rules.Capture(), plan.Start, out batch);
+            if (!result.Success)
+                return result;
+        }
+        return commit ? _rules.Apply(batch, context) : _rules.Check(batch, context);
     }
 
     internal DecisionView? Query(DecisionKey key)
@@ -160,7 +172,7 @@ internal sealed class OperationBranch
         switch (change.Kind)
         {
             case DecisionChangeKind.Started:
-                if (!_rules.Apply(plan.Start, Context(plan.TargetId)).Success)
+                if (!SettleStart(plan, Context(plan.TargetId), commit: true).Success)
                     return false;
                 if (plan.During != null)
                     _statuses.Apply(plan.During);

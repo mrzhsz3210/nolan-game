@@ -19,6 +19,8 @@ public sealed record OperationSnapshot
             item.Validate();
         Plans = scenario.Operations.ToImmutableDictionary(x => x.Key);
         Rules = new RuleSession(scenario.Accounts.Select(x => x.Resource), initialMinute).Capture();
+        foreach (var item in scenario.Operations)
+            item.StartFinancing?.Validate(item.Start, Rules);
         Statuses = new StatusSession(scenario.Statuses, initialMinute).Capture();
         Chance = new ChanceSession(seed).Capture();
     }

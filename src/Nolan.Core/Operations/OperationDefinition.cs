@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using Nolan.Core.Chance;
 using Nolan.Core.Decisions;
+using Nolan.Core.Finance;
 using Nolan.Core.Rules;
 using Nolan.Core.Statuses;
 
@@ -21,6 +22,7 @@ public sealed record OperationDefinition(DecisionDefinition Decision, string Tar
     public DecisionKey Key => new(Decision.Id, TargetId);
     public Condition? VisibleWhen { get; init; }
     public RuleBatch Start { get; init; } = new();
+    public TreasuryFacility? StartFinancing { get; init; }
     public StatusGrant? During { get; init; }
     public OperationIncident? Incident { get; init; }
     public RuleBatch Finish { get; init; } = new();

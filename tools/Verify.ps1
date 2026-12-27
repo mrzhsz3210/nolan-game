@@ -81,7 +81,7 @@ try {
     $suites = @(
         'Nolan.Timeline.Tests', 'Nolan.Narrative.Tests', 'Nolan.Assembly.Tests', 'Nolan.Integration.Tests',
         'Nolan.Rules.Tests', 'Nolan.Statuses.Tests', 'Nolan.Chance.Tests', 'Nolan.Decisions.Tests',
-        'Nolan.Operations.Tests'
+        'Nolan.Operations.Tests', 'Nolan.Finance.Tests'
     )
     foreach ($suite in $suites) {
         Write-Host "Running $suite"
