@@ -15,7 +15,7 @@
 
 ## 程序进度
 
-**控制台可以跑完一项工期 45 日的决议。** 从两个入口申请扩建白榆粮食仓场，检查同一笔拨款，观察施工对货运的影响，在途中处理突发事件，验收后查阅新特质和后续行动。此前的叙事选择、角色知情和议会出席样例仍可运行。Godot 只启动空场景，尚无可玩界面、正式内容或磁盘存读档。
+**控制台可以跑完一项工期 45 日的决议。** 从两个入口申请扩建白榆粮食仓场，检查同一笔拨款，观察施工对货运的影响，在途中处理突发事件，验收后查阅新特质和后续行动。还可以比较国库借足与资金不足、两家银行遇到同一轮提款、托管后缺煤与金融恐慌的影响。此前的叙事选择、角色知情和议会出席样例仍可运行。Godot 只启动空场景，尚无可玩界面、正式内容或磁盘存读档。
 
 ## 先运行哪一部分
 
@@ -26,18 +26,19 @@
 | 用 IDE 调试引擎端 C# | [game/Nolan.Game.sln](game/Nolan.Game.sln) | 同上 |
 | 自动检查及 Windows x64 导出 | [tools/Verify.ps1](tools/Verify.ps1) | 前两项环境、Windows、匹配的 .NET 导出模板 |
 
-从仓库根目录构建。无参运行检查三个程序集并输出 `NOLAN_CONSOLE_OK`。`--demo` 播放全部中文演示，`--granary` 单独播放白榆仓场。
+从仓库根目录构建。无参运行检查三个程序集并输出 `NOLAN_CONSOLE_OK`。`--demo` 播放全部中文演示，`--granary` 单独播放白榆仓场，`--finance` 单独播放金融试算。
 
 ```sh
 dotnet build Nolan.slnx -c Release
 dotnet run --project src/Nolan.Console -c Release --no-build
 dotnet run --project src/Nolan.Console -c Release --no-build -- --demo
 dotnet run --project src/Nolan.Console -c Release --no-build -- --granary
+dotnet run --project src/Nolan.Console -c Release --no-build -- --finance
 ```
 
 演示自动运行，全部使用合成数据。印刷所示例对照同一选择的两条分支与报贩收件前后的所知，议会示例核对出席门槛。[白榆仓场](docs/游戏策划/06-开局试排与机制算例.md#九同一项决议从两个入口办理)把资源、条件与效果、持续状态、数值修正、概率和决议执行串起来。费用、工期和效果只用于试算。
 
-Windows 下运行 `./tools/Verify.ps1 -CoreOnly` 可一次完成构建、加载检查和九套测试。需要验证完整链路时，按[构建与验证](docs/构建与验证.md)配置编辑器路径，然后运行 `./tools/Verify.ps1 -Export`。构建产物和诊断日志留在本地。
+Windows 下运行 `./tools/Verify.ps1 -CoreOnly` 可一次完成构建、加载检查和十套测试。需要验证完整链路时，按[构建与验证](docs/构建与验证.md)配置编辑器路径，然后运行 `./tools/Verify.ps1 -Export`。构建产物和诊断日志留在本地。
 
 ## 从哪里读起
 

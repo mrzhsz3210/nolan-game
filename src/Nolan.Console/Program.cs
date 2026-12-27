@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
 
-if (args is ["--demo" or "--granary"])
+if (args is ["--demo" or "--granary" or "--finance"])
 {
     Console.OutputEncoding = System.Text.Encoding.UTF8;
     if (args[0] == "--demo")
@@ -9,7 +9,12 @@ if (args is ["--demo" or "--granary"])
         Demo.Run();
         Console.WriteLine();
     }
-    GranaryDemo.Run();
+    if (args[0] is "--demo" or "--granary")
+        GranaryDemo.Run();
+    if (args[0] == "--demo")
+        Console.WriteLine();
+    if (args[0] is "--demo" or "--finance")
+        FinanceDemo.Run();
     return;
 }
 
