@@ -27,6 +27,9 @@ internal static class LedgerAudit
             s.PublicCash == e.PublicCash + x.AidSent + x.FreightCost &&
             s.AidTransit + x.AidSent == e.AidTransit + x.AidArrived &&
             s.Unclaimed + x.AidArrived == e.Unclaimed + relief, "冬赈、调运与实领");
+        Check(a.City.FoodLoss == x.Elm.CommonFoodLoss && b.City.FoodLoss == x.Forge.CommonFoodLoss &&
+            x.Elm.ExtraFoodShare * a.Output.Input.Roster.Workers == x.FreightCost &&
+            x.Forge.ExtraFoodShare == 0, "专项运力和常路供应分别结算");
         Check(s.ElmFund - e.ElmFund == x.UnionSent + a.Homes.Heavy.Mutual + a.Homes.Other.Mutual &&
             s.UnionTransit + x.UnionSent == x.UnionArrived + e.UnionTransit &&
             s.ForgeFund + x.UnionArrived == received + e.ForgeFund, "工会间汇款与到户");

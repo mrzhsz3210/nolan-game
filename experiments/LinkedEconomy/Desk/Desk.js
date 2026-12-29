@@ -1,7 +1,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const tabs = ["本月总览","家庭账本","工场与市库","商铺回单","五人来报"];
-const cities = ["白榆","铎林"], sectors=["磨坊","机械制造业"], roles=["","奥斯温","伊蕾娜","卡拉","塞莉斯汀","没药"];
+const cities = ["白榆","铎林"], sectors=["磨坊","机械制造业"], roles=["","奥斯温","伊蕾娜","卡拉","温特","没药"];
 const methods=["不发冬赈","按全组均分","依核实组发放","晚一月送达","到站未领"];
 const ref = id => library.choices.find(p=>p.id===id);
 const copy = obj => JSON.parse(JSON.stringify(obj));
@@ -180,7 +180,7 @@ function finding(t,base){
             tail="下个月，甲方案轻工业临工合计工资 "+num(mainLog[11].towns[0].industries[2].temporaryPay)+"，生活服务业 "+num(mainLog[11].towns[0].industries[3].temporaryPay)+" 洛朗。";
         } else {
             txt="冬赈获批 "+num(c.approved)+"，实际到户 "+num(t.relief)+" 洛朗。"+(c.end.aidTransit>0?"拨出的款还在路上。":c.end.unclaimed>0?"现金到站了，家庭还没来领。":c.approved===0?"这个月没有新增拨款。":"当月到账的部分能用于买东西。");
-            tail=(t.moneyGap>0?"现钱和赊购用尽后，还差 "+num(t.moneyGap)+" 洛朗。":"家庭手头的钱和赊购额度足以买下现有的货。")+"供货还差 "+num(t.shortStock)+" 洛朗的食物。"+(c.freightCost>0?"另用专款付运费 "+num(c.freightCost)+" 洛朗。":"");
+            tail=(t.moneyGap>0?"现钱和赊购用尽后，还差 "+num(t.moneyGap)+" 洛朗。":"家庭手头的钱和赊购额度足以买下现有的货。")+"供货还差 "+num(t.shortStock)+" 洛朗的食物。"+(c.freightCost>0?"用专款付运费 "+num(c.freightCost)+" 洛朗，只为这批磨坊家庭多运一成口粮。":"");
         }
     } else if(s.city===0&&s.month===12){
         h="清偿旧账不会多卖一件货";
@@ -192,7 +192,9 @@ function finding(t,base){
         tail="企业本月应付 "+num(t.earned)+"，延付 "+num(t.deferred)+" 洛朗。铎林工会另发 "+num(t.mutual)+"，白榆工会另汇 "+num(c.unionSent)+"，未到款不得使用。";
     } else if(s.city===1&&s.month===21){
         h="新工钱、旧欠与外地来的钱";
-        txt="九月按原班价的 "+num(t.wageFactor*100,0)+"% 计薪。企业实发包含旧欠 "+num(t.arrearsPaid)+" 洛朗。白榆的援款 "+num(c.unionArrived)+" 洛朗也已到账，另外转给家庭。";
+        txt="九月按原班价的 "+num(t.wageFactor*100,0)+"% 计薪。"+
+            (t.arrearsPaid>0?"企业实发包含旧欠 "+num(t.arrearsPaid)+" 洛朗。":"上月工钱已付清，本月无须补发。")+
+            (c.unionArrived>0?"白榆的援款 "+num(c.unionArrived)+" 洛朗已经到账，另外转给家庭。":"本月没有白榆的援款到达。");
         tail="家庭实还旧赊 "+num(t.recovered)+" 洛朗。补发工钱不增加工日，互助也没有抵扣企业应付。";
     } else if(s.city===0&&s.month===20){
         h="援助从哪座城出发？";
@@ -245,7 +247,7 @@ function firms(a,b) {
     const row=mainLog[s.month-1],c=row.civic,o=row.opening,x=a.market,z=b.market,p=s.a.policy;
     const settle=(where,arr)=>card(caption(where,"甲方案 · 洛朗")+strip(arr.map(([k,v])=>[k,num(v)])));
     const official=s.city===0?
-        settle("冬赈专账",[["期初专款",o.publicCash],["批准",c.approved],["拨出",c.aidSent],["备用运费",c.freightCost],
+        settle("冬赈专账",[["期初专款",o.publicCash],["批准",c.approved],["拨出",c.aidSent],["备用运费",c.freightCost],["磨坊专运（份）",a.extraFoodShare*a.workers],["常路缺货（%）",100*a.commonFoodLoss],["磨坊组缺货（%）",100*a.foodLoss],
             ["到站",c.aidArrived],["仍在途",c.end.aidTransit],["到站待领",c.end.unclaimed],["家庭实领",c.elm.relief.total],
             ["月末专款",c.end.publicCash]]) :
         settle("两地工会互助账",[["白榆期初",o.elmFund],["白榆汇出",c.unionSent],["白榆月末",c.end.elmFund],["两地在途",c.end.unionTransit],
@@ -278,7 +280,7 @@ function shops(a,b){
         '<div class="equation">其余居民销售 '+num(a.market.otherSales)+' ＋ 该组销售 '+num(a.newSales)+' = 全城销售 <b>'+num(a.market.retail)+'</b></div>'+
         '<p class="fine">期初该组已从全城估算里扣除。价格以 100 为基期。回款含偿旧，实销量和可负担补单按基期洛朗折算。商户全额预付，无额外周转金，缺货另记寻货。</p>')+
         card(caption(due?"回款传到"+next(s.month):"这份账记到十二月","全城对应行业")+
-        (due?effects+'<p class="fine">现金有限时，先收钱的柜台更有能力补单。订货系数按全城分项需求计算。铎林轻工业另有外地订单。</p>'+btn("next","翻到下月 →","under"):
+        (due?effects+'<p class="fine">现金有限时，先收钱的柜台更有能力补单。订货系数按全城分项需求计算。铎林轻工业的订单中，65% 受本地补单影响，35% 取洛维恩的常态订单。</p>'+btn("next","翻到下月 →","under"):
         '<p>期末采购信号已经留存。未推演 1030 年，不把尚未发生的工资列进今年。</p>'))+
         chart();
 }
@@ -337,8 +339,8 @@ function options(){
     modal("调整甲方案",'<p class="hint">改动后从同一初始状态另算两年，乙方案保持不动。下列输入代表各方实际作出的决定与处境，由研究者设置。</p>'+
         '<div class="formBlock"><h3>白榆 · 1028 年 11 月</h3>'+
         row("冬赈现金","relief",methods.map((m,i)=>[i,m]),p.relief)+
-        check("11 月和 12 月均启用备用粮路","freight",p.freight)+
-        '<small>专项期初 1,200 洛朗。发放时总额 656 洛朗，备用运费每月另付 81.80 洛朗。未领的款项仍留在地方。</small></div>'+
+        check("11 月和 12 月为磨坊临工组另运粮食","freight",p.freight)+
+        '<small>专项期初 1,200 洛朗。发放时总额 656 洛朗，每月另付运费 81.80 洛朗，为 818 户补一成口粮。其余居民按常路供应。未领的款项仍留在地方。</small></div>'+
         '<div class="formBlock"><h3>铎林 · 1029 年 8 月</h3><div class="triple">'+
         row("原定减班","cut",[[0,"不减班"],[2,"2 班"],[4,"4 班"]],p.cut)+
         row("实际停工","strike",[[0,"无停工"],[4,"4 班"],[8,"8 班"]],p.strike)+

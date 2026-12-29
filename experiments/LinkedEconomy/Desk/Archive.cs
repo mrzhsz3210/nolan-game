@@ -23,7 +23,7 @@ internal static class Archive
             .Replace("/*DESK*/", Resource("Desk.js"), StringComparison.Ordinal);
     }
 
-    // 输出纯 HTML 以及完全可核算的三张表。浏览器仅在预设之间切换，不在页面另算一遍家庭收入。
+    // 输出纯 HTML 以及可交叉核算的四张表。浏览器仅在预设之间切换，不在页面另算一遍家庭收入。
     public static void Build(string directory)
     {
         Directory.CreateDirectory(directory);
@@ -35,7 +35,7 @@ internal static class Archive
         cash.WriteLine("方案,中文名,月份,城市,临工人数,实际工日,减少工日,减少实际增加值,应发工资,延发,补发,实得工资,政府实领,互助实领,当月成交,当月实付,新赊,偿还旧欠,期末欠款,期末积蓄,缺钱,缺货,全城实收收入,全城销售,全城实际增加值,当月市库实收,当月上缴,市库余额,本月轻工订单系数,本月轻工临工工资,本月服务订单系数,本月服务临工工资,下月日用补单系数,下月服务补单系数");
         group.WriteLine("方案,月份,城市,分组,户数,工日,实领工资,救助,互助,消费需要,期初积蓄,期初欠款,成交,实付,新赊,还旧,期末欠款,期末积蓄,缺钱,缺货");
         goods.WriteLine("方案,月份,城市,类目,有效价格指数,组内成交,组内现付,组内新赊,偿旧,组内缺钱,组内缺货,全城成交,全城实际回款,期初应收,期末应收,实销量_基期洛朗,可负担补单_基期洛朗,寻货_基期洛朗");
-        funds.WriteLine("方案,月份,专款期初,批准,拨付,到站,在途期末,待领期末,家庭实领,运费,专款期末,白榆工会期初,白榆工会汇出,工会在途期末,铎林到账,工会家庭实领,白榆工会期末,铎林工会期初,铎林工会期末,原减班,停工,重叠,净少班,新班价系数");
+        funds.WriteLine("方案,月份,专款期初,批准,拨付,到站,在途期末,待领期末,家庭实领,运费,专款期末,白榆工会期初,白榆工会汇出,工会在途期末,铎林到账,工会家庭实领,白榆工会期末,铎林工会期初,铎林工会期末,原减班,停工,重叠,净少班,新班价系数,白榆常路缺货比例,磨坊专运份数,磨坊组缺货比例");
         foreach(var ex in Catalog.Examples)
         {
             var run = TwoCitySession.Run(ex.Scenario);
@@ -54,7 +54,8 @@ internal static class Archive
                     c.End.Unclaimed, c.Elm.Relief.Total, c.FreightCost, c.End.PublicCash, prev.ElmFund,
                     c.UnionSent, c.End.UnionTransit, c.UnionArrived,c.Forge.Mutual.Total,c.End.ElmFund, prev.ForgeFund,
                     c.End.ForgeFund,m.Number==20 ? ex.Scenario.Policy.Cut : 0,m.Number==20 ? ex.Scenario.Policy.Strike : 0,
-                    c.OverlapDays,c.Forge.OffDays,c.Forge.WageFactor);
+                    c.OverlapDays,c.Forge.OffDays,c.Forge.WageFactor,m.Elm.City.FoodLoss,
+                    c.Elm.ExtraFoodShare*m.Elm.Output.Input.Roster.Workers,c.Elm.FoodLoss);
                 foreach (var t in new[]{m.Elm,m.Forge})
                 {
                     var o=t.Output; var i=o.Input; var city=t.City;

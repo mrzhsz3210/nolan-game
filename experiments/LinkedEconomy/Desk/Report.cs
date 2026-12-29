@@ -37,7 +37,7 @@ internal static class Catalog
     [
         new("timing","冬赈何时到家","同样一笔专款，发晚一个月会怎样？","regular","late",11,0),
         new("target","同额救济，谁来领","把相同的金额分给全组，再看两组家庭各剩多少缺口。","regular","equal",11,0),
-        new("grain","调粮与缺货","备用运路要付运费，现货增加后仍须付钱购买。","freight","regular",11,0),
+        new("grain","调粮与缺货","另付运费只给磨坊临工组加货，现货增加后仍须购买。","freight","regular",11,0),
         new("wait","钱在路上还是柜上","到站待领和钱还在路上都不能购物，次月去向却不同。","waiting","late",12,0),
         new("credit","一笔赊账的两面","能赊到货时，商铺当月能否收齐钱？","regular","cash",11,0),
         new("order","日用和修补先付哪笔","保持当月成交和实付总额不变，换一个收款柜台，再查次月工资。","repairs","regular",11,0),
@@ -82,7 +82,7 @@ internal static class Report
             normalPay = i.Roster.StandardPay, data.Earned, data.Deferred, data.ArrearsPaid,
             data.LostWorkdays, data.LostOutput, i.CashPay, pair.End.Payable, previousPayable=data.Start.Payable,
             received = i.Policy.Relief.Total + i.Policy.Mutual.Total, relief = i.Policy.Relief.Total,
-            mutual=i.Policy.Mutual.Total, off=i.Policy.OffDays, i.Policy.WageFactor, i.Policy.FoodLoss,
+            mutual=i.Policy.Mutual.Total, off=i.Policy.OffDays, i.Policy.WageFactor, i.Policy.FoodLoss, i.Policy.CommonFoodLoss, i.Policy.ExtraFoodShare,
             price = i.Indices[0], cost = i.Needs.Sum(), x.Savings, x.MoneyGap, x.ShortStock,
             unmet = x.MoneyGap + x.ShortStock, x.Owed, x.NewSales, x.Paid, x.Recovered, x.NewCredit, entries,
             priorSavings = x.Homes.Heavy.Bill.Start.Savings + x.Homes.Other.Bill.Start.Savings,

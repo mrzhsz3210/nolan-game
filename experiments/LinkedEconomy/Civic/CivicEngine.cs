@@ -44,6 +44,7 @@ public static partial class CivicEngine
             whiteElm = whiteElm with
             {
                 OffDays = month == 11 ? 4 : 0, FoodLoss = route.Outstanding / elm.Workers,
+                ExtraFoodShare = route.Detour / elm.Workers,
                 Relief = grant
             };
             end = end with
@@ -55,7 +56,7 @@ public static partial class CivicEngine
             if (month == 11)
                 notices.Add(FormattableString.Invariant($"白榆磨坊每人少排 4 班。已核实重负担家庭 {elm.Heavy} 户，按每户 {PerClaim} 洛朗试算共 {batch.Verified:F2}。期初专款 {previous.PublicCash:F2}，本月批准冬赈 {approved:F2}，拨出 {sent:F2}。"));
             notices.Add(FormattableString.Invariant($"白榆冬赈本月到站 {arrived:F2}，重负担组实领 {grant.Heavy:F2}，其余家庭实领 {grant.Other:F2}。月末在途 {end.AidTransit:F2}，到站未领 {end.Unclaimed:F2}。"));
-            notices.Add(FormattableString.Invariant($"按每户每月一份口粮折算，白榆另运到 {route.Detour:F2} 份，运费 {freight:F2} 洛朗。仍缺当月所需的 {whiteElm.FoodLoss * 100:0.##}%。专款余 {end.PublicCash:F2} 洛朗。"));
+            notices.Add(FormattableString.Invariant($"按每户每月一份口粮折算，白榆磨坊临工组另运到 {route.Detour:F2} 份，运费 {freight:F2} 洛朗。仍缺当月所需的 {whiteElm.FoodLoss * 100:0.##}%。专款余 {end.PublicCash:F2} 洛朗。"));
         }
 
         if (month == 20)

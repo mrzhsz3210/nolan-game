@@ -58,7 +58,7 @@ public static partial class FirmEngine
     {
         if (start.Month is < 0 or >= LastMonth || d.Month != start.Month + 1 || start.City.Name != d.City)
             throw new ArgumentException("A directive must apply to this city and its next month.");
-        if (d.OffDays is < 0 or > WorkMonth || d.FoodLoss is < 0 or > 1 ||
+        if (d.OffDays is < 0 or > WorkMonth || d.FoodLoss is < 0 or > 1 || d.ExtraFoodShare < 0 || d.ExtraFoodShare > 1 - d.FoodLoss ||
             d.WageFactor <= 0 || d.Defer is < 0 or > 1)
             throw new ArgumentOutOfRangeException(nameof(d));
         Elm.Ledger.Check(start.Payable, d.Relief.Heavy, d.Relief.Other, d.Mutual.Heavy, d.Mutual.Other);
@@ -81,7 +81,7 @@ public static partial class FirmEngine
         CheckStart(previous, policy);
         var roster = GetRoster(policy.City);
         int index = Target(policy.City);
-        var city = Supply(previous.City, policy.Month, policy.FoodLoss);
+        var city = Supply(previous.City, policy.Month, policy.CommonFoodLoss);
         var before = city.Sectors[index];
         var casual = PayrollBand.From(before).Where(x => x.Temporary).ToArray();
         if (casual.Sum(x => x.Workers) != roster.Workers)
@@ -151,8 +151,8 @@ public static partial class FirmEngine
         var b = city.Prices;
         var w = Basket.Weights(Livelihood.IndustrialWorker);
         decimal need = Post(standard * b.Index(w) / 100);
-        decimal missing = Math.Min(need, Post(standard * w.Food * b.Food * city.FoodLoss / 10000));
-        var shelf = Split(need - missing, w.Food * b.Food * (1 - city.FoodLoss), w.Housing * b.Housing,
+        decimal missing = Math.Min(need, Post(standard * w.Food * b.Food * policy.FoodLoss / 10000));
+        var shelf = Split(need - missing, w.Food * b.Food * (1 - policy.FoodLoss), w.Housing * b.Housing,
             w.Heating * b.Heating, w.Clothing * b.Clothing, w.Services * b.Services).ToArray();
         decimal[] needs = [.. shelf];
         needs[0] += missing;

@@ -27,11 +27,16 @@ public sealed record SplitMoney(decimal Heavy = 0, decimal Other = 0)
     public decimal Total => Heavy + Other;
 }
 // 每城每月指令。OffDays 是本月合并所有原因后少上的工班数/人，已经扣掉重叠。
-// FoodLoss 是食品缺货比例 0..1。WageFactor 为当期临工适用系数。Defer 为新延发占当月应付比例。
+// FoodLoss 是本组调运后食品缺货比例 0..1。WageFactor 为当期临工适用系数。Defer 为新延发占当月应付比例。
 // Firms 应于下一月实付前月欠薪。Relief 和 Mutual 只填本月实领，不含在途。
 public sealed record Directive(
     int Month, string City, int OffDays, decimal FoodLoss, decimal WageFactor, decimal Defer,
-    SplitMoney Relief, SplitMoney Mutual);
+    SplitMoney Relief, SplitMoney Mutual)
+{
+    // 专项运力只送本组。其他居民的货架、工场原料和本地报价仍用常路的短缺率。
+    public decimal ExtraFoodShare { get; init; }
+    public decimal CommonFoodLoss => FoodLoss + ExtraFoodShare;
+}
 // 试算专账。期末公共专款、在途冬赈、当地待领、两地工会存量与在途互助。不得并入市库普通收入。
 // CivicEngine.Open()，CivicEngine.Close(CivicState previous, Choices plan, Roster elm, Roster forge)。
 // CivicEngine.Check() 执行独立自测，失败抛异常。技术负责人仅写 Civic/。

@@ -84,6 +84,8 @@ public static partial class FirmEngine
         Reject(() => Produce(prior, d with { City = Sites.ForgeCity }));
         Reject(() => Produce(prior, d with { Defer = 1.01m }));
         Reject(() => Produce(prior, d with { FoodLoss = -.01m }));
+        Reject(() => Produce(prior, d with { ExtraFoodShare = -.01m }));
+        Reject(() => Produce(prior, d with { ExtraFoodShare = .95m }));
         Reject(() => Produce(prior, d with { OffDays = 25 }));
         Reject(() => Close(output, receipt with { End = receipt.End with { Month = 10 } }));
         var wrong = receipt.Receipts.ToArray();

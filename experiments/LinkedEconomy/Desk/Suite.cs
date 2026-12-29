@@ -172,6 +172,20 @@ internal sealed class Suite
             Wage(b.Elm,Industry.LightIndustry)>Wage(late.At(12).Elm,Industry.LightIndustry),"消费传导至下期用工");
         Ensure(stock.At(11).Civic.FreightCost>0 && stock.At(11).Elm.ShortStock<a.Elm.ShortStock &&
             stock.At(12).Civic.End.PublicCash<b.Civic.End.PublicCash, "备用粮路有成本");
+        foreach(int t in new[]{11,12})
+        {
+            var usual = h.At(t).Elm;
+            var extra = stock.At(t).Elm;
+            Ensure(usual.City.FoodLoss == extra.City.FoodLoss &&
+                extra.Output.Input.Policy.ExtraFoodShare == .10m &&
+                extra.City.FoodLoss == extra.Output.Input.Policy.FoodLoss + .10m &&
+                stock.At(t).Civic.FreightCost == 81.80m, "同城普通货架维持原缺货率，专项只补名册份额");
+            Ensure(Wire.Json(Voices.Read(h,t,5,false)) == Wire.Json(Voices.Read(stock,t,5,false)),
+                "没有把磨坊的专门运力送给没药");
+        }
+        Ensure(stock.At(11).Elm.City.MissingGoods-stock.At(11).Elm.ShortStock ==
+            a.Elm.City.MissingGoods-a.Elm.ShortStock && stock.At(11).Elm.City.Real==a.Elm.City.Real,
+            "备用运力不改变同月其余居民缺货或全城产出");
         var repair=Sample("repairs");
         var alt=repair.At(11).Elm;
         Ensure(a.Elm.NewSales==alt.NewSales && a.Elm.Paid==alt.Paid && a.Elm.Owed==alt.Owed, "改变次序的受控对照");
@@ -226,6 +240,24 @@ internal sealed class Suite
             "同批复不推知实领");
         Ensure(Wire.Json(Voices.Read(h,12,2,false))!=Wire.Json(Voices.Read(Sample("late"),12,2,false)),
             "公主收到清册后可区分");
+        string Letter(string plan,int time,int role=2) =>
+            string.Join("", Voices.Read(Sample(plan),time,role,false).Paragraphs);
+        foreach(var plan in new[]{"empty","watch","late"})
+        {
+            var nov = Letter(plan,11);
+            Ensure(!nov.Contains("市府已确认") && nov.Contains(plan=="late" ? "仍在路上":"没有拨出"),"未到站不生成收讫记录");
+            Ensure(!Letter(plan,12).Contains("清册现已送到"),"上月无款不生成签领册");
+            Ensure(Letter(plan,13).Contains("清册现已送到") == (plan=="late"),"迟到款与未拨款分开");
+        }
+        Ensure(Letter("late",12).Contains("市府已确认") &&
+            Letter("regular",12).Contains("清册现已送到") &&
+            Letter("waiting",12).Contains("到站待领 656.00"),"收款与到户异月核对");
+        Ensure(Letter("onTime",21).Contains("月底没有未付") &&
+            Letter("regular",21).Contains("仍欠工钱") && Letter("regular",22).Contains("已结清") &&
+            !Letter("regular",22).Contains("是否已经补发"),"欠薪凭据以送到的时期为准");
+        Ensure(Voices.Read(h,1,4,false).Person=="温特" && Letter("regular",1,4).Contains("尚未赴任") &&
+            Letter("regular",4,4).Contains("前史") && !Letter("regular",6,5).Contains("试买") &&
+            Letter("regular",7,5).Contains("一篮"),"第四篇登记前按真实经历和称呼回看");
         Invalid(()=>Voices.Read(h,11,6,false),"未知人物");
     }
 
