@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>WhiteElm</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Macro>../../artifacts/micro/source-297d1db0d067bfd1e45db71b121af19d1d1608d9/experiments/Macro/Model</Macro>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Nolan.Core/Nolan.Core.csproj" />
+    <Compile Include="$(Macro)/*.cs" Link="Reference/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Desk.html" />
+  </ItemGroup>
+  <Target Name="RequireReference" BeforeTargets="CoreCompile" Condition="!Exists('$(Macro)/Empire.cs')">
+    <Error Text="Run Prepare.ps1 to stage the pinned macro sources first." />
+  </Target>
+</Project>
