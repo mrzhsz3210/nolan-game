@@ -98,6 +98,8 @@ internal static class Audit
                 b.Payments[id].Amount==item.Paid && item.Units>0,"外购物料与付款");
             used[id]=true;
         }
+        Require(b.Payments.Where(p=>p.To==Acct.Outside).Sum(p=>p.Amount)==b.Foreign.Sum(item=>item.Paid),
+            "境外收款与进口交货不符");
         var n=b.State;
         Require(n.PublicDebt==old.State.PublicDebt+n.Borrowed-n.Principal &&
             Paid(Acct.Bank,Acct.Central)==n.Borrowed && Paid(Acct.Central,Acct.Bank)==n.Principal+n.Interest,
@@ -141,6 +143,10 @@ internal static class Audit
         Require(n.BankOperations==b.Shipments.Where(x=>b.Payments[x.PaymentNumber-1].From==Acct.Bank).Sum(x=>x.Paid)
             && old.Balance(Acct.Bank)+earnedInterest+netFlows-expenses==b.Balance(Acct.Bank),
             "银行存取、购入服务、实际本息与经营支出不平");
+        Require(b.Balance(Acct.Bank)+n.PublicDebt+b.Cities.Sum(x=>x.LocalDebt+x.Firms.Sum(f=>f.Loan))-
+            n.BankLoss-b.Cities.Sum(x=>x.Deposit)-b.Get("Bank.interestOwed")==b.Get("Bank.capital"),
+            "月末银行净资产");
+        Require(n.Revenue==n.ExternalRevenue+b.Cities.Sum(t=>t.Remitted),"上缴与中央入库");
         Require(b.Cities.Sum(x=>x.MovedIn)==b.Cities.Sum(x=>x.MovedOut),"迁居人数未配平");
     }
 }

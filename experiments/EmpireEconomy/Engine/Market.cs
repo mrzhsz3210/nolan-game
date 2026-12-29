@@ -105,10 +105,10 @@ internal sealed class Intercity
             decimal moved=b.Pay(buyer,Acct.Outside,offer,"缺料后另购境外现货");
             if(moved>0)
             {
-                decimal deliver=decimal.Round(moved/quote,6,MidpointRounding.AwayFromZero);
+                decimal deliver=Math.Min(open,decimal.Round(moved/quote,6,MidpointRounding.AwayFromZero));
                 imported[k]+=deliver; units+=deliver; paid+=moved;
                 b.Set($"Engine.import.{k}",imported[k]);
-                b.Foreign.Add(new(c,k,deliver,moved,b.Payments.Count));
+                b.Foreign.Add(new(c,k,deliver,moved,b.Payments.Count){Spot=true});
             }
         }
         return new(wanted,paid,units);

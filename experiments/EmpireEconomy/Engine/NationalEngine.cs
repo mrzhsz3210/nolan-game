@@ -47,6 +47,7 @@ public sealed partial class NationalEngine
                 throw new InvalidOperationException($"月份 {month} 已关账、跳期或超出研究期限。当前已结 {current.Month} 月。");
             var next=Duplicate(current,true);
             next.Month=month;
+            for(int k=0;k<16;k++) next.Extra.Remove($"Engine.import.{k}");
             AttachMarket(next);
             var modules=Modules();
             foreach(var (phase,role) in Sequence)

@@ -110,7 +110,10 @@ public readonly record struct Shipment(int From,int To,int Industry,decimal Unit
 {
     public int PaymentNumber { get; init; } // 对应本月 Payments 中从 1 开始的唯一付款凭证
 }
-public readonly record struct ImportLot(int City,int Industry,decimal Units,decimal Paid,int PaymentNumber);
+public readonly record struct ImportLot(int City,int Industry,decimal Units,decimal Paid,int PaymentNumber)
+{
+    public bool Spot { get; init; } // 为真时按缺料后追加的进口品目列示，否则沿用企业原进口合同
+}
 public readonly record struct Notice(int City,int Industry,string Source,string Text);
 
 public sealed class Book
