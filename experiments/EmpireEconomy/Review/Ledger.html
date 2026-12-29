@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>诺岚的二十年 · 经济对照册</title>
+<style>
+:root{--paper:#f7f4e9;--ink:#162d34;--muted:#526264;--rule:#cfc8b7;--teal:#116963;--red:#ad4327;--ochre:#d0ac6c;--serif:'Source Han Serif SC','Songti SC','Noto Serif CJK SC',SimSun,serif;font-size:15px}
+*{box-sizing:border-box}
+body{margin:0;background:#e8e6db;color:var(--ink);font:1rem/1.55 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}
+button,select,input{font:inherit;color:inherit;border:1px solid #bbb9a8;border-radius:4px}
+select,button{background:#fffffa;padding:6px 9px;cursor:pointer;max-width:100%}
+:focus-visible{outline:3px solid #bc8222;outline-offset:2px}
+button:hover{border-color:var(--teal);background:#f0f7ec}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:1420px;margin:auto;min-height:100vh;background:var(--paper);box-shadow:0 0 25px #183c4012}
+header{background:#172f37;color:#f8f5e8;padding:23px 3.2%;display:flex;align-items:center;gap:21px;position:relative;border-bottom:3px solid #bc9860}
+header svg{width:74px;color:#d9bd82;flex-shrink:0}
+.eyebrow{letter-spacing:.14em;color:#cfb67f;font-size:.78rem;font-weight:600}
+h1{font:700 2rem/1.3 var(--serif);letter-spacing:.08em;margin-top:4px}
+header aside{text-align:right;margin-left:auto;font-size:.88rem;color:#e9e3ce}
+header strong{display:block;font:700 1.5rem/1.3 Georgia,serif;color:white;letter-spacing:.05em}
+section{padding:0 3.2%}
+.picker{display:flex;flex-wrap:wrap;gap:12px 26px;margin:22px 0 14px;align-items:end}
+.picker label{display:flex;align-items:center;gap:10px;font-weight:650;min-width:0}
+.picker select{min-width:0;font-weight:500}
+#stamp{font:700 1.38rem var(--serif);margin-left:auto;white-space:nowrap}
+#story{font:700 1.42rem/1.55 var(--serif);margin-bottom:2px}
+#explain,.fine,footer{color:var(--muted);font-size:.89rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,31%);gap:25px;align-items:start;margin-top:20px}
+figure{min-width:0;margin:0;border-top:2px solid var(--ink)}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;padding:10px 0; border-bottom:1px solid var(--rule)}
+.leg strong{display:block;font:600 clamp(1.2rem,1.9vw,2rem)/1.35 'Segoe UI',sans-serif;margin:2px 0 0;overflow-wrap:anywhere}
+.leg small{font-size:.76rem;color:var(--muted);margin-left:6px}
+.a{color:var(--teal)}.b{color:var(--red)}
+#plot{width:100%;display:block;aspect-ratio:760/277;cursor:crosshair;touch-action:pan-y}
+#plot text{font:12px 'Segoe UI','Microsoft YaHei',sans-serif;fill:#566567}
+#plot line,#plot path{vector-effect:non-scaling-stroke}
+.scrub{display:flex;gap:9px;align-items:center;margin-top:2px}
+.scrub input{flex:auto;min-width:20px;accent-color:var(--teal);cursor:ew-resize}
+.scrub button{padding:5px 12px}
+#jumps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#jumps button{background:transparent;border:1px solid var(--rule);font-size:.84rem}
+#jumps button.sel,#jumps button:hover{background:var(--ink);color:#fff}
+#legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+#legend i{display:inline-block;width:13px;height:10px;vertical-align:baseline;margin-right:6px;background:#e8d9b880}
+#legend i.tail{background:#dee6e0}
+.detail{border-top:2px solid var(--ink);background:#efeddf;padding:15px 17px 18px}
+.detail h2{font:700 1.2rem/1.55 var(--serif)}
+#delta{display:block;font-weight:700;font-size:1.28rem;overflow-wrap:anywhere;margin:5px auto 10px}
+#delta em{font-size:.78rem;color:var(--muted);font-style:normal;font-weight:400}
+table{border-collapse:collapse;font-size:.88rem;width:100%;text-align:right;table-layout:fixed}
+th,td{border-bottom:1px solid #d6d0bf;padding:8px 0;overflow-wrap:anywhere}
+td:first-child,th:first-child{text-align:left;width:41%;padding-right:4px}
+td button{font-size:.84rem;border:none;background:none;border-radius:0;padding:1px;text-align:left;text-decoration:underline;text-decoration-color:#c1b696;text-underline-offset:3px;}
+td button.chosen{font-weight:bold;color:var(--ink)}
+#delta.note{font-size:.98rem}
+.detail p{margin-top:11px}
+details{border-top:1px solid var(--rule);margin:16px 0 0;padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:9px 0;max-width:100ch}
+footer{padding:14px 3.2%;border-top:3px double var(--rule);display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}
+@media (max-width:950px){.layout{grid-template-columns:1fr}.detail td,.detail th{padding:6px 0}.picker #stamp{margin:0}.picker label{max-width:100%}}
+@media (max-width:590px){:root{font-size:14px}header{gap:10px;padding:16px 3%}header svg{width:48px}header aside{display:none}h1{font-size:1.65rem}.picker{margin-top:16px;gap:11px}.picker label{display:grid;grid-template-columns:4.1em minmax(0,1fr);width:100%}.picker select{width:100%;max-width:100%}#plot{aspect-ratio:1.56}.leg{gap:4px}.leg small{display:block;margin:0}#story{font-size:1.25rem}}
+@media print{body{background:#fff}main{box-shadow:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}button,select{appearance:none}.scrub,#jumps{display:none}.layout{grid-template-columns:1.85fr 1.05fr;gap:14px}table{font-size:.75rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+<circle cx="40" cy="40" r="37"/><circle cx="40" cy="40" r="33" stroke-dasharray="1 4.18" stroke-width="3"/>
+<path d="M14 49Q40 36 66 49M17 55Q40 42 63 55M22 60Q40 50 58 60M29 64Q40 59 51 64"/>
+<path d="M24 42V24l9 10 7-18 7 18 9-10v18M19 42h42M40 25v17M30 43l-3-10m23 10 3-10" stroke-width="2"/>
+<path d="m40 6 1.5 3.4L45 11l-3.5 1L40 16l-1.4-4-3.6-1 3.6-1.6z" fill="currentColor"/>
+</svg>
+<div><div class="eyebrow">道阻且长　／　帝国经济对照册</div><h1>诺岚的二十年</h1></div>
+<aside><strong>1028 — 1047</strong>20 城　·　16 行业　·　240 个月</aside>
+</header>
+<section>
+<div class="picker">
+<label>比较情境<select id="case" aria-label="比较情境"></select></label>
+<label>观察指标<select id="measure" aria-label="观察指标"></select></label>
+<div id="stamp" aria-live="polite"></div>
+</div>
+<h2 id="story"></h2>
+<p id="explain"></p>
+<div class="layout"><figure>
+<div class="leg">
+<div class="a">━　<span id="a"></span><strong id="aval"></strong></div>
+<div class="b">┄　<span id="b"></span><strong id="bval"></strong></div>
+</div>
+<svg id="plot" viewBox="0 0 760 277" aria-label="两份推演的逐月结果，点击月份查阅细节" role="img"></svg>
+<div class="scrub"><button id="prev" aria-label="上个月">‹</button><input aria-label="结账月份" type="range" id="month" min="1" max="240" value="54"><button id="next" aria-label="下个月">›</button></div>
+<div id="jumps"></div><div id="legend" class="fine"><span><i></i>政策作用期</span><span><i class="tail"></i>后十年研究延长段</span><span>折线按本项范围缩放</span></div>
+</figure>
+<aside class="detail">
+<h2>当月对照</h2><span id="delta"></span><table>
+<thead><tr><th>点击换指标</th><th class="a">参照</th><th class="b">对照</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="fine" id="context"></p>
+</aside></div>
+<details><summary>怎样读这些数字</summary>
+<p>两条线都从同一份 1028 年开局按月推演。图中显示实算的当月值。金额过大时按万洛朗显示，差额始终用原始单位计算。实线是参照，虚线是对照。差额等于对照减参照。正负只表示变化方向。</p>
+<p>产出和库存按基期等价量计。全国实际增加值已扣除中间投入。居民基本消费加改善消费等于家庭消费，缺钱和缺货只算基本生活缺口。居民实际拿到的工资含补发旧欠，企业新增借款仅含已到账本金，存款与欠薪取当月底余额。持证、设备、施术负荷和工日均指铎林机械制造业。中央现金含民生专款，其余现金仍要按预算安排。下工余力和复工前余力是持证班组的相对量，不能直接推断某个人的经历。不同年份首尾相接，近似重合的曲线可用月份滑块和差额核对。</p>
+<p>这是独立经济实验。政策力度、资产初值、行业参数与冲击时点供试算。沿用现有剧本以外的年份检验长期运转，不能据此推断人物经历、战争、皇位或革命。此页可离线翻阅。要换种子、调政策或打开某城某业的分账，请使用随包的统计年鉴程序。</p>
+</details></section>
+<footer><span>诺岚帝国　◇　经济研究　/　独立核算</span><span id="version"></span></footer>
+</main>
+<script type="application/json" id="history">/*HISTORY*/</script>
+<script>
+"use strict";
+const {data,policy,version}=JSON.parse(document.getElementById('history').textContent);
+const $=x=>document.getElementById(x);
+const metric={
+  Dorlin:['铎林机械业增加值','基期洛朗'],Output:['铎林机械业产出','等价量'],Sales:['铎林机械业销售','洛朗'],Workdays:['机械业总工日','工日'],ArcaneDays:['施术劳动','工日'],Licenses:['持证人员','人'],Trainees:['在训人员','人'],Equipment:['法术设备','相对量'],Mana:['下工魔力','%',100],Focus:['下工心力','%',100],NextMana:['复工前魔力','%',100],NextFocus:['复工前心力','%',100],Calibration:['设备校准量','相对量'],Load:['复工前疲劳','%',100],Efficiency:['合格产能倍率','倍'],
+  Real:['全国实际增加值','基期洛朗'],Jobs:['在岗人数','人'],Moved:['迁入人次','人次'],Wages:['实际发薪','洛朗'],Payroll:['本月应发','洛朗'],WageDebt:['企业欠薪','洛朗'],Purchases:['家庭消费','洛朗'],Need:['居民基本需要','洛朗'],BasicPurchased:['居民基本消费','洛朗'],Improved:['改善消费','洛朗'],StoppedDays:['铎林停工少做','工日'],StopPaid:['停工互助实领','洛朗'],CashGap:['缺钱','洛朗'],StockGap:['缺货折价','洛朗'],Arrears:['赊欠余额','洛朗'],
+  Rate:['政策年利率','%',100],Interest:['企业实付利息','洛朗'],NewLoans:['企业新贷','洛朗'],FirmLoans:['企业债务','洛朗'],Deposits:['家庭存款','洛朗'],BankCash:['银行现金','洛朗'],BankLoss:['损失准备','洛朗'],Investment:['企业投资','洛朗'],CrossCity:['跨城货款','洛朗'],CentralCash:['中央现金','洛朗'],Restricted:['其中民生专款','洛朗'],OtherCentral:['其余中央现金','洛朗'],AidPaid:['家庭救济实领','洛朗'],CentralDebt:['中央债务','洛朗'],CityDebt:['地方债务','洛朗'],Remitted:['地方上缴','洛朗'],Tax:['地方税收','洛朗'],TrainingCostsAndDevices:['法术成本','洛朗']
+};
+const work=['Dorlin','Licenses','Trainees','Equipment','Mana','Focus','NextFocus','Load','Efficiency'];
+const capital=['Rate','Interest','NewLoans','FirmLoans','BankCash','BankLoss','Investment','Real'];
+const people=['Jobs','Moved','Wages','Purchases','CashGap','StockGap','Arrears','Deposits'];
+const cases=[
+ ['扩单后提高施术强度','orders','overload','只扩单','扩单并加派施术','工场赶单，能连续撑几个月？','观察同一批订单下的铎林机械业。拖动月份看施术工日、疲劳和实际增加值怎样一起变化。','Focus',work],
+ ['加派施术后再培养','overload','training','高负荷','高负荷并加大培养','招进来的学员，什么时候能独立工作？','先比较在训与持证人数。培养需要时间和带教，结业前无法替代独立的持证工。','Licenses',work],
+ ['加派施术后再添设备','overload','equipment','高负荷','高负荷并加购设备','新设备交到工场，产出就会立刻增加吗？','观察设备、施术工日和产出。运到、校准、投入使用与完成交货是不同的事。','Equipment',work],
+ ['紧缩与宽松的贷款额度','tight','loose','收紧信贷','放宽信贷','银行多放出去的钱，能带来多少新生产？','先看实际放款和企业投资，再看企业债务、利息与全国实际增加值。','NewLoans',capital],
+ ['政策利率上下调整','rateDown','rateUp','下调利率','上调利率','利率变动后，哪一期开始多付利息？','旧债按合同履行。比较政策利率、企业实际付息、在贷本金与后续投资。','Interest',capital],
+ ['铎林运输受阻','base','blockade','常态','铎林运力受限','路不通，缺粮与缺钱会同时出现吗？','受限的是进出铎林的运力。比较本地生产、其他城市的替代供货与全国居民的缺口。','CrossCity',['CrossCity','Dorlin','StockGap','CashGap','Wages','Purchases','Moved','Real']],
+ ['铎林机械工停工','base','strike','常态','部分停工','原有班次少了，哪一笔收入先动？','先看当月能否排满工班。按本月原有条件另算不停工的工日，减去实际工日，才能核定停工互助。上个月造成的差异不重复计入。','StoppedDays',['Workdays','StoppedDays','StopPaid','Dorlin','Wages','WageDebt','Arrears','Purchases','Real']],
+ ['救济安排','base','aid','常态','提高救济优先度','财政的取舍怎样传到家庭？','先看中央现金里有多少是民生专款，再看家庭实领、消费和缺口。专款包含在国库余额内，其余资金还要偿债和采购。','AidPaid',['CentralCash','Restricted','OtherCentral','CityDebt','Remitted','AidPaid','Purchases','CashGap','StockGap']],
+ ['金融压力','base','crisis','常态','金融压力','银行的现金压力怎样影响工场？','顺着银行现金、实际放款、企业投资和工资的变化看。研究情形不推断正式剧情。','BankCash',capital],
+ ['直到第 20 年才干预','base','last','常态','第 20 年加息与停工','第 229 个月，经济还会对新决定作出反应吗？','两个相同开局连续运行十九年，最后一年才加入两项变化。前十九年的所有月度观测应逐期一致。','Workdays',['Rate','Workdays','Interest','NewLoans','Wages','Dorlin','Real','Deposits']],
+ ['施策跨过第十年','base','late','常态','维廷根与全国联合调整','跨过十年，运输、工场和银行还会互相影响吗？','从第 114 月起，维廷根提高机械订单、施术强度和培养力度，运力受限。全国收紧信贷并加息。这一组用来观察综合影响，单项作用请另选对照。','CrossCity',['CrossCity','NewLoans','Interest','Wages','Jobs','Purchases','CashGap','Real']],
+ ['同一制度下的两个年景','base','otherSeed','年景甲','年景乙','只换一组可复现的扰动，同样的制度能走多远？','两份账使用同一套政策、不同的可复现种子。按年比较全国生产、居民收支和人口流动。','Real',['Real',...people.slice(0,7)]]
+];
+const num=(x,d=2)=>Number(x).toLocaleString('zh-CN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const integer=new Set(['Jobs','Moved','Licenses','Trainees']);
+let xNow=54, pair=cases[0], key='Load', chart={};
+const stamp=m=>(1028+Math.floor((m-1)/12))+' 年 '+String((m-1)%12+1).padStart(2,'0')+' 月';
+function val(m,k=key){return m[k]*(metric[k][2]||1)}
+function value(x,k,mini=false){
+ let d=integer.has(k)?0:['Efficiency','Load','Equipment'].includes(k)?4:2;
+ if(mini&&Math.abs(x)>=10000) return num(x/1e4,2)+'万';
+ return num(x,d)
+}
+const compact=(m,k)=>value(val(m,k),k,true)+(metric[k][1]==='%'?'%':metric[k][1]==='倍'?'×':'');
+function win(){const q=policy[pair[2]];return [q.Start,Math.min(q.Start+q.Duration-1,240)]}
+function setCases(){
+ const options=(el,rows)=>{for(const [v,t] of rows)el.add(new Option(t,v))};
+ options($('case'),cases.map((r,i)=>[i,r[0]]));
+ options($('measure'),Object.entries(metric).map(([k,d])=>[k,d[0]]));
+ $('case').onchange=()=>select(+$('case').value);
+ $('measure').onchange=()=>{key=$('measure').value;render()};
+ $('prev').onclick=()=>go(xNow-1);$('next').onclick=()=>go(xNow+1);
+ $('month').oninput=()=>go(+$('month').value);
+ $('plot').onclick=e=>{let box=$('plot').getBoundingClientRect();go(Math.round(((e.clientX-box.left)/box.width*chart.w-chart.l)*239/(chart.w-chart.l-16)+1))};
+ $('rows').onclick=e=>{const k=e.target.dataset.key;if(k){key=k;render()}};
+ $('version').textContent='试算版本　'+version;
+ window.addEventListener('resize',render);
+ select(0)
+}
+function select(i){
+ pair=cases[i];key=pair[7];
+ const [a,b]=win();xNow=pair[2]==='otherSeed'?240:pair[2]==='last'?229:pair[2]==='late'?121:pair[2]==='overload'?37:b;
+ $('a').textContent=pair[3];$('b').textContent=pair[4];$('story').textContent=pair[5];$('explain').textContent=pair[6];
+ $('legend').firstChild.style.display=pair[2]==='otherSeed'?'none':'';
+ const jumps=pair[2]==='otherSeed'?[[1,'开局'],[12,'首年末'],[120,'十年末'],[240,'二十年末']]:[[1,'开局'],[a-1,'生效前'],[a,'生效月'],[b,'期末'],[b+1,'次月'],[120,'十年末'],[240,'二十年末']];
+ const listed=new Set();$('jumps').replaceChildren();
+ for(const [i,title] of jumps.sort((x,y)=>x[0]-y[0])){if(i<1||i>240||listed.has(i))continue;listed.add(i);let b=document.createElement('button');b.textContent=title;b.dataset.t=i;b.onclick=()=>go(i);$('jumps').appendChild(b)}
+ render()
+}
+function go(m){xNow=Math.max(1,Math.min(240,m));render()}
+function render(){
+ const ref=data[pair[1]], alt=data[pair[2]], m=xNow-1, d=metric[key], av=val(ref[m]), bv=val(alt[m]);
+ $('month').value=xNow;$('measure').value=key;$('stamp').textContent=stamp(xNow);
+ $('prev').disabled=xNow===1;$('next').disabled=xNow===240;
+ $('jumps').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',+x.dataset.t===xNow));
+ $('aval').innerHTML=value(av,key)+'<small>'+d[1]+'</small>';
+ $('bval').innerHTML=value(bv,key)+'<small>'+d[1]+'</small>';
+ const delta=bv-av, deltaUnit=d[1]==='%'?' 个百分点':' '+d[1];
+ const close=Math.abs(delta)<1e-8;
+ const deltaText=integer.has(key)||Math.abs(delta)>=.01?value(Math.abs(delta),key):Math.abs(delta)<1e-6?'不足 0.000001':num(Math.abs(delta),6);
+ $('delta').innerHTML=close?'本月相同':(delta>0?'+':'−')+deltaText+deltaUnit;
+ $('rows').innerHTML=pair[8].map(k=>'<tr><td><button data-key="'+k+'" class="'+(key===k?'chosen':'')+'" title="'+metric[k][1]+'">'+metric[k][0]+'</button></td><td class="a">'+compact(ref[m],k)+'</td><td class="b">'+compact(alt[m],k)+'</td></tr>').join('');
+ const find=ref.findIndex((x,i)=>Math.abs(val(x)-val(alt[i]))>1e-8);
+ const [a,b]=win();
+ $('context').textContent=(pair[2]==='otherSeed'?'全期使用不同种子。':'作用期为 '+stamp(a)+'至 '+stamp(b)+'。')+(find===-1?'两份账在该指标上始终一致。':d[0]+'首次出现差异在 '+stamp(find+1)+'。')+'数值以实际推演为准。';
+ const small=window.innerWidth<590, w=small?485:760, h=small?312:277,l=small?78:92;
+ chart={w,l};
+ const lines=[ref.map(x=>val(x)),alt.map(x=>val(x))],all=lines.flat();
+ let min=Math.min(...all),max=Math.max(...all),spread=max-min;
+ if(spread===0){min=Math.min(0,min);max=Math.max(1,max*1.1)}
+ else{min=min>=0?Math.max(0,min-.09*spread):min-.09*spread;max+=.09*spread}
+ const X=i=>l+(w-l-16)*i/239, Y=v=>h-36-(h-56)*(v-min)/(max-min), fx=X(m);
+ const axis=v=>{const z=Math.abs(max-min);if(z>=1e6)return num(v/1e4,0)+'万';if(z>=1e4)return num(v/1e4,2)+'万';if(z>40)return num(v,0);if(z>.1)return num(v,2);return num(v,5)};
+ let src='<rect x="'+X(119.5)+'" width="'+(X(239)-X(119.5))+'" y="13" height="'+(h-48)+'" fill="#dee6e0"/>';
+ if(pair[2]!=='otherSeed')src+='<rect x="'+X(Math.max(0,a-1.5))+'" width="'+(X(Math.min(239,b-.5))-X(Math.max(0,a-1.5)))+'" y="13" height="'+(h-48)+'" fill="#e8d9b8" fill-opacity=".55"/>';
+ for(let i=0;i<=4;i++){
+  let v=min+(max-min)*i/4,y=Y(v);src+='<path d="M'+l+' '+y+'H'+(w-16)+'" stroke="#b5b2a8" stroke-dasharray="3 4" fill="none"/><text x="'+(l-8)+'" y="'+(y+4)+'" text-anchor="end">'+axis(v)+'</text>'
+ }
+ for(const i of small?[0,60,120,180,228]:[0,36,72,108,144,180,204,228]){
+  src+='<text x="'+X(i)+'" y="'+(h-10)+'" text-anchor="middle">'+(1028+Math.floor(i/12))+'</text>'
+ }
+ const cl=['#116963','#ad4327'];
+ for(const j of [0,1]){
+  const path=lines[j].map((v,i)=>(i===0?'M':'L')+X(i).toFixed(2)+' '+Y(v).toFixed(2)).join(' ');
+  src+='<path d="'+path+'" stroke="'+cl[j]+'" stroke-width="2" '+(j?'stroke-dasharray="5 3" ':'')+'stroke-linejoin="round" fill="none"/>';
+ }
+ src+='<path d="M'+fx+' 12V'+(h-35)+'" stroke="#213d43"/>';
+ for(let j=0;j<2;j++)src+='<circle r="'+(j===0?5:3)+'" cx="'+fx+'" cy="'+Y(lines[j][m])+'" fill="'+cl[j]+'" stroke="#fff" stroke-width="1.5"/>';
+ $('plot').setAttribute('viewBox','0 0 '+w+' '+h);$('plot').innerHTML=src
+}
+setCases();
+</script></body></html>

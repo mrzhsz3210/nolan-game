@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>EmpireReview</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Ledger.html" LogicalName="Ledger.html" />
+    <ProjectReference Include="../EmpireEconomy.csproj" />
+  </ItemGroup>
+</Project>
