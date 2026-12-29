@@ -242,6 +242,9 @@ internal sealed class Suite
             "公主收到清册后可区分");
         string Letter(string plan,int time,int role=2) =>
             string.Join("", Voices.Read(Sample(plan),time,role,false).Paragraphs);
+        Ensure(Voices.Read(h,1,2,false).Office=="受托查访" && Letter("regular",1).Contains("呈报意见") &&
+            Voices.Read(h,2,2,false).Office=="政务会议" && Letter("regular",2).Contains("敕令已经生效") &&
+            Voices.Read(h,3,2,false).Office=="政务会议","首次敕令前后依第 74 章核对月末权限");
         foreach(var plan in new[]{"empty","watch","late"})
         {
             var nov = Letter(plan,11);
