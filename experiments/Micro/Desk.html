@@ -77,7 +77,7 @@ let tab=0,home=0,m=0,setup,plans=[],pinned=[],scenario=[],janUndo=[],epochs=0,en
 const presets=['起伏的一年','常月足班','繁忙年 · 追心愿','两月缺工再延薪']
 const shifts=['依年景','24 日 · 足班','20 日 · 减班','27 日 · 加班','停工','10 日 · 短班','24 日 · 延至下月','25 日 · 多一天']
 const markets=['平价足货','食品涨两成','柴只到四成','食品只到七成','粮涨两成、柴涨两成半','租金涨一成']
-const aids=['无实领','核实后实领 4','已拨 4 · 下月领取','到站 4 · 漏领','领到柴烛 · 最多抵 4','尚未核实','工会互助实领 2']
+const aids=['本月无新增救助批次','核实后实领 4','已拨 4 · 下月领取','到站 4 · 漏领','领到柴烛 · 最多抵 4','尚未核实','工会互助实领 2']
 const pick=(k,v)=>{plans[home][m][k]=v;render()}
 const setting=(k,title,a)=>select(title,a,plans[home][m][k],`pick('${k}',+this.value)`,k)
 const box=(k,title,disabled)=>check(title,plans[home][m][k],`pick('${k}',this.checked)`,k,disabled)
