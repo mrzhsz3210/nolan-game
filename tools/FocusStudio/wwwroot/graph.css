@@ -1,0 +1,163 @@
+/* Only the diagram owns these controls. Keep dimensions in sync with graph.js. */
+#graph { min-width: 0; min-height: 0; overflow: hidden; isolation: isolate; }
+#graph .fg-frame {
+  --fg-ink: #242426;
+  --fg-wine: #962e31;
+  --fg-leaf: #386056;
+  --fg-paper: #fffdf7;
+  --fg-border: #cec7b9;
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  contain: layout paint;
+  outline: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  color: var(--fg-ink);
+  font: 13px/1.4 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  background: #f2efe7 radial-gradient(circle, #c8c2b7 .85px, transparent 1px) 0 0 / 24px 24px;
+  container-type: inline-size;
+}
+#graph .fg-frame [hidden] { display: none !important; }
+#graph .fg-frame :is(button, span, canvas) { box-sizing: border-box; }
+#graph .fg-frame button {
+  appearance: none;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  box-shadow: none;
+  background: transparent;
+}
+#graph .fg-frame :is(button, canvas):focus-visible,
+#graph .fg-frame:focus-visible { outline: 2px solid var(--fg-wine); outline-offset: 2px; }
+#graph .fg-frame:focus-visible { outline-offset: -2px; }
+#graph .fg-paper { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; }
+#graph .fg-lines { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+#graph .fg-lines > path { fill: none; stroke-width: 1.55; stroke-linejoin: round; }
+#graph .fg-lines > .fg-any { stroke-dasharray: 6 4; }
+#graph .fg-lines > .fg-altAll { stroke-dasharray: 2 4; }
+#graph .fg-lines > .fg-on { stroke: var(--fg-wine); stroke-width: 2.5; }
+#graph .fg-frame .fg-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 178px;
+  height: 96px;
+  display: grid;
+  grid-template-rows: 17px 1fr 17px;
+  gap: 2px;
+  padding: 8px 11px;
+  align-items: center;
+  text-align: left;
+  white-space: normal;
+  border: 1px solid #bdb5a7;
+  border-radius: 5px;
+  box-shadow: 0 2px 3px #28211b13, 0 1px 0 #fff inset;
+  background: var(--fg-paper);
+}
+#graph .fg-card :is(.fg-head, .fg-foot) {
+  display: flex; gap: 6px; align-items: center; min-width: 0;
+  font-size: 11px; color: #6f665a; white-space: nowrap;
+}
+#graph .fg-head > :is(.fg-group, .fg-id) { overflow: hidden; text-overflow: ellipsis; }
+#graph .fg-head .fg-id, #graph .fg-days { font-family: Consolas, "Microsoft YaHei UI", monospace; font-variant-numeric: tabular-nums; }
+#graph .fg-id { color: var(--fg-wine); font-weight: 700; max-width: 58%; }
+#graph .fg-head svg { margin-left: auto; flex: none; }
+#graph .fg-name {
+  color: inherit;
+  font-weight: 650;
+  font-size: 15px;
+  line-height: 19px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+#graph .fg-state { margin-left: auto; max-width: 67px; overflow: hidden; text-overflow: ellipsis; }
+#graph .fg-card:is([data-state="待条件"],[data-state="锁定"]) { color: #676257; background: #f9f7f0; }
+#graph .fg-card:is([data-state="已办"],[data-state="可办"]) .fg-state { color: var(--fg-leaf); }
+#graph .fg-card:is([data-state="在办"],[data-state="候办"]) .fg-state { color: var(--fg-wine); font-weight: 700; }
+#graph .fg-card .fg-state::before { display: inline-block; content: ''; width: 6px; height: 6px; border-radius: 50%; margin: 0 4px 1px 0; background: currentColor; }
+#graph .fg-card[data-state="已办"] { background: #eff4eb; border-color: #b8c8bd; }
+#graph .fg-card[data-state="在办"] { border-left: 4px solid var(--fg-wine); padding-left: 8px; }
+#graph .fg-frame .fg-card.fg-neighbor { border-color: #ac7370; }
+#graph .fg-frame .fg-card:hover, #graph .fg-frame .fg-card.fg-moving {
+  box-shadow: 0 0 0 1px var(--fg-wine), 0 5px 12px #38252124;
+  border-color: var(--fg-wine);
+  z-index: 1;
+}
+#graph .fg-frame .fg-card:is([aria-pressed="true"], .fg-origin) {
+  z-index: 2;
+  background: var(--fg-wine);
+  color: var(--fg-paper);
+  border-color: #7d2729;
+  box-shadow: 0 0 0 2px #fff8ed, 0 0 0 3px var(--fg-wine), 0 4px 10px #56212833;
+}
+#graph .fg-card:is([aria-pressed="true"], .fg-origin) :is(.fg-head,.fg-foot,.fg-id,.fg-state) { color: #fff1da; }
+#graph .fg-linking .fg-card, #graph .fg-map { cursor: crosshair; }
+#graph .fg-linking .fg-card.fg-origin { outline: 2px dashed var(--fg-wine); outline-offset: 6px; }
+#graph .fg-dragging, #graph .fg-dragging .fg-card { cursor: grabbing; }
+#graph .fg-frame .fg-card.fg-moving { z-index: 4; }
+#graph .fg-small .fg-card > :not(.fg-name) { display: none; }
+#graph .fg-small .fg-card { display: flex; align-items: center; justify-content: center; box-shadow: none; border-width: 3px; }
+#graph .fg-small .fg-name { font-size: 23px; text-align: center; line-height: 30px; }
+#graph .fg-small .fg-lines > path { stroke-width: 4; }
+#graph .fg-small .fg-lines > path.fg-on { stroke-width: 7; }
+#graph .fg-frame :is(.fg-legend,.fg-bar,.fg-tip,.fg-map) {
+  position: absolute;
+  border-radius: 6px;
+  background: #fffdf7f7;
+  border: 1px solid var(--fg-border);
+  box-shadow: 0 2px 6px #261c160d;
+}
+#graph .fg-legend, #graph .fg-tip {
+  top: 14px;
+  left: 14px;
+  right: auto;
+  display: flex;
+  align-items: center;
+  padding: 7px 12px;
+  gap: 15px;
+  color: #655d52;
+  font-size: 11px;
+  pointer-events: none;
+}
+#graph .fg-legend span:not(.fg-compact)::before { content: ''; display: inline-block; width: 21px; margin: 0 6px 3px 0; border-top: 2px solid #968d7f; }
+#graph .fg-legend .fg-any::before { border-top: 2px dashed #50716c !important; }
+#graph .fg-legend .fg-altAll::before { border-top: 2px dotted #866334 !important; }
+#graph .fg-legend .fg-compact { color: #736a5e; border-left: 1px solid var(--fg-border); padding-left: 12px; }
+#graph .fg-frame .fg-tip { max-width: calc(100% - 48px); font-size: 12px; background: var(--fg-ink); color: var(--fg-paper); }
+#graph .fg-legend:empty, #graph .fg-tip:empty, #graph .fg-linking .fg-legend { display: none; }
+#graph .fg-map { width: 132px; height: 88px; bottom: 14px; right: 14px; }
+#graph .fg-bar { display: flex; bottom: 14px; left: 14px; padding: 4px; gap: 2px; }
+#graph .fg-bar .fg-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 8px;
+  font-size: 12px;
+  height: 31px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+#graph .fg-bar .fg-percent { font-variant-numeric: tabular-nums; padding: 0; width: 45px; }
+#graph .fg-bar .fg-tool:disabled { opacity: .42; cursor: default; }
+#graph .fg-bar .fg-tool:enabled:hover { color: var(--fg-wine); background: #f1e7de; }
+#graph .fg-bar .fg-tool[aria-pressed="true"] { background: var(--fg-wine); color: #fff; }
+#graph .fg-empty::after { position: absolute; inset: 0; display: grid; place-items: center; color: #6f665a; content: '当前范围内没有节点'; }
+@container (max-width: 395px) {
+  #graph .fg-legend .fg-compact, #graph .fg-bar .fg-tool:not(.fg-percent) span { display: none; }
+  #graph .fg-bar { gap: 0; }
+  #graph .fg-bar .fg-tool { padding: 0 5px; }
+}
