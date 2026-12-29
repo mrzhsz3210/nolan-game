@@ -8,5 +8,6 @@
   <ItemGroup>
     <ProjectReference Include="../Macro/Model/Nolan.Macro.Model.csproj" />
     <EmbeddedResource Include="Web/*.*" />
+    <Compile Remove="Operations/**/*.cs" />
   </ItemGroup>
 </Project>

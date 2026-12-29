@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>BankOperations</AssemblyName>
+    <RootNamespace>BankOperations</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/Nolan.Core/Nolan.Core.csproj" />
+    <!-- Keep the same internal monthly production and settlement routines without editing the macro project. -->
+    <Compile Include="../../Macro/Model/*.cs" Link="Macro/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Web/*.*" />
+  </ItemGroup>
+</Project>
