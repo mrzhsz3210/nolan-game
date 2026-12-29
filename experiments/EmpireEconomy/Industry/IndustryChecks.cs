@@ -91,6 +91,8 @@ public sealed partial class IndustryModule
         Require(shortOrder.F.JobDays > 0 && shortOrder.F.JobDays == sameOrder.F.JobDays &&
             shortOrder.F.Payroll == sameOrder.F.Payroll && shortOrder.F.Output == sameOrder.F.Output &&
             Read(sameOrder.B, sameOrder.F).CrewShort == 0, "本就无班的工日不能再扣一次");
+        Require(empty.F.CreditNeed == 330m && plain.F.CreditNeed == 0,
+            "周转需求以当月缺口和分批上限的较小者申报");
         Require(empty.F.CreditNeed > 0 && empty.F.Output == 0 && empty.F.Arrears > 0 &&
             empty.Read("fundingShort") > 0, "未提款额度不得开工或发钱");
         Require(plain.F.Output > 0 && idle.F.Plan == 0 && idle.F.Output == 0 &&

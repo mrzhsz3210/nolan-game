@@ -164,8 +164,8 @@ public sealed partial class IndustryModule : IModule
         decimal expectedCost = feasible * season * Part(f.K) + x.MonthWage * Math.Min(1, desired / gross + .25m);
         decimal buffer = Math.Min(f.Normal, expectedCost) * .85m;
         decimal due = f.Arrears + x.Read("payable") + f.Loan * .12m;
-        // 一次短借只覆盖实际缺钱部分，既有债务越高，能承接的新周转越少。
+        // 三个月周转合同分月申请，单月上限取基期月增加值的 33%。只报现实缺口，避免到期集中。
         f.CreditNeed = Round(Math.Min(Positive(expectedCost + buffer + due + f.EquipmentNeed - x.Cash),
-            Math.Min(f.Normal * .75m, Positive(2.5m * f.Normal - f.Loan))));
+            Math.Min(f.Normal * .33m, Positive(2.5m * f.Normal - f.Loan))));
     }
 }

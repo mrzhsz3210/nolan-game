@@ -37,6 +37,21 @@ public sealed partial class HomesModule
     private static int Applicants(Town c) => Math.Max(0, Math.Min(c.Jobless,
         Math.Min(c.Residents / 100 / MovingFamily, c.Residents - c.Jobless - Staff(c))));
 
+    // 月末人手按已结工日和下期岗位调整。连续两个月工班不足才加快，
+    // 不把季节性农闲、罢工当作连续滞销。专业名册由调用方留在原行业。
+    private static int ReleaseCount(Book b, Firm f, int keep)
+    {
+        string key = $"Homes.{f.C}.spare.{f.K}";
+        bool slack = f.K != 0 && f.Stop == 0 && f.JobDays < 12m * f.Jobs && keep < f.Jobs * .70m;
+        bool persistent = slack && b.Get(key) == b.Month - 1 && b.Month > 1;
+        if (slack) b.Set(key, b.Month);
+        else b.Extra.Remove(key);
+        if (keep >= f.Jobs) return 0;
+        int pace = Math.Max(1, f.Jobs / 100);
+        if (persistent) pace = Math.Max(pace, Math.Min(f.Jobs / 20, (f.Jobs - keep) / 8));
+        return Math.Min(f.Jobs - keep, pace);
+    }
+
     private static void Move(Book b)
     {
         int residents = b.Cities.Sum(c => c.Residents);
@@ -55,8 +70,8 @@ public sealed partial class HomesModule
             foreach (var f in town.Firms)
             {
                 int keep = Math.Max(f.JobsWanted, f.Licensed + f.Trainees);
-                if (keep >= f.Jobs) continue;
-                int n = Math.Min(f.Jobs - keep, Math.Max(1, f.Jobs / 100));
+                int n = ReleaseCount(b, f, keep);
+                if (n == 0) continue;
                 f.Jobs -= n;
                 town.Jobless += n;
                 released += n;

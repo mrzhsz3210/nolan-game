@@ -7,6 +7,7 @@ public sealed partial class HomesModule
     {
         CounterExamples();
         PayrollExamples();
+        ReducedShifts();
         TravelExamples();
         UpgradeExamples();
         AccountExamples();
@@ -215,6 +216,26 @@ public sealed partial class HomesModule
         m.Step(b, Phase.Migrate);
         Ensure(Rows(b, c).Sum(x => x.Cash + x.Deposit) == 816.75m &&
             c.Deposit == 70 && b.Balance(Acct.Home(0)) == 746.75m, "家庭总资产守恒");
+    }
+
+    private static void ReducedShifts()
+    {
+        var town = SampleTown(0);
+        var b = new Book { Cities = [town] };
+        var f = town.Firms[Machine];
+        int Month(int m, int keep = 50, decimal stop = 0, int days = 10)
+        {
+            b.Month = m;
+            f.JobDays = days * f.Jobs;
+            f.Stop = stop;
+            return ReleaseCount(b, f, keep);
+        }
+        Ensure(Month(1) == 1 && Month(2) == 5, "连续严重缺班才加快转岗");
+        Ensure(Month(3, stop: .25m) == 1 && Month(4) == 1, "停工打断连续缺班判定");
+        Ensure(Month(5, days: 12) == 1 && Month(6) == 1, "排满十二日不算严重缺班");
+        Ensure(Month(7, 70) == 1 && Month(8, 100) == 0 && Month(9) == 1, "岗位回升清除观察");
+        f.K = 0;
+        Ensure(Month(10) == 1 && Month(11) == 1, "种植业农闲不加速转岗");
     }
 
     private static void TravelExamples()
