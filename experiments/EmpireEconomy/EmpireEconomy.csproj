@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Nolan.EmpireEconomy</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Nolan.Core/Nolan.Core.csproj" />
+    <Compile Include="Contracts.cs;Engine/**/*.cs;Industry/**/*.cs;Homes/**/*.cs;Arcana/**/*.cs;Fiscal/**/*.cs;Bank/**/*.cs"
+             Exclude="**/bin/**;**/obj/**;Engine/Cli/**" />
+  </ItemGroup>
+</Project>
