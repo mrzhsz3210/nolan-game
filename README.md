@@ -6,6 +6,20 @@
 
 **维护策划请从[分工与版本流程](docs/策划协作流程.md)开始。** 全部编号章直接在 Git 中维护，以整合后的本机 `main` 为准。仓库另含程序、工程规范、构建检查与文案技能副本。原始世界观和私人工作稿由作者另行保管。
 
+## 诺岚的二十年
+
+[下载统计年鉴 · Windows x64](https://github.com/mrzhsz3210/nolan-game/releases/download/empire-economy-preview-20261230/Nolan-EmpireEconomy-win-x64-20261230.zip)　·　[下载离线 .NET 实践包](https://github.com/mrzhsz3210/nolan-game/releases/download/empire-economy-preview-20261230/Nolan-Economy-Practice-net10-20261230.zip)　·　[预发布与校验值](https://github.com/mrzhsz3210/nolan-game/releases/tag/empire-economy-preview-20261230)
+
+铎林接到同一批订单。让施术者赶工、给工场添设备，或抽几名师傅带学徒，十八个月后哪一局交货更多？在[全国统计年鉴](experiments/EmpireEconomy/README.md)里，从同一起点推演二十城的 240 个月，自己改利率、运力和施术强度，再沿着工资和货款查到普通人家。
+
+- **直接试玩**　完整解压 Windows 包，双击 `NationalDesk.exe`。保留控制台，浏览器会打开本机年鉴。想先看数据，直接打开同包的「诺岚的二十年.html」，共有 13 组离线对照。
+- **自己动手**　[四项 C# 实践](package/README.md)使用同一引擎。完整解压实践包，在项目目录运行 `dotnet run -c Release`。需要 .NET 10 SDK，依赖从随包附带的本地 NuGet 源还原。
+- **从小处查账**　[白榆与铎林](experiments/LinkedEconomy/README.md)把观察范围缩到两城两年，逐月核对磨坊工钱、冬赈、柜台欠款和隔月订单。
+
+这些项目供独立试演和验证。正篇之后的年份只用于核对长期运行。
+
+## 其他试玩与工具
+
 **编排国策与事件**　[下载三篇国策与文案编辑室 · Windows x64](https://github.com/mrzhsz3210/nolan-game/releases/tag/focus-studio-preview-20261229) · [使用说明](tools/FocusStudio/README.md) · [构建与检查](docs/构建与验证.md#国策与文案编辑室)
 
 完整解压，双击 `FocusStudio.exe`。在「试排 → 试排工具」里试奥斯温的「铁路第一问」、伊蕾娜的「白榆上门」或卡拉的「十月大会」。内置 693 个节点，用于编排和试算。已有私人稿件会优先打开，换包前可用「稿件 → 导出完整 JSON」留一份副本。

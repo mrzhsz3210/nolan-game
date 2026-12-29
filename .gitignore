@@ -35,6 +35,8 @@ coverage/
 *.dll
 *.log
 *.tpz
+*.nupkg
+*.snupkg
 
 # Local playthroughs and working data
 saves/
