@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白榆市民的一年 · 道阻且长</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeae0;color:#272823;font:15px/1.65 "Microsoft YaHei UI",sans-serif;--red:#963125;--paper:#fcfaf4;--green:#23625a;--line:#d7d0c0;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font-family:"Songti SC","SimSun",serif;font-weight:bold}
+h1{font-size:clamp(27px,3vw,42px);letter-spacing:.05em;line-height:1.3}
+h2{font-size:23px;line-height:1.4}h3{font-size:18px}a,button,input,select{font:inherit}button,select{color:inherit;cursor:pointer;background:#fffdf8;border:1px solid #bdb5a6;border-radius:4px;padding:7px 12px}button:hover,select:hover{border-color:var(--red);color:var(--red)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c17f36;outline-offset:2px}
+button:disabled{opacity:.48;cursor:default}.active,button.primary{background:var(--red);color:white;border-color:var(--red)}button.primary:hover,button.active:hover{background:#72251b;color:white}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--red);vertical-align:middle;margin:0 6px 2px 0}
+header{background:#262c2a;color:#faf5e6;border-top:5px solid #ad4533}
+.wrap{width:min(1280px,94%);margin:auto}.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{flex-wrap:nowrap;position:relative;padding:18px 0;overflow:hidden}
+#town{position:absolute;right:0;bottom:0;width:48%;height:112px}
+.kicker{font:600 12px/1.7 system-ui;letter-spacing:.16em;color:var(--red);margin-bottom:4px}
+header .kicker{color:#ebba92}nav{border-bottom:1px solid #b7ae9b;background:var(--paper)}
+nav button{padding:12px 21px;border:0;border-radius:0;background:none;font-weight:600;white-space:nowrap}
+nav .wrap{display:flex;overflow:auto;align-items:center}nav small{margin-left:auto;white-space:nowrap}
+main{padding:18px 0 32px}.panel{background:var(--paper);padding:19px 21px;border:1px solid var(--line);border-radius:5px;min-width:0}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(302px,31%) minmax(0,1fr);align-items:start}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:13px}.stack{display:grid;gap:12px;min-width:0}
+.flex{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.lead{padding:8px 0 14px}
+small,.sub,footer{font-size:13px;color:#645e53}.sub{margin:5px 0}.note{padding:11px 14px;background:#f4e9d9;border-left:3px solid #ba7536;font-size:14px}.good{color:var(--green)}.bad{color:var(--red)}
+label{display:block;font-size:14px}label select{display:block;width:100%;padding:6px;margin-top:3px}.check{padding:4px 0}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin:0 0 15px}.months button{padding:6px 1px;line-height:1.4;font-size:14px}
+.months span{display:block;font-size:12px}.months .active span{color:#fff}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:9px;padding:10px 0}
+.stat{padding:6px 8px;border-top:2px solid #c5b9a3;background:#f5f2e9}.stat b{font:600 clamp(19px,1.8vw,26px)/1.45 Georgia,serif;display:block;overflow-wrap:anywhere}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;text-align:right}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px}th{font-size:13px;color:#565246;background:#eeeade;font-weight:600}
+td:first-child,th:first-child{text-align:left}tbody tr:hover{background:#f2eddf}tbody tr.current{background:#f5e6cf}
+hr{border:0;border-top:1px solid var(--line);margin:11px 0}summary{font-weight:bold;color:var(--green);cursor:pointer;padding:6px 0}
+.break{margin-top:15px}.money{font:600 32px/1.5 Georgia;color:var(--red)}.ink{background:#263c38;color:var(--paper)}.ink small{color:#bad2c7}
+.strip{display:flex;height:9px;overflow:hidden;border-radius:2px;margin:7px 0}.strip span{min-width:0}
+.stamp{border:2px solid var(--red);color:var(--red);padding:2px 9px;letter-spacing:.12em;font-weight:bold;transform:rotate(-3deg)}
+.story{max-width:860px;margin:10px auto}.story .panel{padding:28px}.speech{font:600 21px/2 "SimSun",serif;padding:20px 0}
+.coin{border:2px solid #98703b;outline:1px dashed #98703b;outline-offset:-7px;border-radius:50%;background:#ebcd8e;color:#5d4020;display:grid;place-content:center;width:85px;height:85px;font:600 38px Georgia}
+footer{padding:12px 0 26px;border-top:1px solid #b7ae9b}#err{color:var(--red);font-weight:bold}
+@media(max-width:930px){.grid{grid-template-columns:1fr}.months{grid-template-columns:repeat(6,1fr)}nav small{display:none}.panel{padding:15px}.half{grid-template-columns:1fr}.grid aside.stack{grid-template-columns:repeat(2,minmax(0,1fr))}.grid aside>h2,.grid aside>.note,.grid aside>.flex,.grid aside>.wide{grid-column:1/-1}}
+@media(max-width:620px){#town{opacity:.25}.top>div{z-index:1}.grid aside.stack{grid-template-columns:1fr}nav button{padding:10px;font-size:14px}.months button{font-size:13px}.months span{font-size:11px}.stack{gap:9px}.wrap{width:95%}.stats{grid-template-columns:repeat(2,1fr)}.story .panel{padding:16px}h2{font-size:21px}}
+</style>
+<header><div class="wrap top"><div><div class="kicker">道阻且长　/　诺岚帝国　·　生活研究　01</div><h1>白榆市民的一年</h1></div>
+<svg id="town" viewBox="0 0 560 120" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs><pattern id="windows" width="16" height="15" patternUnits="userSpaceOnUse"><rect width="16" height="15" fill="#232a27"/><path d="M4 3h5v8H4z" fill="#e1c79a"/></pattern>
+<g id="house"><path d="M0 48V12L17 0l17 12v36" fill="url(#windows)" stroke="#e1c79a"/><path d="M-3 14L17 -2l21 16M8 16H27M8 30H27" stroke="#e1c79a" fill="none"/></g>
+<g id="tree"><path d="M0 60V0m0 38-15-16m15 9 17-17M0 19-9-9M-10 28l-1-17M6 25l1-19M0 48l17-14" stroke="#d8c4a3" fill="none"/></g></defs>
+<circle cx="394" cy="58" r="47" fill="#b74b38"/><path d="M0 99L94 70l25 4 46-30 68 31 80-19 53 12 52-8 48 20 94-34v74H0" fill="#52635b"/>
+<path d="M240 104V61l26 7V56l26 8V53l22 10V18h10v42l25 7V41h9v28h19v35" fill="url(#windows)" stroke="#e1c79a"/>
+<path d="M321 14Q296 2 261 11T200 6M356 36Q323 25 283 34T199 25" fill="none" stroke="#889189"/>
+<use href="#tree" x="92" y="47"/><use href="#house" x="119" y="62"/><use href="#house" x="157" y="53"/><use href="#house" x="196" y="59"/><use href="#tree" x="238" y="49"/>
+<use href="#house" x="376" y="62"/><use href="#house" x="411" y="46"/><use href="#house" x="446" y="54"/><use href="#tree" x="498" y="33"/><use href="#house" x="519" y="58"/>
+<path d="M42 99H560v21H8" fill="#262c2a"/><path d="M38 99H560M122 105h93m-50 6h111m13-5h165m-128 9h69m34-3h75" stroke="#cfb991"/></svg></div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<div class="wrap" id="err" role="alert"></div><main class="wrap" id="app"></main>
+<footer class="wrap">白榆 · 独立经济实验　/　金额为洛朗，1 洛朗 = 100 赫勒。算例与新增假设仅供试验。刷新页面重开，不写入正篇。</footer>
+<script>
+const $=id=>document.getElementById(id),app=$('app')
+const fmt=(x,d=2)=>Number(x).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d})
+const f=x=>fmt(x), gap=x=>x?`<b class="bad">${f(x)}</b>`:'—'
+const cats=['食品','住房','柴与照明','衣物日用','生活服务']
+const tabs=['家庭岁月','一洛朗','仓场百户','磨坊与商铺','温特家']
+const opts=(values,v)=>values.map((x,i)=>`<option value="${i}" ${v===i?'selected':''}>${x}</option>`).join('')
+const select=(title,values,v,call,id)=>`<label>${title}<select id="${id}" onchange="${call}">${opts(values,v)}</select></label>`
+const check=(title,v,call,id,disabled=false)=>`<label class="check"><input type="checkbox" id="${id}" ${v?'checked':''} onchange="${call}" ${disabled?'disabled':''}>${title}</label>`
+const btn=(title,call,cl='',disabled=false)=>`<button class="${cl}" onclick="${call}" ${disabled?'disabled':''}>${title}</button>`
+const table=(heads,rows,idx=-1)=>`<div class="scroll"><table><thead><tr>${heads.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${i===idx?'current':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+const stats=rows=>`<div class="stats">${rows.map(([t,x,c])=>`<div class="stat"><small>${t}</small><b class="${c||''}">${typeof x=='number'?f(x):x}</b></div>`).join('')}</div>`
+const panel=s=>`<section class="panel">${s}</section>`
+const note=s=>`<div class="note">${s}</div>`
+async function api(path,data){
+ const r=await fetch(path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+ if(!r.ok)throw Error('本次操作未通过核账，请回到上一项或刷新页面。')
+ return r.json()
+}
+let tab=0,home=0,m=0,setup,plans=[],pinned=[],scenario=[],janUndo=[],epochs=0,ended=false
+const presets=['起伏的一年','常月足班','繁忙年 · 追心愿','两月缺工再延薪']
+const shifts=['依年景','24 日 · 足班','20 日 · 减班','27 日 · 加班','停工','10 日 · 短班','24 日 · 延至下月','25 日 · 多一天']
+const markets=['平价足货','食品涨两成','柴只到四成','食品只到七成','粮涨两成、柴涨两成半','租金涨一成']
+const aids=['无实领','核实后实领 4','已拨 4 · 下月领取','到站 4 · 漏领','领到柴烛 · 最多抵 4','尚未核实','工会互助实领 2']
+const pick=(k,v)=>{plans[home][m][k]=v;render()}
+const setting=(k,title,a)=>select(title,a,plans[home][m][k],`pick('${k}',+this.value)`,k)
+const box=(k,title,disabled)=>check(title,plans[home][m][k],`pick('${k}',this.checked)`,k,disabled)
+function yearSet(i){janUndo[home]=null;scenario[home]=i;plans[home]=structuredClone(setup.presets[i]);m=0;ended=false;render()}
+function snapshot(){return structuredClone({plan:plans[home],preset:scenario[home],jan:janUndo[home]})} function pin(){pinned[home]=snapshot();render()}
+function restore(){const old=snapshot(),saved=pinned[home];plans[home]=saved.plan;scenario[home]=saved.preset;janUndo[home]=saved.jan;pinned[home]=old;render()}
+function jump(i){ended=i===12;m=Math.min(11,i);render();window.scrollTo(0,0)}
+function changeHome(v){home=v;ended=false;render()}
+const total=(a,fn)=>a.reduce((s,x)=>s+fn(x),0)
+const sum=(a,k)=>total(a,x=>x.bill[k])
+const summary=a=>[f(sum(a,'income')),f(sum(a,'grant')),f(sum(a,'sales')),f(sum(a,'returned')),f(a[11].bill.end.savings),f(a[11].bill.end.owed),f(sum(a,'short')),a[11].wishMonth? a[11].wishMonth+' 月':'待实现']
+
+async function year(){
+ const a=(await api('year/'+home,plans[home])).months
+ const other=pinned[home]?(await api('year/'+home,pinned[home].plan)).months:null
+ const t=a[m], b=t.bill,h=setup.homes[home],c=t.choice
+ const prior=m?a[m-1].wishMonth:0
+ const title=`<div class="row lead"><div class="flex">${setup.homes.map((x,i)=>btn(x.name,'changeHome('+i+')',home===i?'active':'')).join('')}</div>
+ <div class="flex">${btn(pinned[home]?"已留底 · 互换":"留底对照",pinned[home]?"restore()":"pin()")}<small>${JSON.stringify(plans[home])===JSON.stringify(setup.presets[scenario[home]])?"预设重排全年":"手动调整 · 重置基准"}</small><select aria-label="全年预设" id="scenario" onchange="yearSet(+this.value)">${opts(presets,scenario[home])}</select>${btn('重置本户','yearSet(scenario[home])')}</div></div>`
+ const ribbon=`<div class="months">${a.map((x,i)=>btn(`${i+1} 月<span class="${x.bill.short?'bad':'good'}">${x.bill.short?'缺 '+f(x.bill.short):x.bill.end.owed?'欠 '+f(x.bill.end.owed):'余 '+f(x.bill.end.savings)}</span>`,'jump('+i+')',m===i&&!ended?'active':'')).join('')}</div>`
+ const controls=`<aside class="panel stack">
+ <div class="wide"><div class="kicker">${m+1} 月　/　试排本户</div><h2>${h.name}</h2><p class="sub">${h.members} · ${h.work}。日薪 ${f(h.dayRate)}，常月另有 ${f(h.fixed)}。开年积蓄 ${f(h.savings)}。</p></div>
+ ${setting('shift','这月的班簿',shifts)}
+ ${setting('market','街上的行情',markets)}
+ ${setting('aid','救助凭据 · 独立试设',aids)}
+ ${home>1?setting('rail','铁路情境 · 本月',['照旧','新站收运农货','新站收货，旧站停客运']):''}
+ ${home===1?select('九月的决定 · 从九月生效',['暂不改变','同意升学 · 每月需 2','同意学徒 · 每月入 3'],plans[home][8].future,'plans[home][8].future=+this.value;render()','future'):''}
+ ${setting('priority','先把钱花在哪儿',['房租 → 食品 → 柴','食品 → 柴 → 房租','房租 → 柴 → 食品 → 修补'])}
+ <div class="wide">${box('oddJob','接一笔已结清的零活 ＋1')}${box('draw','动用原有积蓄')}${box('credit','熟铺准赊 · 欠款上限 4，房租除外')}${box('repay','买完日用，有余钱就还旧账')}
+ ${box('wish',prior?'这份心愿已实现，后续不再扣款':'余款足够时实现心愿',!!prior)}</div>
+ <div class="flex">${btn('上月','jump(m-1)','',!m)}${btn(m===11?'查看年结 →':'过到下个月 →','jump(m+1)','primary')}</div></aside>`
+ const first=panel(`<div class="row"><div><div class="kicker">${m+1} 月　/　家庭收支　·　洛朗</div><h2>${t.days} 个工日，${t.employment}${t.due?' · 工钱延发':''}</h2></div><span class="stamp">${b.short?'尚缺 '+f(b.short):b.credit?'赊账过月':'日用齐备'}</span></div>
+ ${stats([['本月实得',b.income],['实收救助',b.grant],['当期实付',b.cash],['月末积蓄',b.end.savings,'good'],['仍欠铺子',b.end.owed,b.end.owed?'bad':'']])}
+ <p class="sub">应得工钱 ${f(t.earned)} − 留待下月 ${f(t.due)} ＋ 补发 ${f(t.backPay)} ＋ 其他收入 ${f(t.other)} = 实得 ${f(b.income)}。${home===1?t.path+'。':''}</p>
+ <p class="sub">${markets[c.market]}。${home===2&&c.rail?"新站接货，卖菜多得 3。":home===3&&c.rail===2?"旧站停客运，旅店少收 4。":home===3&&c.rail===1?"旧站仍通客车，旅店照常。":""}${c.aid===2?'本批 4 在途。':c.aid===3?'本批 4 到站未领，不计入家中。':c.aid===5?'无核验结果，不预支。':''}${t.lateGrant?'实收含上月迟到的 4。':''}${t.selfFood?'自用菜蔬折 '+f(t.selfFood)+'。':''}${t.kit?'实领柴烛抵 '+f(t.kit)+'。':''}</p>
+ ${note(t.result+'　'+(b.lines[0].short?'食物只够约 '+fmt(t.foodDays,1)+' 天。':b.lines[2].short?'柴烛缺 '+f(b.lines[2].short)+' 洛朗。':'按 30 日折算，1 洛朗可买全家约 '+f(t.perCoin)+' 天的食物。'))}
+ ${b.short?`<p class="sub">没买齐的部分 · ${b.lines.filter(x=>x.short).map(x=>cats[x.id]+' '+f(x.short)).join('，')}。以前月份的短缺保留在原账。</p>`:''}<div class="strip" title="五类需要按原价或现价折算">${b.lines.map((x,i)=>`<span style="background:${['#285b53','#963125','#c78c44','#625d53','#b8afa1'][i]};flex:${x.need}"></span>`).join('')}</div>
+ ${table(['本月小票','所需','实物¹','实付','新赊','缺钱','缺货'],[...b.lines.map((x,i)=>[cats[i],f(x.need),f(x.kind),f(x.cash),f(x.tab),gap(x.gap),gap(x.missing)]),['日用合计',f(b.need),f(b.kind),f(b.cash-b.extra),f(b.credit),gap(b.gap),gap(b.missing)]])}
+ <p class="sub">¹ 自用与实领实物按现价折算。心愿另付 ${f(b.extra)}，旧账另还 ${f(b.returned)}。商户共收 ${f(b.collected)}。</p>
+ <div class="break"><b>${h.goal} · ${f(h.wish)}</b>　<span class="good">${t.wishMonth?t.wishMonth+' 月实现，已记一次':c.wish?'等日用齐备、债清，买后留够一月生活费':'这月先留着钱'}</span></div>`)
+ const trace=panel(`<h3>从上个月到下个月</h3>
+ <p>积蓄 ${f(b.start.savings)} ＋ 实得 ${f(b.income)} ＋ 实领现金 ${f(b.grant)} − 实付 ${f(b.cash)} − 还账 ${f(b.returned)} = <b>${f(b.end.savings)}</b></p>
+ <p>旧欠 ${f(b.start.owed)} ＋ 赊购 ${f(b.credit)} − 已还 ${f(b.returned)} = <b>${f(b.end.owed)}</b>。${m<11?'下月按当前安排实得 '+f(a[m+1].bill.income)+'，还旧账 '+f(a[m+1].bill.returned)+'。':'留待来年，未领款不补进本年。'}</p>
+ ${other?note(`与留底同月相比，月末积蓄变动 ${f(b.end.savings-other[m].bill.end.savings)}，欠账变动 ${f(b.end.owed-other[m].bill.end.owed)}，未满足需要变动 ${f(b.short-other[m].bill.short)}。`):''}
+ <details><summary>按铺子查旧账和实物</summary>${table(['类别','期初欠','新赊','还旧','期末欠','有货上限¹','买到²'],b.lines.map((x,i)=>[cats[i],f(b.start.debt[i]),f(x.tab),f(x.paidBack),f(x.balance),f(t.stock[i]),f(x.volume)]))}<small>¹ 本户日用可买上限按现价折款。² 实购量按基期洛朗折算，排除赠物和心愿。</small></details>`)
+ const final=a[11],end=final.bill.end
+ const review=panel(`<div class="row"><h2>${ended?'一年过去了':'按现有安排推到年底'}</h2><div class="flex">${btn('把全年留作对照','pin()')}${other?btn('与留底互换','restore()'):''}${ended?btn('回到一月','jump(0)','primary'):''}</div></div>
+ <p class="sub">${h.name} · ${a.filter(x=>x.bill.short).length} 个月有未满足需要，全年缺钱 ${f(sum(a,'gap'))}，缺货 ${f(sum(a,'missing'))}。${final.due||final.pending?'留到明年再收的工钱与补助 '+f(final.due+final.pending)+'。':''}</p>
+ ${table(['方案','实得','实领现金','新消费','还旧账','年末积蓄','年末欠款','累计缺口','心愿'],[['当前',...summary(a)],...(other?[['留底',...summary(other)]]:[])])}
+ <p class="sub">${ended? (final.wishMonth?h.goal+'，在 '+final.wishMonth+' 月办到了。':'还惦记着「'+h.goal+'」。')+(home===1?'九月以后，'+final.path+'。':'')+' 新年开头手头有 '+f(end.savings)+'，还欠 '+f(end.owed)+'。':'点任一月份重排，当月及以后都会重新计算。留底可保留另一种安排。'}</p>
+ <details ${ended?'open':''}><summary>十二张月账 · 余为月末积蓄，缺为未满足需要</summary>
+ ${table(['月','工日','实得','实领现金','实物','消费','实付','赊','还','余','欠','缺'],a.map(x=>[x.number,x.days,...['income','grant','kind','sales','cash','credit','returned'].map(k=>f(x.bill[k])),f(x.bill.end.savings),f(x.bill.end.owed),gap(x.bill.short)]),m)}</details>`)
+ return title+(janUndo[home]?`<div class="row note">试题改写了仓场临工一月。撤回将恢复试题前的一月，保留其他月和留底。${btn("撤回一月试题","plans[0][0]=janUndo[0];janUndo[0]=null;jump(0)")}</div>`:"")+ribbon+(ended?review:`<div class="grid">${controls}<div class="stack">${first}${trace}</div></div><div class="break">${review}</div>`)+
+ `<details class="break panel"><summary>这套试算依据什么？</summary>第 06 章冬月日薪 1，房租 7、食物 9、柴烛 5、肥皂修补 3。日用 2 与服务 1 的拆分、家庭样本、季节、班次、价格、心愿及救助凭据均为试设。按实际有薪日和到账款输入。减班与罢工同一天只扣一次，承诺加薪不算收入。六月依年景延薪，其他月份按班簿。天数按 30 日折算。各户独立试排，切换家庭保留原安排。没有自动求助、死亡或破产判定。九月两条去向已假定有名额且本人同意。所有预览都可改，研究视角不代表人物得到这些资料。</details>`
+}
+
+let prices=[5,15],bag=[0,0],coins=1
+function coin(){
+ const spent=bag[0]*prices[0]+bag[1]*prices[1]
+ const cash=100*coins-spent
+ return `<div class="row lead"><div><div class="kicker">白榆 · 一天的工钱</div><h2>拿一枚洛朗出门，钱够怎么花？</h2></div><div class="coin">1</div></div>
+ <div class="half">${panel(`<div class="row"><h3>早餐摊与大酒店</h3>${btn('清空篮子','bag=[0,0];render()')}</div>
+ ${stats([['带出门 / 赫勒',String(100*coins)],['花掉',String(spent)],['剩下',String(cash),'good']])}
+ ${[0,1].map(i=>`<div class="row break"><div><b>${i?'大酒店早餐':'街边早饭'}</b><div class="sub">每份 ${prices[i]} 赫勒，一洛朗单买 ${Math.floor(100/prices[i])} 份</div></div><div class="flex">${btn('−','bag['+i+']--;render()','',!bag[i])}${bag[i]} 份 ${btn('＋','bag['+i+']++;render()','',cash<prices[i])}</div></div>
+ <label>报价 <input aria-label="调整早餐报价 ${i+1}" type="range" min="${i?15:5}" max="${i?20:8}" value="${prices[i]}" onchange="prices[${i}]=+this.value;bag=[0,0];render()"></label>`).join('')}
+ <hr>${btn(coins===1?'再带一天工钱':'只带一天工钱','coins=3-coins;bag=[0,0];render()')}
+ <p class="sub">街边每份 5–8 赫勒，酒店每份 15–20 赫勒。换报价或本金会清空篮子。与家庭月账分开试算。</p>
+ ${note('临时包车进洛维恩约需 200 赫勒。'+(cash>=200?'现在刚好够。':'还差 '+(200-cash)+' 赫勒。'))}`)}
+ ${panel(`<h3>三个人过一个冬月</h3><p class="sub">一人按天做工，每日 1 洛朗。每列是一种独立换算。</p>
+ ${table(['白榆底稿','月需','折合工日','一洛朗占比'],[['房租',7],['粗粮、菜与肉蛋',9],['柴与蜡烛',5],['肥皂及衣鞋修补',3],['合计',24]].map(([k,x])=>[k,x,x,fmt(100/x,1)+'%']))}
+ <div class="break">${note('按 30 天平摊，全家一天的食物约 30 赫勒。若食品涨两成，就要 36 赫勒。做满 24 天也会差 1.80 洛朗。')}</div>
+ <p class="sub">早餐和包车为白榆生活底稿试价。整份向下取整，不保证天天有货。食物天数为等量折算。</p><p class="sub">下方试题将替换仓场临工一月的全部设置，后续月份会重算。可在家庭页撤回，不占用留底。</p>${btn('试试少四天工又涨价 →','home=0;m=0;ended=false;janUndo[0]??=structuredClone(plans[0][0]);plans[0][0]={...setup.presets[1][0],shift:2,market:1};go(0)','primary')}`)}</div>`
+}
+let hundredState={even:false,aid:0,tab:false,scarcity:false,technique:0,collect:true}
+function setHundred(k,v){hundredState[k]=v;render()}
+function trial(i){hundredState={even:i===0,aid:[0,0,0,1,2,4,7][i],tab:i===2||i===5,scarcity:i===6,technique:0,collect:true};render()}
+async function hundred(){
+ const s=hundredState,r=await api('hundred?'+new URLSearchParams(s)),b=r.first,z=r.second
+ const help=['无救助','百户各领 0.80','核实二十户各领 4','已批未拨','拨出在途','到站未领','只有十户领到','二十户实领柴烛各抵 4','仅列应覆盖','已核未批']
+ const p=(k,t,a)=>select(t,a,s[k],`setHundred('${k}',+this.value)`,k)
+ const q=(k,t)=>check(t,s[k],`setHundred('${k}',this.checked)`,k)
+ const agg=key=>total(r.groups,g=>g.count*g.relief[key])
+ const summary=(t,x)=>[t,...['pay','grant','kind','sales','cash','credit','repaid','collected','owed','saved','short'].map(k=>f(x[k]))]
+ return `<div class="lead flex">${['甲 · 均班','乙 · 无救助','乙 · 赊购','均发 80','核实发 80','先赊后领','柴少与实物'].map((t,i)=>btn(t,'trial('+i+')')).join('')}</div>
+ <div class="grid"><aside class="panel stack"><h2>百户的新增工日</h2>
+ ${p('technique','技术与已落实订单',['原技术 · 1,000','新技术 · 1,000','新技术 · 1,250','新技术 · 1,500'])}
+ ${q('even','新增工日在百人间轮排，取消则只排八十人')}
+ ${p('aid','救助另有合法凭据',help)}
+ ${q('tab','允许每户赊购至 4') }${q('scarcity','每户只能买到 1 洛朗的柴烛')}
+ ${s.aid===4?q('collect','在途现金于次月实领'):''}
+ ${note(`本单需要 ${r.days} 工日，按日薪 1 发 ${r.days}。另有原班 2,000 工日。${s.even?'百户轮排，整班余数分开计。定向名册在甲案关闭。':'另外二十户不在新增班表上，定向名册仅覆盖这二十户。'}`)}
+ <small class="wide">新机效率增 25%。仅比较已到料、有买主、可开工的替代订单。省下的工日没有自动补薪。</small></aside>
+ <div class="stack">${panel(`<div class="row"><h2>${s.even?'甲':'乙'}案 · 工钱 ${f(b.pay)}</h2><span class="stamp">${b.shortHomes} 户未买齐</span></div>
+ ${stats([['本期实付',b.cash],['新增赊购',b.credit],['新增积蓄',b.saved,'good'],['缺钱未购',b.gap,'bad'],['缺货未购',b.missing,'bad']])}
+ ${table(['每户','工日','实领现金','实物','消费','实付','新赊','新存','未满足'],r.groups.map(g=>[g.count+' 户',g.days,...['grant','kind','sales','cash','credit','saved','short'].map(k=>f(g.first[k]))]))}
+ <p class="sub">现金进度 · 以下为同一批累计款，不相加</p>
+ ${table(['应覆盖','核实','批准','拨出','到站','实领'],[['eligible','verified','approved','dispatched','arrived','claimed'].map(k=>f(agg(k)))])}
+ <details><summary>各户具体缺了什么？</summary>${r.groups.map(g=>`<b>${g.count} 户 · 每户 ${g.days} 工日</b>`+table(['日用','实物','现付','赊','缺钱','缺货'],g.first.lines.map((l,i)=>[cats[i],f(l.kind),f(l.cash),f(l.tab),f(l.gap),f(l.missing)]))).join('')}</details>`)}
+ ${panel(`<h3>到下个月，欠款去哪了？</h3>
+ <p class="sub">次月各做 24 天，足货，无新赊购。上月储蓄与欠款按原户结转。左右滑动查全表。</p>
+ ${table(['合计','工资','领取','实物','新消费','现付','新赊','还旧','店收','应收','净存','还缺'],[summary('本月',b),summary('次月',z)])}
+ ${note(`次月实收 ${f(z.collected)} = 新消费现付 ${f(z.cash)} ＋ 收回旧账 ${f(z.repaid)}。${z.owed?'仍有 '+f(z.owed)+' 没还，不能动用别户的钱。':z.repaid?'还款来自已到账的迟发救助。':'没有待收旧账。'}`)}
+ <p class="sub">本期平价且需全额预付时，按柜台可负担补单合计 ${f(b.funded)}。供应与下一份班表另行给定。</p>`)}</div></div>`
+}
+
+let mode=2,links
+async function bridge(){
+ links??=await Promise.all([0,1,2,3].map(i=>api('bridge/'+i)))
+ const d=links[mode], rows=d.rows
+ const modes=['原分组复算','拆户 · 只付现','赊购 · 先付日用','赊购 · 先付修补']
+ const sumline=(r,k)=>total(r.rows,l=>l.added[k])
+ return `<div class="row lead"><div><div class="kicker">1030 年 10 月　/　宏观原型实算 × 微观试算</div><h2>白榆磨坊的 ${d.workers} 名临工</h2></div><div class="flex">${modes.map((x,i)=>btn(x,`mode=${i};render()`,mode===i?'active':'')).join('')}</div></div>
+ <div class="stack">${panel(`<div class="row"><h3>工日与供给 · 同一批钱，只分一次</h3><small>297d1db　/　Elm · Wait · Managed　/　第 34 期</small></div>
+ ${stats([['总工日',fmt(d.days,0)],['实发工资',d.pay],['人均工资',d.pay/d.workers],['食品指数',fmt(d.prices[0],4)],['食品可得',fmt(100*(1-d.foodLoss),3)+'%'],['食品缺货折价',d.missing]])}
+ ${table(['临工组','工日','工资','所需','现付','新赊','新存','缺钱','缺货'],d.segments.map(x=>[x.workers+' 人',x.days,...['income','need','cash','credit','saved','gap','missing'].map(k=>f(x.bill[k]))]))}
+ <p class="sub">原型按临工整组结算。本实验拆出 164 人，假定一人对应一户，每户需要高于均值两成，余下 654 户分摊剩余需要。各户工资按相同工日分，原总量与实际供给不变。仅替换白榆磨坊临工，不与仓场或全年四户相加。</p>`)}
+ ${panel(`<h3>当月账单 · 五类柜台分开收钱</h3>
+ ${table(['柜台','价格指数','本组成交','实付','应收','没钱买','无货','实购量¹','全城可补单¹'],rows.map((x,i)=>[cats[i],fmt(x.added.priceIndex,4),...['sales','cash','creditSales','cashGap','missingGoods'].map(k=>f(x.added[k])),f(x.added.sales*100/x.added.priceIndex),f(x.new.funded)]))}
+ <p class="sub">¹ 按基期洛朗折量。按全额预付，无额外垫款，旧账为零。缺货只发寻货请求，不算交易。</p>
+ ${note(`全城本月成交 ${f(d.originalCity)} − 原组 ${f(d.original)} ＋ 替换组 ${f(sumline(d,'sales'))} = <b>${f(d.combinedCity)}</b>。全城回款 ${f(total(rows,x=>x.new.collected))}。`)}
+ <details><summary>逐柜台检查原城、扣除、加入与下期采购</summary>${table(['柜台','原成交','扣除','加入','新成交','全城收款','全城应收','寻货量','原可补单','新可补单'],rows.map((x,i)=>[cats[i],...[x.city.sales,x.removed.sales,x.added.sales,x.combined.sales,x.new.collected,x.new.next.owed,x.new.sourcingRequest,x.old.funded,x.new.funded].map(f)]))}</details>`)}
+ ${panel(`<h3>十一月 · 哪些订单真的变了？</h3>
+ ${table(['对照','本组买到','本组新欠','日用品收款','服务收款','商业订单系数','磨坊订单系数'],links.map((r,i)=>[modes[i],f(sumline(r,'sales')),f(sumline(r,'creditSales')),f(r.rows[3].added.cash),f(r.rows[4].added.cash),fmt(r.newOrder,8),fmt(r.newFood,8)]),mode)}
+ <div class="break">${table(['十一月分行业','轻工业订单系数','生活服务订单系数','轻工业临工工资','生活服务临工工资'],links.map((r,i)=>[modes[i],fmt(r.lightOrder,8),fmt(r.serviceOrder,8),f(r.lightPay),f(r.servicePay)]),mode)}</div><p class="sub">工资为全市相应行业临工合计，单位为洛朗。只付现与赊购的商业总量可以相同。赊购多拿到东西，商户还没收钱。先付日用或先付修补，改变的是哪一柜缺周转款。各柜反馈值经原型第 35 期实际生产步骤读取，商业订单系数按常单为 1。</p>
+ <small>本页只替换第 34 期消费回单并传回次期四个采购信号。其他城市及财政保留原历史，只核下期订单。不能把这个局部试验当作全帝国新结算。</small>`)}</div>`
+}
+let actions=[],revisit=null
+async function winter(){
+ const view=await api('winter',actions.slice(0,revisit??actions.length)), h=view.household
+ return `<div class="story stack"><div class="row"><div><div class="kicker">第四篇　/　两只纸封　·　独立算例</div><h2>${view.actor}　·　${revisit===null?'此刻':'只读回看'}</h2></div>${btn('从头试另一种选择','actions=[];revisit=null;render()')}</div>
+ ${panel(`<div class="row"><div><small>我的钱包 · 洛朗</small><div class="money">${f(view.wallet)}</div></div><div class="stamp">第 ${view.scene+1} 幕</div></div>
+ ${h?`<h3>经手的家庭公账 · 累计</h3>`+table(['起始','委托入账','转零用','付薪俸','公款余额'],[[h.opening,h.fees,h.allowance,h.salary,h.balance].map(f)]):`<b>我的职业记录 · 已结清 ${f(view.professional)} 洛朗</b>`}
+ <p class="speech">${view.text}</p>
+ ${[view.stock,view.item,view.wish,view.message,view.case].filter(Boolean).map(x=>note(x)).join('')}
+ <div class="flex break">${revisit!==null?btn('回到当前时刻','revisit=null;render()','primary'):Object.entries(view.actions).map(([k,v],i)=>btn(v,`act('${k}',${view.scene})`,i===0?'primary':'')).join('')||'演练完毕。可回看已发生的收付。'}</div>`)}
+ <div class="flex"><small>回看经过</small>${actions.map((x,i)=>btn(i+1,`revisit=${i};render()`,i===revisit?'active':'')).join('')}</div>
+ <small>按剧本向前交接。回看只显示当时人物取得的资料，不改变交易。数值取第 121 组核账，商品、相遇和次月同额转付为演练假设。两人的私账不合并展示。</small></div>`
+}
+function act(key,n){if(n!==actions.length||revisit!==null)return;actions.push(key);render()}
+function go(i){tab=i;render();window.scrollTo(0,0)}
+function fail(e){$('err').textContent='无法取得账页。请确认本机演示窗口仍开着。'+e.message}
+async function render(){
+ const now=++epochs, old=document.activeElement?.id
+ $('err').textContent=''
+ $('nav').innerHTML=tabs.map((x,i)=>btn(x,'go('+i+')',tab===i?'active':'')).join('')+'<small>白榆市　/　离线试算</small>'
+ try{
+  const html=await [year,coin,hundred,bridge,winter][tab]()
+  if(now!==epochs)return
+  app.innerHTML=html
+  if(old&&$(old))$(old).focus({preventScroll:true})
+ }catch(e){if(now===epochs)fail(e)}
+}
+api('setup').then(s=>{setup=s;plans=s.homes.map(()=>structuredClone(s.presets[0]));scenario=plans.map(()=>0);render()}).catch(fail)
+</script></html>
