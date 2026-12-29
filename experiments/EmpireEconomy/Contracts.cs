@@ -61,6 +61,7 @@ public static class Acct
 }
 public sealed class Firm
 {
+    internal Firm CopyForEngine() => (Firm)MemberwiseClone();
     // 结构、月末结转。Normal 是基期月均增加值，Annual 是基期年值，均为洛朗。
     public int C, K, BaseJobs, Jobs;
     public decimal Normal, Annual, BaseWage, TempShare, Capacity=1, Price=1, Stock, Orders, Loan, Arrears;
@@ -79,6 +80,7 @@ public sealed class Firm
 }
 public sealed class Town
 {
+    internal Town CopyForEngine() => (Town)MemberwiseClone();
     // 结构与结转。闲置劳力 Jobless，工人从属于居民。岗位空缺不凭空创造就业。
     public int Id, Residents, BaseResidents, Jobless;
     public string Name = "";
@@ -92,10 +94,11 @@ public sealed class Town
 }
 public sealed class Nation
 {
+    internal Nation CopyForEngine() => (Nation)MemberwiseClone();
     // 结转及本月流量（第二行起每月归零）。Fiscal 管政府债务和本息；Bank 仅按请求拨付融资并同步实际新债。
     public decimal PublicDebt=2_000_000m, PublicLimit=4_000_000m, BankLoss, BankRisk;
     public decimal Revenue, PublicBuy, AidPaid, BorrowNeed, Borrowed, Interest, Principal, ExternalRevenue;
-    public decimal BankInterest, BankPrincipal, LoanFlow, DepositFlow, Defaults, Rate;
+    public decimal BankInterest, BankPrincipal, LoanFlow, DepositFlow, Defaults, Rate, BankOperations;
 }
 public readonly record struct Payment(string From,string To,decimal Amount,string Reason);
 // Buyer 为实际出钱账户，城市 c 可为该账户代购。请求和实收都是现价洛朗。Units 为基期等价量。
@@ -103,7 +106,11 @@ public readonly record struct Purchase(decimal Requested,decimal Paid,decimal Un
 {
     public decimal Short => Requested-Paid;
 }
-public readonly record struct Shipment(int From,int To,int Industry,decimal Units,decimal Paid,string Reason);
+public readonly record struct Shipment(int From,int To,int Industry,decimal Units,decimal Paid,string Reason)
+{
+    public int PaymentNumber { get; init; } // 对应本月 Payments 中从 1 开始的唯一付款凭证
+}
+public readonly record struct ImportLot(int City,int Industry,decimal Units,decimal Paid,int PaymentNumber);
 public readonly record struct Notice(int City,int Industry,string Source,string Text);
 
 public sealed class Book
@@ -111,17 +118,23 @@ public sealed class Book
     public int Month;
     public Policy Policy = new();
     public Nation State = new();
+    internal Phase Stage;
     public Town[] Cities = [];
     public Dictionary<string,decimal> Cash = new();
     public Dictionary<string,decimal> Extra = new(); // 模块私有滚动小账，用模块目录英文名作为键首，如 Homes.4.0，不放历史明细
     public List<Payment> Payments = [];
     public List<Shipment> Shipments = [];
+    public List<ImportLot> Foreign = [];
     public List<Notice> Notices = [];
     public int Year => 1028+(Math.Max(1,Month)-1)/12;
     public int Calendar => (Math.Max(1,Month)-1)%12+1;
     public bool Active => Month>=Policy.Start && Month<Policy.Start+Policy.Duration;
     public bool Target(int c) => Active && c==Policy.Target;
-    public static decimal Round(decimal value) => decimal.Round(value,2,MidpointRounding.AwayFromZero);
+    public static decimal Round(decimal value)
+    {
+        decimal x=decimal.Round(value,2,MidpointRounding.AwayFromZero);
+        return x==0 ? 0m : x;
+    }
     public decimal Balance(string account) => Cash.GetValueOrDefault(account);
     public decimal Get(string key,decimal fallback=0) => Extra.GetValueOrDefault(key,fallback);
     public void Set(string key,decimal value) => Extra[key]=value;
@@ -167,7 +180,7 @@ public sealed class Book
 //    初始 Firm 现金 Normal*2.5，贷款 Normal*.5；家庭现金全城月额定工资的 .50，存款 1.0，
 //    商铺垫款额定工资 .20，工会 .05，银行现金为全国家庭初存的 1.2 倍，外部账户 2 亿。
 //    Normal=基期月增加值；BaseWage=每名在岗者额定月薪；TempShare=临工工资比 .25 或 .40。
-//    初始 Stock=基期月毛产出*2，Orders 和 Plan 均为基期洛朗等价毛交货量，Capacity 为倍率。
+//    初始 Stock 依季节和行业设置（种植 10 个月、服务 .45、矿机法术 1.35、其余 1），Orders 和 Plan 均为基期洛朗等价毛交货量，Capacity 为倍率。
 // 2. 银行是合并现金池。Bank 负责企业旧息实收、旧本收回、实际新放和对应 Firm.Loan，并登记
 //    Interest、Principal、Borrowed、Nation.BankInterest/BankPrincipal/LoanFlow（仅企业）。
 //    企业授信先记 b.Set($"Bank.limit.{c}.{k}",值)，不能直接开工，实际提款 b.Pay(Bank,Firm,..) 从池转出。
