@@ -130,9 +130,10 @@ public sealed class Book
     public int Calendar => (Math.Max(1,Month)-1)%12+1;
     public bool Active => Month>=Policy.Start && Month<Policy.Start+Policy.Duration;
     public bool Target(int c) => Active && c==Policy.Target;
+    // 第 27 章的货币规则。半赫勒取偶，消除负号零。工日、倍率与货物流量另保留精度。
     public static decimal Round(decimal value)
     {
-        decimal x=decimal.Round(value,2,MidpointRounding.AwayFromZero);
+        decimal x=decimal.Round(value,2,MidpointRounding.ToEven);
         return x==0 ? 0m : x;
     }
     public decimal Balance(string account) => Cash.GetValueOrDefault(account);
@@ -179,7 +180,7 @@ public sealed class Book
 // 1. 期初直接读取 b.Balance。中央 900000、债 2000000；每城可用上年实收 8%、债 20%、限 60%。
 //    初始 Firm 现金 Normal*2.5，贷款 Normal*.5；家庭现金全城月额定工资的 .50，存款 1.0，
 //    商铺垫款额定工资 .20，工会 .05，银行现金为全国家庭初存的 1.2 倍，外部账户 2 亿。
-//    Normal=基期月增加值；BaseWage=每名在岗者额定月薪；TempShare=临工工资比 .25 或 .40。
+//    Normal=基期月增加值；BaseWage=每名在岗者额定月薪；TempShare 沿用宏观试验，行业下标 3 至 7、10 取 .40，其余 .25。
 //    初始 Stock 依季节和行业设置（种植 10 个月、服务 .45、矿机法术 1.35、其余 1），Orders 和 Plan 均为基期洛朗等价毛交货量，Capacity 为倍率。
 // 2. 银行是合并现金池。Bank 负责企业旧息实收、旧本收回、实际新放和对应 Firm.Loan，并登记
 //    Interest、Principal、Borrowed、Nation.BankInterest/BankPrincipal/LoanFlow（仅企业）。

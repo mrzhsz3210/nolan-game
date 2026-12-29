@@ -62,6 +62,10 @@ public static class NationalChecks
         half.Make(seller,3.28m);
         half.Waste(seller,1.1m);
         Require(seller.Stock==stock+2.18m,"报损和入库");
+        Require(Book.Round(.005m)==0 && Book.Round(.015m)==.02m && Book.Round(.025m)==.02m &&
+            Book.Round(-.015m)==-.02m && !decimal.IsNegative(Book.Round(-.005m)),"半赫勒取偶");
+        Require(source.Cities[1].Firms[6].TempShare==.40m && source.Cities[4].Firms[4].TempShare==.40m &&
+            source.Cities[0].Firms[15].TempShare==.25m,"机械、磨坊与其他临工分配");
         Require(Book.Round(-.00001m)==0 && !decimal.IsNegative(Book.Round(-.00001m)),"零值符号");
         Console.WriteLine("PASS 期初 20 城 × 16 业，404 万居民，181.8 万就业，年增加值权重 4.04 亿。货源、跨城限运、现金不足、库存和参数试题通过。");
     }

@@ -77,7 +77,7 @@ public sealed partial class NationalEngine
                 {
                     C=c,K=k,BaseJobs=jobs,Jobs=jobs,Normal=normal,Annual=annual,
                     BaseWage=jobs==0?0:decimal.Round(pay/jobs,8),
-                    TempShare=k is 4 or 10?.4m:.25m,
+                    TempShare=k is >=3 and <=7 or 10 ? .40m : .25m,
                     Stock=Book.Round(gross*(k==0?10m:k>=9?.45m:k is 3 or 6 or 7?1.35m:1m)),Orders=gross,Loan=Book.Round(normal*.5m)
                 };
                 city.Firms[k]=firm;
