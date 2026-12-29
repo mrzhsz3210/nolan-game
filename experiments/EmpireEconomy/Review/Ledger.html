@@ -130,6 +130,7 @@ const cases=[
  ['政策利率上下调整','rateDown','rateUp','下调利率','上调利率','利率变动后，哪一期开始多付利息？','旧债按合同履行。比较政策利率、企业实际付息、在贷本金与后续投资。','Interest',capital],
  ['铎林运输受阻','base','blockade','常态','铎林运力受限','路不通，缺粮与缺钱会同时出现吗？','受限的是进出铎林的运力。比较本地生产、其他城市的替代供货与全国居民的缺口。','CrossCity',['CrossCity','Dorlin','StockGap','CashGap','Wages','Purchases','Moved','Real']],
  ['铎林机械工停工','base','strike','常态','部分停工','原有班次少了，哪一笔收入先动？','先看当月能否排满工班。按本月原有条件另算不停工的工日，减去实际工日，才能核定停工互助。上个月造成的差异不重复计入。','StoppedDays',['Workdays','StoppedDays','StopPaid','Dorlin','Wages','WageDebt','Arrears','Purchases','Real']],
+ ['十年末只停工一个月','base','singleStrike','常态','铎林机械工停工 25%','同样停工四分之一，这次工会要付多少钱？','只在 1037 年 12 月停工一个月。比较两局工日、停工少做的工日和专项互助。向后翻一月，互助应停止，库存和收入仍会受影响。','StopPaid',['Workdays','StoppedDays','StopPaid','Dorlin','Wages','Purchases','Arrears','Real']],
  ['救济安排','base','aid','常态','提高救济优先度','财政的取舍怎样传到家庭？','先看中央现金里有多少是民生专款，再看家庭实领、消费和缺口。专款包含在国库余额内，其余资金还要偿债和采购。','AidPaid',['CentralCash','Restricted','OtherCentral','CityDebt','Remitted','AidPaid','Purchases','CashGap','StockGap']],
  ['金融压力','base','crisis','常态','金融压力','银行的现金压力怎样影响工场？','顺着银行现金、实际放款、企业投资和工资的变化看。研究情形不推断正式剧情。','BankCash',capital],
  ['直到第 20 年才干预','base','last','常态','第 20 年加息与停工','第 229 个月，经济还会对新决定作出反应吗？','两个相同开局连续运行十九年，最后一年才加入两项变化。前十九年的所有月度观测应逐期一致。','Workdays',['Rate','Workdays','Interest','NewLoans','Wages','Dorlin','Real','Deposits']],

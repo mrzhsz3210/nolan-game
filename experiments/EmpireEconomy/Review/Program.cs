@@ -23,6 +23,7 @@ else
         Demand=1.32m, Labor=1.26m, Training=2m, Credit=.65m, Freight=.62m, RateBps=125 };
     paths["last"]=reference with { Start=229,Duration=12,RateBps=250,Strike=.22m };
     paths["otherSeed"]=reference with { Seed=721 };
+    paths["singleStrike"]=paths["strike"] with { Start=120,Duration=1 };
 }
 var results=new Dictionary<string,MonthSummary[]>();
 long payments=0, shipments=0;
@@ -98,6 +99,9 @@ if(!smoke)
     Effect("base","aid",x=>x.AidPaid,"家庭实际领到的救济");
     Effect("base","late",x=>x.CrossCity,"跨第十年施策的进出货款");
     Effect("base","last",x=>x.Workdays,"第20年的工日");
+    var once=results["singleStrike"];
+    Verify(once[119].StoppedDays>0 && once[119].StopPaid>0 && once[120].StoppedDays==0 && once[120].StopPaid==0,
+        "单月停工互助缺失或跨月重发");
     var high=results["overload"];
     var first=paths["overload"].Start-1;
     Verify(high[first].Focus<results["orders"][first].Focus && high[first].NextFocus<results["orders"][first].NextFocus,

@@ -1,3 +1,12 @@
+.yearbook .legend{margin:10px 0 4px;gap:6px 25px}.yearbook .legend strong{font:700 19px Georgia,serif}
+.yearbook .line{flex-wrap:wrap}.yearbook .legend b{font-weight:500}
+.yearbars{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:1px;margin:10px 0}
+.yearbars button{display:block;min-width:0;text-align:center;border:1px solid transparent;border-radius:2px;background:none;padding:6px 0 4px;color:var(--muted);font:13px/1.5 Georgia,serif}
+.yearbars .histogram{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:94px;border-bottom:1px solid var(--rule);margin-bottom:3px;background:linear-gradient(transparent 49%,#b9aa913b 49% 50%,transparent 50%)}
+.yearbars i{width:min(29%,16px);background:var(--blue)}.yearbars i+i{background:var(--wine)}
+.yearbars button[aria-pressed=true],.yearbars button:hover{border-color:#c4a365;background:#f7ebce;color:var(--deep);font-weight:700}
+@media(max-width:900px){.yearbars{grid-template-columns:repeat(10,minmax(0,1fr))}.yearbars .histogram{height:72px}}
+@media(max-width:520px){.yearbars{grid-template-columns:repeat(5,minmax(0,1fr))}.yearbars .histogram{height:52px}.yearbook .legend strong{font-size:17px}}
 :root{--ink:#242123;--paper:#f4f0e6;--panel:#fffcf5;--wine:#74162b;--deep:#4c1021;--brass:#b59259;--gold:#ebd2a0;--blue:#336370;--muted:#706559;--rule:#d9cfbc;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;--sans:"Microsoft YaHei UI","Noto Sans SC",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:linear-gradient(100deg,#eae4d7aa,transparent 22%,transparent 80%,#ebe3d44d),var(--paper);font:14px/1.65 var(--sans);font-variant-numeric:tabular-nums}

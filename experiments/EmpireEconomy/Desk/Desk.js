@@ -1,6 +1,6 @@
 'use strict';
 let A,B,catalog,busy=false,request,toastTimer,letterEpoch=0;
-const state={t:1,city:1,trade:6,graph:'real',scope:'cell',zoom:false,delta:false,rank:'real',person:0,copy:'b',expanded:false};
+const state={t:1,city:1,trade:6,graph:'real',annual:'real',scope:'cell',zoom:false,delta:false,rank:'real',person:0,copy:'b',expanded:false};
 const pages=['overview','regions','labor','finance','voices'];
 const titles=['二十城经济总览','城市与行业','施法劳动与恢复','银行与财政','五人来报'];
 const roles=['奥斯温','伊蕾娜','卡拉','温特','没药'];
@@ -41,7 +41,7 @@ function setup(){
     $('#content').onchange=event=>{
         const el=event.target;
         if(el.id==='city'||el.id==='trade')state[el.id]=+el.value;
-        else if(el.id==='rank'||el.id==='copy'||el.id==='scope')state[el.id]=el.value;
+        else if(el.id==='rank'||el.id==='copy'||el.id==='scope'||el.id==='annual')state[el.id]=el.value;
         else if(el.id==='metric')state.graph=el.value;
         else return;
         render(); $('#'+el.id)?.focus({preventScroll:true});
@@ -64,6 +64,10 @@ function action(act,btn){
         case 'focus':return jump(B.policy.start);
         case 'last':return jump(catalog.months);
         case 'goto':return jump(+btn.dataset.month);
+        case 'yearEnd':
+            jump(+btn.dataset.month);
+            $('.yearbars button[aria-pressed=true]')?.focus({preventScroll:true});
+            return;
         case 'zoom':state.zoom=true;break;
         case 'all':state.zoom=false;break;
         case 'delta':state.delta=!state.delta;break;
@@ -204,8 +208,43 @@ function studies(){
        ['rateUp','上调利率','只改利率，看看新借款和旧约付息。'],['tight','收紧信贷','不动利率，企业实际借到多少？']].map(([key,title,text])=>
        `<button data-do="preset" data-preset="${key}"><b>${title}　↗</b>${text}</button>`).join('')}</div>`;
 }
+const yearMetrics={
+    real:'实际增加值',wages:'实发工资',consumption:'家庭消费',moneyGap:'缺钱未购',
+    stockGap:'缺货未购',payout:'企业新贷',interest:'企业实付利息',aid:'救济实领',
+    jobs:'在岗人数',arrears:'积欠工资',loan:'在贷本金',deposit:'居民存款',treasury:'中央现金'
+};
+const endStocks=new Set(['jobs','arrears','loan','deposit','treasury']);
+function annualAmount(book,k,y){
+    if(endStocks.has(k))return metricAt(book,(y+1)*12,k);
+    let cents=0;
+    for(let m=1;m<=12;m++) cents+=Math.round(metricAt(book,12*y+m,k)*100);
+    return cents/100;
+}
+function annualComparison(){
+    const k=state.annual;
+    const at=Math.floor((state.t-1)/12),p=endStocks.has(k)?'年末':'全年';
+    const rows=Array.from({length:20},(_,j)=>[annualAmount(A,k,j),annualAmount(B,k,j)]);
+    const cap=Math.max(1,...rows.flat());
+    const [a,b]=rows[at], d=diff(b,a);
+    const hint=endStocks.has(k)?'每年取 12 月末的余额或人数。':'每年取 12 个月的合计，便于排除农时带来的起伏。';
+    const change=at===0||rows[at-1][1]===0?'':fmtChange(b,rows[at-1][1]);
+    function fmtChange(now,old) {
+        return '乙较上年 '+signed(100*(now/old-1))+'%';
+    }
+    const legend=(idx,key,v)=>'<span class="'+idx+'">'+key+'　<strong>'+exact(k,v)+'</strong></span>';
+    const cells=rows.map(([l,r],j)=>{
+        const year=1028+j, text=year+' 年　甲 '+exact(k,l)+'　乙 '+exact(k,r)+'　'+unit(k);
+        return '<button type="button" data-do="yearEnd" data-month="'+(j+1)*12+'" aria-label="查看 '+text+'" aria-pressed="'+(at===j)+'" title="'+text+'">'+
+            '<span class="histogram"><i style="height:'+100*l/cap+'%"></i><i style="height:'+100*r/cap+'%"></i></span><span>'+year+'</span></button>';
+    }).join('');
+    const options=Object.entries(yearMetrics).map(([v,t])=>option(v,t,k)).join('');
+    return '<div class="sub"><h2>二十年纵览</h2><select aria-label="年度指标" id="annual">'+options+'</select></div>'+
+        '<section class="panel yearbook"><div class="line"><h3>'+yr(state.t)+' 年 · '+p+yearMetrics[k]+' <small>'+unit(k)+'</small></h3><span class="note">'+change+'</span></div>'+
+        '<div class="legend">'+legend('a','甲',a)+legend('b','乙',b)+'<b>乙减甲　'+exact(k,d,true)+'</b></div>'+
+        '<div class="yearbars">'+cells+'</div><p class="note">'+hint+'两组柱子共用零点。点击年份可查该年 12 月的月账。</p></section>';
+}
 function overview(){
-    return analysis('overview',['real','wages','moneyGap','bankCash'])+studies()+ranks('overview')+
+    return analysis('overview',['real','wages','moneyGap','bankCash'])+studies()+annualComparison()+ranks('overview')+
         `<div class="two">${metricTable('全国生产与用工',['real','nominal','jobs','idle','days','wages','arrears'])}
         ${metricTable('居民收支',['homeCash','deposit','consumption','cashSpent','tradeDebt','moneyGap','stockGap'])}</div>`;
 }
