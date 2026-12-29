@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="color-scheme" content="light dark">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; connect-src 'none'; base-uri 'none'; object-src 'none'">
+ <title>跨剧本玩法审查　·　道阻且长</title>
+ <style>:root{
+ --bg:#f6f4ee;--paper:#fffefa;--ink:#1d2326;--gray:#555e62;--quiet:#66655f;--line:#d7d4ca;--dark:#24272a;--red:#a22b2a;--tint:#f4e5df;--teal:#1b695d;--soft:#e2efeb;--amber:#825617;--ochre:#f7ecd7;--shadow:0 4px 15px #41382b09;
+ --song:"Source Han Serif SC","Noto Serif CJK SC","STSong","SimSun",serif;
+ --sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+ color-scheme:light dark
+}
+@media(prefers-color-scheme:dark){
+ :root{--bg:#191b1b;--paper:#222526;--ink:#f1eee4;--gray:#d0ceca;--quiet:#b4b3ae;--line:#44494a;--dark:#efefea;--red:#ffaba1;--tint:#432b2c;--teal:#93decb;--soft:#193a34;--amber:#f2ce8e;--ochre:#392f21;--shadow:none}
+}
+*{box-sizing:border-box}html{scroll-padding-top:86px}body{margin:0;background:var(--bg);font:16px/1.78 var(--sans);color:var(--ink);text-rendering:optimizeLegibility;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ul,ol,dl,dd,fieldset,figure{margin:0}h1,h2,h3,h4{line-height:1.37;text-wrap:pretty}h1,h2,.brand>span,.big,.titleface{font-family:var(--song);font-weight:700}h1{font-size:clamp(29px,3.5vw,46px);letter-spacing:.035em}h2{font-size:clamp(22px,2.1vw,30px)}h3{font-size:18px}p+ p{margin-top:.72em}button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}button,select{cursor:pointer}button,a.btn{border:1px solid var(--line);background:var(--paper);padding:7px 14px;border-radius:6px;line-height:1.5;text-decoration:none;font-size:14px;text-align:center;color:var(--ink)}button:hover,select:hover,a.btn:hover{border-color:var(--red);color:var(--red)}button[aria-pressed=true],button.active,a.btn.on,a.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+button[aria-pressed=true]::before{content:"✓ ";font-weight:700}
+button.link{padding:0;color:var(--red);background:none;border:0}
+button.link:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+a{color:var(--red);text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+[hidden]{display:none!important}.skip{position:absolute;inset-inline-start:12px;top:-140px;padding:8px;background:var(--paper);z-index:9}.skip:focus{top:4px}
+.wrap{width:min(1256px,92%);margin-inline:auto}header{border-top:5px solid var(--red);background:var(--paper)}.top,.edition,.brand,footer .wrap,.cluster,.sectionhead,.navend,.topicline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.top{padding-block:16px}.brand{gap:12px;line-height:1.2;flex-wrap:nowrap}.brand:hover{text-decoration:none}.brand>span{font-size:24px;color:var(--ink);letter-spacing:.13em}.brand small{display:block;font:12px/1.4 var(--sans);letter-spacing:.1em;color:var(--gray);margin-top:3px}
+.edition,footer{font-size:13px;color:var(--quiet)}.stamp,.pill,.key,.no{display:inline-block;vertical-align:middle;font:500 12px/1.6 var(--sans)}.stamp{padding:2px 8px;border:1px solid var(--red);color:var(--red);border-radius:2px;letter-spacing:.12em}.bar{background:var(--paper);position:sticky;top:0;z-index:4;border-block:1px solid var(--line)}nav{display:flex;gap:clamp(17px,2.35vw,42px);flex-wrap:wrap}nav a{color:var(--gray);padding:12px 0 10px;line-height:1.7;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}nav a[aria-current=page]{border-color:var(--red);color:var(--red);font-weight:700}nav a:hover{text-decoration:none;color:var(--red)}.compact{display:none}main.wrap{min-height:65vh;padding:30px 0 46px}footer{border-top:1px solid var(--line);padding:20px 0 32px}
+.intro{margin:0 0 24px}.intro p,.muted,.desc,.lead{color:var(--gray)}.intro p{max-width:960px;margin-top:10px;line-height:1.75}.eyebrow,.meta{color:var(--red);font-size:12.5px;font-weight:700;letter-spacing:.1em}.eyebrow{margin-bottom:9px}.meta{font-variant-numeric:tabular-nums;margin:0 0 7px}.sub,.fine,.count{font-size:13px;color:var(--quiet);line-height:1.75}.count{font-variant-numeric:tabular-nums}
+.cluster,.topicline{gap:8px;justify-content:flex-start}.topicline{margin:13px 0 18px;gap:9px}.sectionhead{margin:28px 0 14px;align-items:baseline}.sectionhead:first-child{margin-top:0}
+hr{border:0;border-top:1px solid var(--line);margin:23px 0}strong{font-weight:700}.block{padding:22px 24px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);min-width:0}.block+.block{margin-top:15px}.pad{margin-top:18px}.note{background:var(--tint);color:var(--ink);border-left:3px solid var(--red);padding:13px 17px;margin:16px 0;font-size:14px}.note b{color:var(--red)}.note.plain{background:var(--paper);border-left-color:var(--teal)}
+.pill,.key{background:var(--soft);color:var(--teal);border-radius:4px;padding:2px 7px;font-size:12px}.pill.warn,.t-review .key{background:var(--tint);color:var(--red)}.pill.pending,.t-wait .key{background:var(--ochre);color:var(--amber)}.pill.neutral{background:var(--bg);color:var(--gray)}.no{font-size:12.5px;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:center;margin:4px 0 24px}.hero h1{font-size:clamp(30px,3.25vw,46px)}.hero .lead{margin:9px 0 0;font-size:16px}.hero .lead strong{color:var(--ink)}.heroQuick{border-inline-start:1px solid var(--line);padding-left:26px;display:grid;gap:6px}.heroQuick a{display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--ink);font-size:14.5px}.heroQuick a:hover{color:var(--red)}.heroQuick a span{color:var(--quiet);font-size:13px}.heroQuick a b{font-weight:600}.heroQuick a:after{content:'↗';color:var(--red)}
+.labs{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}.labs button{padding:7px 14px}.labgrid{display:grid;grid-template-columns:minmax(305px,.92fr) minmax(380px,1.08fr);gap:30px;align-items:start}.labgrid h2{font-size:clamp(21px,1.95vw,27px);margin-bottom:10px}.labgrid .desc{font-size:14.5px}.choice{border:0;padding:0;min-width:0;margin-top:16px}.choice legend{font-size:13.5px;line-height:1.6;color:var(--gray);font-weight:600;padding:0;margin-bottom:6px}.choice button{padding:7px 12px}.choice button[aria-pressed=true]{background:var(--tint);color:var(--red);border-color:var(--red)}.labsource{font-size:12.5px;margin-top:17px;color:var(--quiet)}.outcome{padding:19px 22px 18px;border-radius:8px;background:var(--bg);border-top:3px solid var(--teal);min-width:0}.outcome.t-wait{border-color:var(--amber)}.outcome.t-review{border-color:var(--red)}.results h3{font-family:var(--song);font-size:23px;margin:6px 0 16px}.facts{display:grid;grid-template-columns:67px 1fr;gap:11px 12px;font-size:15px;line-height:1.68}.facts dt{font-size:13px;color:var(--quiet);padding-top:2px;font-weight:600}.facts dd{min-width:0}.guard{padding:12px 0 0;margin-top:14px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.72;color:var(--gray)}.navend{margin-top:17px}.navend a{font-size:14px;font-weight:600}
+.three,.two,.four,.grid5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:stretch}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.grid5{grid-template-columns:repeat(5,minmax(0,1fr))}.three .block,.two .block,.four .block,.grid5 .block{margin:0}.three p,.two p,.four p,.grid5 p{font-size:14px;color:var(--gray);line-height:1.75;margin-top:9px}.jump{color:var(--ink)}.jump:hover{text-decoration:none;border-color:var(--red)}.jump h3{font-size:17px}.jump:hover h3{color:var(--red)}.jump .no{margin-bottom:6px}
+.filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}.filters label,.field{font-size:13px;color:var(--gray);font-weight:500;display:flex;flex-direction:column;gap:5px;max-width:100%}input,select,textarea{font-size:15px;background-color:var(--paper);border:1px solid var(--line);border-radius:5px;padding:9px 11px;min-height:42px;line-height:1.45;min-width:0;max-width:100%;color:var(--ink)}textarea{width:100%;min-height:115px}select{max-width:100%}.filters label.grow{flex:1 1 220px}.filters button{min-height:42px}.filters option{color:var(--ink);background:var(--paper)}
+.flinks{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding-top:11px}.flinks a,.flinks span:not(.no){font-size:13px;line-height:1.65;border:1px solid var(--line);background:var(--paper);padding:3px 8px;border-radius:5px}.flinks a:hover{border-color:var(--red);text-decoration:none}.flinks .no{color:var(--quiet);margin-right:4px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14.5px;text-align:left;background:var(--paper)}th,td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.7}th{color:var(--gray);background:var(--bg);font-weight:600;font-size:13.5px}tbody tr:last-child td{border-bottom:0}.datawrap{border:1px solid var(--line);border-radius:8px;overflow:hidden}.ftable td:first-child,.roletable td:first-child{font-weight:600}.ftable th:first-child{width:20%}.ftable th:nth-child(2){width:28%}.ftable th:nth-child(3){width:28%}.ftable .sub{font-weight:400;margin-top:6px}.ftable .no{display:block;margin-bottom:5px}.ftable td:last-child{color:var(--gray)}.ftable tbody tr:nth-child(even){background-color:color-mix(in srgb,var(--bg) 47%,var(--paper))}
+.roletable th:first-child{width:10%}.roletable th:nth-child(2){width:28%}.roletable th:nth-child(3){width:35%}.roletable tr.focusrow{background:var(--soft)}
+.chosen{display:grid;grid-template-columns:minmax(200px,245px) minmax(0,1fr);gap:24px;align-items:start}.menu{display:grid;gap:4px}.menu a{color:var(--gray);font-size:14px;padding:9px 12px;border-radius:4px;line-height:1.5}.menu a:hover{color:var(--red);background:var(--paper)}.menu a.on{color:var(--red);background:var(--tint);font-weight:600}.menu h3{font-size:13px;color:var(--quiet);padding:6px 12px}.reading{min-width:0}.reading>.block>h2{font-size:27px}.reading .lead{font-size:15px;margin-top:8px}.reading h4{margin-bottom:6px}.stack{display:grid;gap:10px}.rule{border-left:3px solid var(--teal);padding:4px 0 5px 14px;line-height:1.75;font-size:15px}.rule.alt{border-color:var(--red)}.rule h4{font-size:15px}
+details.fold{border:1px solid var(--line);border-radius:7px;background:var(--paper);margin:10px 0}summary{cursor:pointer;line-height:1.6;color:var(--ink)}details.fold>summary{padding:15px 20px;font-size:16px;font-weight:600;list-style:none;display:flex;gap:9px;align-items:baseline}details.fold>summary::after{content:'＋';margin-left:auto;color:var(--quiet);flex:0 0 auto}details.fold[open]>summary::after{content:'−'}summary::-webkit-details-marker{display:none}details.fold>summary .pill,details.fold>summary .no{flex-shrink:0}details[open].fold>summary{color:var(--red)}.inside{padding:0 20px 18px}.inside p,.inside .facts,.qbody{font-size:15px}.inside p+ p{margin-top:9px}.inside .facts{grid-template-columns:84px 1fr}.inside dd{color:var(--ink)}.sourcecode{font-size:12px;line-height:1.7;color:var(--quiet);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.sourcecode a{font-size:12.5px;display:inline}.evidence{font-size:13px;margin-top:10px}.evidence summary{color:var(--gray);font-weight:600}.evidence li{margin:6px 0;line-height:1.6}code{font: .92em/1.75 Consolas,monospace;overflow-wrap:anywhere}ul,ol{padding-left:1.45em}.caseLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.caseLinks a{color:var(--red);font-size:13px;padding:5px 9px;border-radius:5px;background:var(--tint)}
+.prose{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,4vw,56px);margin:18px auto;max-width:940px;border-radius:9px;font-size:16px;line-height:1.95}.prose h1{font-size:33px;margin-bottom:12px}.prose h2{margin:1.4em 0 .7em;font-size:23px;border-top:1px solid var(--line);padding-top:22px}.prose h1+p{font-size:14px;color:var(--quiet);margin-bottom:22px}.prose p,.prose ol,.prose ul,.prose table{margin:.8em 0}.prose li{margin:.55em 0}.prose td,.prose th{padding:10px 12px}.prose strong{font-weight:600}.prose th:first-child{width:26%}.prose a{text-decoration:underline;text-underline-offset:3px}.timeline{padding-left:21px;border-left:1px solid var(--line);margin-left:9px}.moment{position:relative;display:grid;grid-template-columns:224px 1fr;gap:15px;margin:0 0 18px}.moment:before{content:"";position:absolute;top:8px;left:-27px;width:11px;height:11px;border-radius:50%;background:var(--red);outline:4px solid var(--bg)}.moment .when{font-weight:600}.moment h3{font-family:var(--song);font-size:21px}.moment p{font-size:15px;line-height:1.74;margin-top:6px;color:var(--gray)}.moment .details{padding-bottom:15px;border-bottom:1px solid var(--line)}.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.flow span{color:var(--teal);font-weight:600;font-size:14px}.flow i{color:var(--quiet);font-style:normal}.flow .pill{font-size:13px;font-weight:400}
+.orderHead{border-bottom:1px solid var(--line);padding-bottom:18px}.orderHead .choice{margin-top:10px}.steps .block{padding:17px 18px}.steps h3{font-size:18px}.steps .sub{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.steps .meta{font-size:12px}.matrix{display:grid;grid-template-columns:83px repeat(5,minmax(0,1fr));align-items:stretch;gap:5px;margin:18px 0}.matrix>*{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0}.matrix label,.matrix span{font-size:13px;line-height:1.6;color:var(--gray)}.matrix a{line-height:1.55;display:flex;color:var(--ink);background:var(--bg);padding:8px 5px;border-radius:5px;font-size:13px;border:1px solid transparent}.matrix a.same{background:var(--soft);color:var(--teal)}.matrix a[aria-current=true]{border:1px solid var(--red);background:var(--tint);color:var(--red);font-weight:700}.matrix a:hover{border-color:var(--red);text-decoration:none}.profileFlex{display:grid;grid-template-columns:1.33fr 1fr;gap:26px;align-items:start}.empty{padding:34px 10px;text-align:center;color:var(--gray)}.selector{display:none}
+@media(max-width:1080px){.wrap{width:94%}.four,.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.profileFlex{grid-template-columns:1fr}.matrix a{padding:11px 6px}.chosen{grid-template-columns:202px minmax(0,1fr);gap:14px}.roletable th:first-child{width:14%}.hero{gap:18px}.block{padding:18px}th,td{padding:12px 11px}.labgrid{gap:18px;grid-template-columns:1fr 1fr}.intro{margin-bottom:18px}}
+@media(max-width:900px){nav{gap:18px}nav a{font-size:14px}.hero{grid-template-columns:1fr}.heroQuick{display:none}.labgrid{grid-template-columns:1fr;gap:15px}.labs{margin-bottom:12px;padding-bottom:12px}.chosen{display:block}.menu{display:none}.selector{display:block;width:100%;margin-bottom:12px}.three{grid-template-columns:1fr}.moment{grid-template-columns:160px 1fr}.intro h1{font-size:30px}.ftable,.ftable tbody,.ftable tr,.ftable td,.roletable,.roletable tbody,.roletable tr,.roletable td{display:block;width:100%}.ftable tr,.roletable tr{padding:13px 15px;border-bottom:1px solid var(--line)}.ftable td,.roletable td{padding:3px 0;border:0}.ftable td:first-child,.roletable td:first-child{font-size:16px}.ftable td .no{display:inline-block;margin-right:6px}.ftable td .sub{display:inline}.ftable td[data-label]::before,.roletable td[data-label]::before{content:attr(data-label);font-weight:600;margin-right:10px;color:var(--teal);font-size:13px}.ftable thead,.roletable thead{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}}
+@media(max-width:780px){.bar nav{display:none}.bar .wrap{display:flex;align-items:center;gap:12px;padding:7px 0}.compact{display:block}.bar label{font-size:13px;color:var(--quiet)}.bar select{flex:1 1 auto;min-height:38px;font-weight:600;padding:7px 10px}.bar .wrap,.wrap{width:92%}.edition span:nth-child(2){display:none}.top{padding-block:12px}.brand>span{font-size:21px}.brand svg{width:32px;height:32px}.edition{gap:10px}.top{gap:8px}main.wrap{padding-top:21px}.intro p{font-size:15px}.block{padding:16px}.two{grid-template-columns:1fr}.block h2{font-size:23px}.facts,.inside .facts{font-size:14px;grid-template-columns:1fr;gap:4px}.facts dt:not(:first-child){margin-top:7px}.outcome{padding:15px}.results h3{font-size:20px}.choice button,.labs button{font-size:14px;padding:8px 11px}.choice legend{font-size:13px}.matrix{grid-template-columns:60px repeat(5,minmax(0,1fr))}.matrix a{font-size:12px}.flinks a{font-size:12px}.moment{grid-template-columns:1fr;gap:4px}.moment .when br{display:none}.moment .when .pill{margin-left:7px}.prose{font-size:15px;padding:18px}.prose h1{font-size:26px}.prose h2{font-size:21px}.prose table{font-size:13.5px}.prose td,.prose th{padding:7px}.sectionhead h2{font-size:22px}.filters label{flex:1 1 130px}.inside{padding:0 15px 16px}details.fold>summary{padding:13px 14px;gap:7px;font-size:15px}details.fold>summary .no{display:none}}
+@media(max-width:570px){.edition .stamp{display:none}.four,.grid5{grid-template-columns:1fr}.hero h1{font-size:29px}.hero .lead{font-size:15px}.hero{margin-bottom:16px}.matrix{display:none}.brand{gap:7px}.labs{gap:6px}.reading>.block>h2{font-size:23px}details.fold>summary{flex-wrap:wrap;column-gap:6px;row-gap:5px}details.fold>summary .summarytitle{flex:1;min-width:150px}.prose table,.prose tbody,.prose tr,.prose td{display:block;width:100%}.prose tr{border-bottom:1px solid var(--line);padding:8px 0}.prose td{padding:3px 0;border:none}.prose td:first-child{font-weight:600;color:var(--teal)}.prose thead{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}.prose td[data-label]::before{content:attr(data-label);font-weight:600;margin-right:8px;color:var(--gray)}.filters select,.filters input{font-size:16px}.filters{gap:9px}.rule{font-size:14px}.top button{font-size:13px;padding:7px 10px}.hero .eyebrow{font-size:12px}.titleface{font-size:19px}.edition button{min-height:38px}.labsource{font-size:12px}}
+@media(pointer:coarse){button,select,input,a.btn,.flinks a,.caseLinks a{min-height:44px}.flinks a,.caseLinks a{display:inline-flex;align-items:center}.filters select,.filters input,textarea{font-size:16px}}
+@media print{
+ @page {size:A4; margin:16mm}
+ :root{--bg:#fff;--ink:#101010;--gray:#444;--quiet:#555;--paper:#fff;--red:#821515;--teal:#13574b;--line:#aaa;color-scheme:light}
+ header{border-top:2px solid var(--red)}.wrap{width:100%}.bar,.skip,#up,#print,.heroQuick,.menu,.selector,.tabs,.filters,.navend,button:not([aria-pressed=true]),.labs button:not([aria-pressed=true]),.matrix{display:none!important}body,table{font-size:10pt}h1{font-size:21pt}h2{font-size:16pt}h3{font-size:13pt}.chosen,.labgrid,.profileFlex,.three,.four,.two,.hero{display:block}.block,.prose{box-shadow:none;border:0;padding:7px 0}.prose{margin-top:0;font-size:11pt}.block,details.fold{margin-bottom:10px}.block+.block{margin-top:8px}.ftable tr,details.fold,.moment,.rule,.jump,.outcome,h1,h2,h3{break-inside:avoid}h1,h2,h3{break-after:avoid}.ftable td,.roletable td,.ftable th{font-size:10pt;padding:6px}a{color:var(--ink)}button[aria-pressed=true]{color:var(--ink);background:transparent}.top{padding-block:6px}main.wrap{padding:12px 0}.pill,.key{background:transparent}.inside{padding-bottom:8px}.intro{margin-bottom:10px}
+}
+.quickresult{display:none} #orderresult{padding-top:24px}.orderHead>.choice .cluster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px}
+.orderHead>.choice button{white-space:normal}.summarytitle{overflow-wrap:anywhere}
+@media screen and (min-width:1160px) and (min-height:740px){
+ #funcfilters{position:sticky;top:48px;background:var(--bg);border-bottom:1px solid var(--line);padding:11px 0 14px;z-index:2;}
+}
+@media screen and (max-width:900px){
+ .quickresult{display:block;margin:14px 0 10px;position:sticky;top:60px;width:100%;font-weight:600;box-shadow:var(--shadow);border-color:var(--teal);color:var(--teal);padding-block:10px;z-index:2}.orderHead>.choice .cluster{grid-template-columns:repeat(2,minmax(0,1fr))}.labgrid .choice{scroll-margin:120px}.hero h1{text-wrap:balance}
+}
+@media screen and (max-width:515px){.orderHead>.choice .cluster{display:flex}.orderHead>.choice button{flex:1 1 215px}.matrix+.sub{padding-top:7px}.profileFlex>.block:first-child{display:none}.top{padding:10px 0}.hero h1{font-size:clamp(23px,6.9vw,29px)}.labs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.labs button{padding:8px 4px}.labs button[aria-pressed=true]::before{content:""}.sectionhead{margin-top:24px}}
+@media print{#orderresult .sectionhead:first-child{margin-top:4px}.quickresult{display:none!important}.prose a{word-break:normal}.three .block,.two .block,.four .block,.grid5 .block{display:block;margin:0 0 10px}.step .block,.two>div{break-inside:avoid}summary::after{display:none}.labs{padding-bottom:4px}head+body{background:white}}
+.workplot{height:17px;display:flex;overflow:hidden;background:var(--red);margin:16px 0 6px;border-radius:4px}.workplot>div{background:var(--teal)}#daywages .note{margin-bottom:0}#daywages .sectionhead{font-size:14px}#daywages .sectionhead span:first-child{color:var(--teal);font-weight:600}
+@media print{.workplot{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+<header>
+ <div class="wrap top">
+  <a href="#start" class="brand" aria-label="道阻且长，回到开篇">
+   <svg viewBox="0 0 48 48" width="40" height="40" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="3"><path d="M3 22 7 9 21 4M27 4l12 5 6 13M45 26l-5 12-13 6M21 44 8 38 3 26"/><path stroke-width="2" d="m15 25 9-9 9 9-9 8zM24 11v5m0 17v5"/></g><circle cx="24" cy="25" r="3" fill="currentColor"/></svg>
+   <span>道阻且长<small>跨剧本玩法审查</small></span>
+  </a>
+  <div class="edition"><span class="stamp">独立研究稿</span><span>含剧透　·　2026.12.29</span><button id="print" type="button" class="secondary">打印本页</button></div>
+ </div>
+</header>
+<div class="bar"><div class="wrap">
+ <nav aria-label="查阅栏目" id="links"></nav>
+ <label class="compact" for="mobile">查阅栏目</label><select class="compact" id="mobile" aria-label="查阅栏目"></select>
+</div></div>
+<main class="wrap" id="main">
+ <div id="view"></div>
+ <noscript><article class="prose"><h1>浏览器尚未开启脚本</h1><p>下方可直接阅读速览和审查笔记。在浏览器允许脚本后，可使用案例推演及全部检索。</p></article></noscript>
+ <article id="brief" class="prose"><h1>四篇共用一段历史，五个人各自做决定</h1>
+<p>《道阻且长》跨剧本玩法审查 · 2026 年 12 月 29 日 · 第一轮独立研究稿，含正篇剧透</p>
+<p><strong>先拿一个问题试新玩法。上一位玩家已经把什么事做到了哪一步，这个人接手时还有什么值得他亲自做？</strong></p>
+<p>奥斯温批准在两城试办学校。伊蕾娜发现，两份校舍验收报告都到了，到学清册却只来了一份。她可以查路程、问费用、查教师缺额。前一篇在说「这件事要办」，后一篇在问「孩子为什么还没来」。如果只给她看一句「由于上一章的决定，教育改善了」，玩家看到了联系，却没得到一次新的判断。</p>
+<p>这里借用第 18、29、30 章的例子。具体选项和下文的连串情境都供讨论。 <a href="#start">回到交互推演</a></p>
+<h2>先看白榆的四百个工日</h2>
+<p>第 06 章第 11 组给出一个纸面算例。100 名临工各养一户，原有 20 个工日，每天 1 洛朗，每家要用 24。新增 400 个有薪工日。若每个人都多做四天，百户刚好够用。若 80 人各多做五天，另 20 人没有加班次，就有 20 户各缺 4 洛朗。<strong>总工资都是 2,400，人均都是 24，生活却不同。</strong></p>
+<p>皇帝只凭汇总能说平均涨了两成。伊蕾娜拿到班簿才知道怎样分。卡拉可以问工人愿不愿商议下一轮排班。温特先问有没有人来求助。没药若认识其中一家，或许只会发现朋友忽然不想花这笔车费。这五个角度各有来由，也可以到此为止。工场怎样排班不交给玩家逐人操作。</p>
+<h2>最先分清的三件事</h2>
+<ol>
+<li><strong>同一项事实可以有几位当事人。</strong> 例如家属意见只有一份。宣读前，签字人知道，伊蕾娜不知道。玩家在屏幕上看见了签字，角色仍要等到自己收到消息。</li>
+<li><strong>一次决定往往只定了事情的一部分。</strong> 「同意两地试办」没有定教师调配，更没有保证两地孩子都到了学校。其他篇章可以玩留下来的工作。政策做得好，也会把后续任务从救急变成扩面、复核或选择下一件事。</li>
+<li><strong>决定是否需要改史，要看它支撑过什么。</strong> 月薪变了，通常只改本篇账目。若差额恰好让一家人失去求助的理由，而那次求助又是两人相识的唯一来由，必须检查这段关系。反过来，一场大演出完全可以只供阅读。</li>
+</ol>
+<h2>现有规则已经解决了什么</h2>
+<p>本轮研究参考到 <code>afa4a78</code>。本分支从 <code>24e8e6b</code> 派生，随附的第 06 章到第 133 组。涉及第 134 至 136 组的帝国银行内容仅作当时的研究记录，未收录其策划原文。下表浓缩第 01、05、30、31、44、47、50、88 章和第 06 章第 130 组。游戏正篇仍在策划，表里写的是设计。</p>
+<table>
+<thead>
+<tr>
+<th>这次碰到的情况</th>
+<th>正篇的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从头开始</td>
+<td>先玩奥斯温。任一结局后其余三篇顺序自由。同一时间只进行一篇。四段国界，五个人物，第四篇一份进度。</td>
+</tr>
+<tr>
+<td>前篇以本人身份作了重要决定</td>
+<td>沿用方向、正式条款、必要条件和已定结果。把当时没有办完的部分交给现在的人。没选过不算否决。</td>
+</tr>
+<tr>
+<td>系统代答，或玩家在场外代选了一般回复</td>
+<td>本人篇第一次走到这里就能直接选。无需揭示旧答案或另开分支。按新办法替换相应修正，原篇的记录保留。</td>
+</tr>
+<tr>
+<td>预先指定的共同选择</td>
+<td>首次按规定由有权者或玩家代答。同一历史沿用。要改时，回到允许改选的角色和节点，确认后保留原历史、另开分支。</td>
+</tr>
+<tr>
+<td>新做法影响了旧选择</td>
+<td>先查真正用到的依据。只有背景变化就调整背景。重要经历失去条件，保留仍相容的部分，从受影响的有效节点接续。</td>
+</tr>
+<tr>
+<td>第四篇温特和没药交接</td>
+<td>接着同一天生活。对方刚答的话、付款、约定都有效。两人的知情和私人物品分开。插叙、倒叙只读。</td>
+</tr>
+<tr>
+<td>提前结局、重玩和共同终章</td>
+<td>原提前结局完整保留，可从不可逆分歧前另续。系统代办不授予玩家真正主线。普通共同终章看同一相容历史四篇通关，真结局看同一历史四篇真正主线。</td>
+</tr>
+</tbody>
+</table>
+<h2>建议按这个顺序设计</h2>
+<p><strong>先写能共同承认的一句话。</strong> 例如「这笔钱已经进了市库」。接着写另一句「仍有三户没有领到」。批款、汇出、地方收讫、到户、当事人得知，各有依据。暂时给不出第二句时，先考虑用来信、场景或报告带过。这里的三户只作演示。</p>
+<p><strong>接着分配人物的行动。</strong> 同一笔救济，奥斯温决定是否承担支出，伊蕾娜处理漏登，卡拉判断工友愿不愿作证，温特询问当事人想不想求助，没药决定今天要不要改动自己的安排。任何一步都需要真实渠道。没有联系的角色，这次完全可以不出场。</p>
+<p><strong>然后挑功能。</strong> 长期方向放国策或行政树，眼下能办的事放决议和专题，非此刻决定不可的事才停下来问。状态解释持续变化，新闻负责传播，档案保留当时看到的材料。确认、翻页、回看绝不再发一遍钱或再投一票。</p>
+<p><strong>最后倒过来玩。</strong> 先过第四篇再回伊蕾娜篇。如果她把铁路提前修完，先问能不能载客，再问那天有没有赶得上的车，最后才问原来的相遇还成不成立。已经存在另一条可信的相遇依据时可以沿用。不许替玩家补选一班车，或编一封从未寄出的信。</p>
+<h2>我建议总策划优先拍板的三处</h2>
+<ol>
+<li><strong>什么会成为后篇不能抹去的依据？</strong> 建议只保留实际用过的最小事实和必要范围。例如前篇只凭报道里的欠薪事实发起核查，若标题和排版不构成依据，就让卡拉重写。若全文本身是指定证物，按原件保留。</li>
+<li><strong>先玩过早年生活，后玩的篇章把相遇条件改掉，何时提醒？</strong> 建议在第一个可确定会影响重要经历、仍能改选的地方提醒。只说已知后果，允许保留原经历，确认改变再分出历史。推测可能有影响时不打断。</li>
+<li><strong>哪些经济差异非得一致？</strong> 建议指定实付、未清义务和作为关键选择依据的金额、时间与覆盖对象。普通物价、产出、估计与背景按本篇演算。对关键事实要求能从本篇账上解释来源，不能靠补钱维持旧剧情。</li>
+</ol>
+<h2>最值得先走完的一轮</h2>
+<p>先用<strong>两城试办、一次铁路改道、铎林的一票</strong>做三组纸面推演。第一组检查换人后有没有新玩法，第二组检查后玩的一篇能否影响先玩的早年生活，第三组检查不可逆的大事能否按原权限改选。接着用欠薪与互助核账，再检查反向传播、标题泄密和存读档。没有必要先把十年里每个月的每笔数都钉死。</p>
+<p><a href="#start">离线研究稿</a>收录逐功能对照、顺序推演、逐人案例、参考作的脚本定位和待裁决反例。正文与算例可从<a href="../游戏策划/00-游戏设计总纲.md">正式总纲</a>、<a href="../游戏策划/30-正篇历史继承与人物接管.md">历史继承</a>、<a href="../游戏策划/31-世界历史与重玩分支.md">重玩分支</a>复核。第 90、91 章只作边界。研究稿没有改变任何策划条款或程序，也没有代任何人裁决。</p></article>
+ <article id="essay" class="prose"><h1>换一篇，玩家还想知道什么</h1>
+<p>《道阻且长》跨剧本机制研究 · 设计意见与纸面反例 · 2026 年 12 月 29 日</p>
+<p>这里按第 05、18、30、31、44、47、50、59、75、88 章整理。下文的问法、处理建议、示例台词、数字与验收顺序供讨论。正式条款从研究稿的章节链接回查。</p>
+<h2>一　保留一件事，给每个人留下另一个问题</h2>
+<p><strong>我建议把“上一回我做了什么”写成当下的处境，把“现在轮到我做什么”写成玩法。</strong> 不要让前篇替后篇作完决定，也别为了后篇有戏，让前篇的努力白费。</p>
+<p>例如，两份校舍验收报告都已交齐，到学清册只来了一份。把这件事交给三个人写，会出现三种完全不同的操作。</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>玩家看到的示意文字</th>
+<th>有什么可做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>御前呈件</td>
+<td>两地校舍都已交付。随件只有一册到学名簿。</td>
+<td>是先查第二城，还是在已有依据的范围内推进下一步？</td>
+</tr>
+<tr>
+<td>行政来文</td>
+<td>城里回信说，先生已经到了。问他班里坐了多少学生，这封信没有答。</td>
+<td>查教师、距离、名册或收费。玩家亲自选一件先办。</td>
+</tr>
+<tr>
+<td>普通人家</td>
+<td>「书我替他拿着。那段路，明天我陪他再走一遍。」</td>
+<td>这家人已经知道困难在哪里。能否结伴、改时间，或暂时维持现状？</td>
+</tr>
+</tbody>
+</table>
+<p>这些句子是试写。最后一幕只在确有这样一家人、这样一段路时出现。它不证明全国政策好坏，也不替没药或温特安排尚未接受的义务。</p>
+<p><strong>共同事件值得重写的理由有三个。</strong> 能做一件从前做不了的事，能看见一份从前拿不到的材料，或者要为从前的决定承担一种新的后果。重要场面即使只读也可以成立。三者都没有的普通公务，先试摘要和可选原件。</p>
+<h2>二　先问哪些事必须是真的</h2>
+<p>给每个跨篇联系写一句可以被反例推翻的话。例如“皇帝当时已经收到署名的工伤报道，才有理由下令复核”。然后换掉稿件中的一个细节。</p>
+<table>
+<thead>
+<tr>
+<th>换了什么</th>
+<th>判断办法</th>
+<th>处理建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>版式、未被引用的修辞</td>
+<td>拿掉以后，原行动和当时的认知还成立吗？</td>
+<td>成立就留给卡拉，不锁整版。</td>
+</tr>
+<tr>
+<td>署名</td>
+<td>原决定依靠实名证言，还是只靠已有的可证事实？</td>
+<td>需要实名时保留。若它从未影响任何指定事实，普通编辑可重选。</td>
+</tr>
+<tr>
+<td>刊发日</td>
+<td>改后御前作决定前还能收到这篇报道吗？</td>
+<td>若只要求事先已获悉，保留先后即可。若把原刊本当作证物，则按原日期与版本。</td>
+</tr>
+<tr>
+<td>整篇撤稿</td>
+<td>是否真的另有一份当时已经送达、内容足够、原决定也允许使用的材料？</td>
+<td>有真实替代依据才可以保留。不许事后补造一份密呈。</td>
+</tr>
+<tr>
+<td>只有工资变了</td>
+<td>是否曾用具体金额达到法定条件、完成付款、改变关系或触发一次唯一求助？</td>
+<td>只改变背景就重算。失去必要条件则继续检查，不能停在“只是数值”。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>要区分“有另一条路”和“确实走过另一条路”。</strong> 温特当时可以坐马车，不代表他坐过。玩家可能在另一处拿到证据，不代表那份证据准时到了。替代原因必须已经存在，还必须能解释旧经历中明确说过、做过的部分。</p>
+<p>对需要同时成立的条件逐项保留。对几种择一的证明，只保留足以成立且与原叙述相容的实际依据。若玩家明确指着某份文件发问，留住这份文件。不要把全国十年的每条行政细节都追成必经选择。</p>
+<h2>三　“第一次亲历”和“再次结算”分开</h2>
+<p>白榆敲门特别适合检验这个区别。建议让玩家先试第四篇，再试公主篇。</p>
+<ol>
+<li>第四篇已按当时可用的文件登记。玩家见过档案员，亲自填了表，也记得自己怎么介绍没药。</li>
+<li>伊蕾娜篇仍由玩家启动教学行政策。她选择办理顺序。保留原来合法登记所需的最低条件，尚未确定的普通步骤照常办理。</li>
+<li>只有补函晚到，档案员便少问一句只靠补函才能问的问题。登记本身还成立。若那个问题正是重要回答的必要前提，就另查那一项经历。</li>
+<li>必要依据晚到且没有别的依据时，不能让玩家从两件互相矛盾的事中任选一句当真。优先回到排期，把最迟能发文、多久送到、何时生效、能否覆盖白榆写清。已经产生分歧时，按有效节点复核。</li>
+</ol>
+<p>这个例子里，玩家在公主篇补上了“是我亲自发起”的经历。<strong>同一件事仍只发生一次。</strong> 若直接将该教学标成完成，就剥夺了一次重要操作。若从头再登记，又制造了两份户籍和两次关系回应。类似情形还会出现在政府收到卡拉的文章、工会授权她发言和两人交接同一笔消费时。</p>
+<h2>四　数值从哪一天开始不同</h2>
+<p>用一段纯试算演示普通执行办法的替换。原工作在分歧时已经完成 30 份，此后旧办法每天再办 10 份，新办法每天办 8 份。五个完整工作日以后，旧篇有 80 份，新篇有 70 份。不要把两种办法相加，也不要把分歧以前的 30 份抹掉。</p>
+<ul>
+<li><strong>原条件为至少 60 份。</strong> 两边都足以继续，若没有其他冲突，旧决定保留，新篇用自己的 70 份。</li>
+<li><strong>原条件为至少 75 份。</strong> 若这是前篇玩家重大决定当时唯一的必要条件，新办法不足，不能照发后续许可。若存在合法且按时完成的补救，可由有权者实际办理。不能暗中补足 5 份。</li>
+<li><strong>旧决定引用的是第 78 号具体卷宗。</strong> 单看总数已经不够。即使新篇完成了 80 份，也应查其中到底有没有那一份、何时送到、能否依法使用。</li>
+</ul>
+<p>工作量仅用于展示，游戏不因此公开本人的国策进度或提问阈值。对玩家说“下一批名单赶不上本次审议”，比泄露后台的隐藏进度更合适。若角色连审议事项都不知道，就不能从任务提示透露。</p>
+<p><strong>从变化发生时起重算依赖它的部分。</strong> 已合法作出的决定、以前实际完成的工作和指定收款保持。把结果向后检查到第一处实质分歧。后续若重新相容，保留已经成立的经历，并检查仍会延续的债务、关系与证据，不能仅凭两条路线又用了同一个标题就断定它们完全一致。</p>
+<h2>五　钱和消息各走一次</h2>
+<p>第 06 章第 132 组的例子很适合做纸面核账。甲会承诺 100，乙会实际收到 80，家庭领到 50。乙会这笔余 30，还有 20 没有汇到，家庭可用的只是 50。厂方欠薪没有因此减少。若明天补发工资，还要记明属于哪一个工班。</p>
+<table>
+<thead>
+<tr>
+<th>在哪一步</th>
+<th>谁可以据此行动</th>
+<th>谁还得等</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作出承诺</td>
+<td>有权的承诺人在范围内安排，受诺人按原文追问</td>
+<td>尚未取得款项的人不能花掉承诺额</td>
+</tr>
+<tr>
+<td>记入乙会</td>
+<td>乙会按真实可用额办理</td>
+<td>家庭仍不能把 80 记成收入</td>
+</tr>
+<tr>
+<td>到户 50</td>
+<td>家庭可当日采购或还债</td>
+<td>对账人未收到回执时只能写待核</td>
+</tr>
+<tr>
+<td>卡拉收到回报</td>
+<td>原成果报告补记发生日与获知日</td>
+<td>政府未取得材料，仍不知内部明细</td>
+</tr>
+<tr>
+<td>旧报告被重读</td>
+<td>可以回看当时所知与后来的更正</td>
+<td>世界没有新收付，回看不运行结算</td>
+</tr>
+</tbody>
+</table>
+<p>普通价格和收入可以有不同的本篇结果。<strong>如果某一次 50 的签收是共同事实，重算后的钱必须有来源。</strong> 例如重算后乙会只可动用 40。先查是否另有当时合法可用的 10，是否确实付过。没有就把问题追到最早造成缺口的决定。不能悄悄给乙会加钱，也不能让旧签收无故消失。</p>
+<p>经济专题要同时能回答四个问题。政策改变了什么，哪个地区真正受到影响，眼前这一户通过哪份雇约或交易受到影响，当事人现在还可以怎么做。缺少传递途径时，允许只呈现地方趋势。不要强行把全国均值换成每一户的生活。</p>
+<h2>六　知情不仅影响文章，也决定按钮能否出现</h2>
+<p>建议给事件作者准备以下六栏。分开填写，比在末尾笼统写一句“其他篇章同步”更容易检查。</p>
+<table>
+<thead>
+<tr>
+<th>栏目</th>
+<th>铎林听证的例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实际发生</td>
+<td>温特已将意见交给书记官，尚未宣读。</td>
+</tr>
+<tr>
+<td>玩家看见</td>
+<td>本人刚在场外选了议会续查，仍在原篇。</td>
+</tr>
+<tr>
+<td>当事人知道</td>
+<td>温特知道自己签了什么。伊蕾娜即将援例，仍不知答案。</td>
+</tr>
+<tr>
+<td>可以证明</td>
+<td>记者能证明现场已经陈述的内容。预交不让她拿到尚未宣读的原件。</td>
+</tr>
+<tr>
+<td>有权使用</td>
+<td>受访、代交、具名刊登、政治联署分别需要相应依据。</td>
+</tr>
+<tr>
+<td>允许显示</td>
+<td>事件、按钮、来信、档案、联查、图标、保存摘要不得提前揭晓。只读回忆不授予取证权。</td>
+</tr>
+</tbody>
+</table>
+<p>有几种公开程度容易混在一起。本人在办国策的实际进度和事件阈值隐藏。危机中正在办理的对手任务按专章显示名称、进度与剩余时间，冻结时隐藏。卡拉掌握资料的地方活动风险可显示准确百分比，但它不是一次行动的成功率。看到后两种信息的玩家，仍不能替人物拿出一份没有送来的密令。</p>
+<p><strong>一句话留给三种位置。</strong> 以下都是说明写法的试例。</p>
+<ul>
+<li><strong>当事人的选择</strong>　「请把这一份也交给书记官。」若有实际交付行为，选择后登记交付人和范围。</li>
+<li><strong>迟来的报道</strong>　「书记官宣读了家属的书面意见。」公开以后才能出现，只写已公开部分。</li>
+<li><strong>后来的追问</strong>　「你告诉他们，签了这张纸以后，谁还能把它拿回来吗？」这句需要卡拉有质疑的依据。若尚不知情，先问当时怎么说明的。</li>
+</ul>
+<h2>七　给设计者的分工表</h2>
+<table>
+<thead>
+<tr>
+<th>设计时先问</th>
+<th>优先用什么</th>
+<th>交给下一步的东西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这段时间我要把力量用在哪里？</td>
+<td>国策、行政树、写作或组织方向</td>
+<td>有限的方向、资格或项目</td>
+</tr>
+<tr>
+<td>现在我能主动办哪一件事？</td>
+<td>决议、呈件、地点行动</td>
+<td>受理、支出、期限与待办</td>
+</tr>
+<tr>
+<td>有一件事必须现在说清吗？</td>
+<td>事件窗、承诺或重大确认</td>
+<td>一次有效的回答，包括拒绝</td>
+</tr>
+<tr>
+<td>有明确程序决定结果吗？</td>
+<td>议会、会议、谈判、工程、司法专题</td>
+<td>正式文书、表决、合同或验收</td>
+</tr>
+<tr>
+<td>事情为何还在影响我？</td>
+<td>国家精神、城市特质、状态与账目</td>
+<td>来源、当前效果与退出条件</td>
+</tr>
+<tr>
+<td>发生了什么，我何时得知？</td>
+<td>原报、更正、新闻、信件、对话</td>
+<td>由该渠道真正传来的内容</td>
+</tr>
+<tr>
+<td>值得为这件事暂停吗？</td>
+<td>必答暂停，风险常驻，普通进展汇总，纯背景自选</td>
+<td>阅读、作答、履行三者各有结果</td>
+</tr>
+<tr>
+<td>这段历史与我有什么关系？</td>
+<td>城市志、个人记录、本人场景、共同终章</td>
+<td>可追溯的经历，不重复领收益</td>
+</tr>
+</tbody>
+</table>
+<p><strong>有了专门玩法，事件窗只问那一件需要判断的事。</strong> 国策可以把议题送进会场，议会负责表决。国策显示“已经提交”就够了。提案事件、程序结果和新闻可以各出现一次，不能三次都把表决重做。游戏里完全可以存在没有后续数值的叙事，也可以存在没有弹窗的实际履约。</p>
+<h2>八　怎样少写重复戏，又让人感到前一篇有用</h2>
+<p>按一次行动的价值安排篇幅。普通来件先用一两句写明已办理的部分，旧文件按需要打开。会改变眼下选择的结果，应在决定前通过当前人物能接触的证据出现。改变人物关系或解释动机的场面才值得另一篇完整重写。</p>
+<p>以同一笔给付为例，试写三次抵达。御前只需读“本月拨款已汇至白榆”。公主收到“清册最后一页的合计，和前四页的领款数对不上”。多年后温特再见那位当事人，对方说“那年领的那笔钱啊？我拿它把铺子里那台秤赎回来了”。只有家庭实际收过钱、确实有这件经历并愿意说时，最后一句才成立。它不必再触发一项任务。</p>
+<p><strong>成功也要有内容。</strong> 欠薪及时发放，卡拉可以讨论下一轮工时和临工权益。旧案办得妥当，温特可以面对一次获准的普通回访。个人生活也可以只留下终于按时赶上的晚饭。不能因为下一段预备的是灾难，就把已避免的损失再造一次。</p>
+<h2>九　给总策划的第一轮纸面验收</h2>
+<p>先走一遍“公主先办、白榆后见”，再倒过来走。随后只改一个输入。以下列的是建议检查项，不代表已经实装或通过。</p>
+<ol>
+<li><strong>白榆上门。</strong> 只改补函日期，再改唯一法定依据的日期。前者改变可说的话，后者可能动摇事件本身。</li>
+<li><strong>铁路改道。</strong> 先后试只通货运、客车赶不上、赶得上但有另一路由、唯一相遇被消除。只有失去重要前提才动进度。</li>
+<li><strong>救济与互助。</strong> 同一回单从中央、地方、工会、家庭和原报告多次查阅。差额能解释，任何查阅都不再移动款项。</li>
+<li><strong>报道与证据。</strong> 先匿名后获许可，先调查后见报，先报后更正。检查所有入口，不让游戏替角色推断因果。</li>
+<li><strong>听证。</strong> 保存待签、已签未宣读和已计票三份进度。再试相同选择、放弃改选、确认改选。对照原危机已存在和从未存在两种历史。</li>
+<li><strong>权力与收束。</strong> 试亲署未生效、失权后继位、系统续办和只差一篇不相容。普通结局、真结局、全局档案分别核对。</li>
+</ol>
+<p>前三篇策略和第四篇共用一份历史，玩家的时间却有限。可在试玩后只问三句。你记得上一回做过哪一件事吗？这一次你能改变什么？你凭什么知道另一件事已经发生？能从游玩中回答这三句，跨篇联系才真正传到了玩家手里。</p></article>
+</main>
+<footer><div class="wrap"><div>《道阻且长》　·　策划讨论用　<span id="ver"></span></div><div>本地查阅　/　不读写游戏存档　/　<a href="#sources">依据和范围</a>　 <button class="link" type="button" id="up">回到顶部 ↑</button></div></div></footer>
+<script type="application/json" id="book">{"base":"24e8e6bd08efeea29796bef98ef81e6bd42bfb11","roles":{"奥":"奥斯温","伊":"伊蕾娜","卡":"卡拉","温":"温特","没":"没药"},"docs":{"00":{"name":"游戏设计总纲","uri":"../游戏策划/00-游戏设计总纲.md","title":"《道阻且长》游戏设计总纲"},"01":{"name":"正篇年表与五人玩法","uri":"../游戏策划/01-正篇年表与五人玩法.md","title":"正篇年表与五人玩法"},"02":{"name":"国策与维萨尔兄妹","uri":"../游戏策划/02-国策与维萨尔兄妹.md","title":"国策与维萨尔兄妹"},"03":{"name":"经济财政与二十城","uri":"../游戏策划/03-经济财政与二十城.md","title":"经济财政与二十城"},"04":{"name":"公共工程部与建设","uri":"../游戏策划/04-公共工程部与建设.md","title":"公共工程部与建设"},"05":{"name":"叙事演出与历史档案","uri":"../游戏策划/05-叙事演出与历史档案.md","title":"叙事演出与历史档案"},"06":{"name":"开局试排与机制算例","uri":"../游戏策划/06-开局试排与机制算例.md","title":"开局试排与机制算例"},"07":{"name":"技术基础与工程入口","uri":"../游戏策划/07-技术基础与工程入口.md","title":"技术基础与工程入口"},"08":{"name":"中央议会与全国大选","uri":"../游戏策划/08-中央议会与全国大选.md","title":"中央议会与全国大选"},"09":{"name":"立法与政治交涉","uri":"../游戏策划/09-立法与政治交涉.md","title":"立法与政治交涉"},"10":{"name":"建党与政治危机","uri":"../游戏策划/10-建党与政治危机.md","title":"建党与政治危机"},"11":{"name":"政党与政治联盟","uri":"../游戏策划/11-政党与政治联盟.md","title":"政党与政治联盟"},"12":{"name":"政治思想与城市分布","uri":"../游戏策划/12-政治思想与城市分布.md","title":"政治思想与城市分布"},"13":{"name":"国家政体与法律制度","uri":"../游戏策划/13-国家政体与法律制度.md","title":"国家政体与法律制度"},"14":{"name":"地方治理与行政接管","uri":"../游戏策划/14-地方治理与行政接管.md","title":"地方治理与行政接管"},"15":{"name":"政治资源与皇帝压力","uri":"../游戏策划/15-政治资源与皇帝压力.md","title":"政治资源与皇帝压力"},"16":{"name":"国家精神与持续状态","uri":"../游戏策划/16-国家精神与持续状态.md","title":"国家精神与持续状态"},"17":{"name":"帝国研究院与国家科研","uri":"../游戏策划/17-帝国研究院与国家科研.md","title":"帝国研究院与国家科研"},"18":{"name":"统计报告与行政核查","uri":"../游戏策划/18-统计报告与行政核查.md","title":"统计报告与行政核查"},"19":{"name":"决议与持续行动","uri":"../游戏策划/19-决议与持续行动.md","title":"决议与持续行动"},"20":{"name":"经济危机与复苏","uri":"../游戏策划/20-经济危机与复苏.md","title":"经济危机与复苏"},"21":{"name":"产业与居民生计","uri":"../游戏策划/21-产业与居民生计.md","title":"产业与居民生计"},"22":{"name":"企业经营与市场调节","uri":"../游戏策划/22-企业经营与市场调节.md","title":"企业经营与市场调节"},"23":{"name":"帝国银行与金融托管","uri":"../游戏策划/23-帝国银行与金融托管.md","title":"帝国银行与金融托管"},"24":{"name":"银行危机与公共债务","uri":"../游戏策划/24-银行危机与公共债务.md","title":"银行危机与公共债务"},"25":{"name":"贸易运输与外汇","uri":"../游戏策划/25-贸易运输与外汇.md","title":"贸易运输与外汇"},"26":{"name":"农业人口与民生","uri":"../游戏策划/26-农业人口与民生.md","title":"农业人口与民生"},"27":{"name":"经济开局与结算校验","uri":"../游戏策划/27-经济开局与结算校验.md","title":"经济开局与结算校验"},"28":{"name":"中央行政与部门事务","uri":"../游戏策划/28-中央行政与部门事务.md","title":"中央行政与部门事务"},"29":{"name":"伊蕾娜的行政树","uri":"../游戏策划/29-伊蕾娜的行政树.md","title":"伊蕾娜的行政树"},"30":{"name":"正篇历史继承与人物接管","uri":"../游戏策划/30-正篇历史继承与人物接管.md","title":"正篇历史继承与人物接管"},"31":{"name":"世界历史与重玩分支","uri":"../游戏策划/31-世界历史与重玩分支.md","title":"世界历史与重玩分支"},"32":{"name":"官僚体系与腐败","uri":"../游戏策划/32-官僚体系与腐败.md","title":"官僚体系与腐败"},"33":{"name":"反腐与伊蕾娜的三方信任","uri":"../游戏策划/33-反腐与伊蕾娜的三方信任.md","title":"反腐与伊蕾娜的三方信任"},"34":{"name":"帝国监察体系","uri":"../游戏策划/34-帝国监察体系.md","title":"帝国监察体系"},"35":{"name":"月报与年报","uri":"../游戏策划/35-月报与年报.md","title":"月报与年报"},"36":{"name":"中央政务会议与政务指令","uri":"../游戏策划/36-中央政务会议与政务指令.md","title":"中央政务会议与政务指令"},"37":{"name":"行政改革与行政权力的重新分配","uri":"../游戏策划/37-行政改革与行政权力的重新分配.md","title":"行政改革与行政权力的重新分配"},"38":{"name":"帝国宰相与十四城批准","uri":"../游戏策划/38-帝国宰相与十四城批准.md","title":"帝国宰相与十四城批准"},"39":{"name":"宰相副署与御前裁决","uri":"../游戏策划/39-宰相副署与御前裁决.md","title":"宰相副署与御前裁决"},"40":{"name":"宰相施政与内阁人事","uri":"../游戏策划/40-宰相施政与内阁人事.md","title":"宰相施政与内阁人事"},"41":{"name":"政府信任与倒阁危机","uri":"../游戏策划/41-政府信任与倒阁危机.md","title":"政府信任与倒阁危机"},"42":{"name":"退位与皇位交接","uri":"../游戏策划/42-退位与皇位交接.md","title":"退位与皇位交接"},"43":{"name":"铎林旧案与正篇揭示","uri":"../游戏策划/43-铎林旧案与正篇揭示.md","title":"铎林旧案与正篇揭示"},"44":{"name":"铎林听证与关键一票","uri":"../游戏策划/44-铎林听证与关键一票.md","title":"铎林听证与关键一票"},"45":{"name":"调卷争议与宪政危机","uri":"../游戏策划/45-调卷争议与宪政危机.md","title":"调卷争议与宪政危机"},"46":{"name":"二十城争夺与政治交涉","uri":"../游戏策划/46-二十城争夺与政治交涉.md","title":"二十城争夺与政治交涉"},"47":{"name":"危机中的系统对手与跨篇改选","uri":"../游戏策划/47-危机中的系统对手与跨篇改选.md","title":"危机中的系统对手与跨篇改选"},"48":{"name":"危机谈判与政治时限","uri":"../游戏策划/48-危机谈判与政治时限.md","title":"危机谈判与政治时限"},"49":{"name":"危机任务树与政治反制","uri":"../游戏策划/49-危机任务树与政治反制.md","title":"危机任务树与政治反制"},"50":{"name":"五人生涯总结与共同终章","uri":"../游戏策划/50-五人生涯总结与共同终章.md","title":"五人生涯总结与共同终章"},"51":{"name":"国家治理查漏与待议清单","uri":"../游戏策划/51-国家治理查漏与待议清单.md","title":"国家治理查漏与待议清单"},"52":{"name":"重大危机与国策树接管","uri":"../游戏策划/52-重大危机与国策树接管.md","title":"重大危机与国策树接管"},"53":{"name":"倒阁危机与铎林听证的衔接","uri":"../游戏策划/53-倒阁危机与铎林听证的衔接.md","title":"倒阁危机与铎林听证的衔接"},"54":{"name":"临时政府与伊蕾娜的政治斗争","uri":"../游戏策划/54-临时政府与伊蕾娜的政治斗争.md","title":"临时政府与伊蕾娜的政治斗争"},"55":{"name":"政治先例与历史记忆","uri":"../游戏策划/55-政治先例与历史记忆.md","title":"政治先例与历史记忆"},"56":{"name":"卡拉与二十城工人运动","uri":"../游戏策划/56-卡拉与二十城工人运动.md","title":"卡拉与二十城工人运动"},"57":{"name":"卡拉的国策与全国工人代表大会","uri":"../游戏策划/57-卡拉的国策与全国工人代表大会.md","title":"卡拉的国策与全国工人代表大会"},"58":{"name":"卡拉的著作与调查决议","uri":"../游戏策划/58-卡拉的著作与调查决议.md","title":"卡拉的著作与调查决议"},"59":{"name":"报社与五人读报","uri":"../游戏策划/59-报社与五人读报.md","title":"报社与五人读报"},"60":{"name":"公开论战与舆论胜负","uri":"../游戏策划/60-公开论战与舆论胜负.md","title":"公开论战与舆论胜负"},"61":{"name":"卡拉与二十城政治组织","uri":"../游戏策划/61-卡拉与二十城政治组织.md","title":"卡拉与二十城政治组织"},"62":{"name":"成立纲领与路线分歧","uri":"../游戏策划/62-成立纲领与路线分歧.md","title":"成立纲领与路线分歧"},"63":{"name":"地方组织与逐城工作方向","uri":"../游戏策划/63-地方组织与逐城工作方向.md","title":"地方组织与逐城工作方向"},"64":{"name":"地方活动风险与政治压迫","uri":"../游戏策划/64-地方活动风险与政治压迫.md","title":"地方活动风险与政治压迫"},"65":{"name":"工会委托与互助储备","uri":"../游戏策划/65-工会委托与互助储备.md","title":"工会委托与互助储备"},"66":{"name":"罢工与复工","uri":"../游戏策划/66-罢工与复工.md","title":"罢工与复工"},"67":{"name":"集体谈判与协议履行","uri":"../游戏策划/67-集体谈判与协议履行.md","title":"集体谈判与协议履行"},"68":{"name":"卡拉与维萨尔兄妹","uri":"../游戏策划/68-卡拉与维萨尔兄妹.md","title":"卡拉与维萨尔兄妹"},"69":{"name":"卡拉在铎林听证的四天","uri":"../游戏策划/69-卡拉在铎林听证的四天.md","title":"卡拉在铎林听证的四天"},"70":{"name":"卡拉与宪政危机","uri":"../游戏策划/70-卡拉与宪政危机.md","title":"卡拉与宪政危机"},"71":{"name":"新政府与第一次全国工人代表大会","uri":"../游戏策划/71-新政府与第一次全国工人代表大会.md","title":"新政府与第一次全国工人代表大会"},"72":{"name":"卡拉的提前结局与二十城失联","uri":"../游戏策划/72-卡拉的提前结局与二十城失联.md","title":"卡拉的提前结局与二十城失联"},"73":{"name":"卡拉的行动点数与地方自主工作","uri":"../游戏策划/73-卡拉的行动点数与地方自主工作.md","title":"卡拉的行动点数与地方自主工作"},"74":{"name":"维萨尔兄妹与卡拉的三线排期","uri":"../游戏策划/74-维萨尔兄妹与卡拉的三线排期.md","title":"维萨尔兄妹与卡拉的三线排期"},"75":{"name":"温特家的共同序章","uri":"../游戏策划/75-温特家的共同序章.md","title":"温特家的共同序章"},"76":{"name":"温特的个案工作","uri":"../游戏策划/76-温特的个案工作.md","title":"温特的个案工作"},"77":{"name":"玛蒂尔德与两人的日常生活","uri":"../游戏策划/77-玛蒂尔德与两人的日常生活.md","title":"玛蒂尔德与两人的日常生活"},"78":{"name":"好感与共同经历","uri":"../游戏策划/78-好感与共同经历.md","title":"好感与共同经历"},"79":{"name":"生活篇的周回合与日程","uri":"../游戏策划/79-生活篇的周回合与日程.md","title":"生活篇的周回合与日程"},"80":{"name":"可操作时期与剧情转场","uri":"../游戏策划/80-可操作时期与剧情转场.md","title":"可操作时期与剧情转场"},"81":{"name":"四篇共用的气候与天气","uri":"../游戏策划/81-四篇共用的气候与天气.md","title":"四篇共用的气候与天气"},"82":{"name":"生活篇地图与房屋平面图","uri":"../游戏策划/82-生活篇地图与房屋平面图.md","title":"生活篇地图与房屋平面图"},"83":{"name":"生活篇出行与赴约","uri":"../游戏策划/83-生活篇出行与赴约.md","title":"生活篇出行与赴约"},"84":{"name":"营业时间与人物相遇","uri":"../游戏策划/84-营业时间与人物相遇.md","title":"营业时间与人物相遇"},"85":{"name":"温特家的收支与个人资金","uri":"../游戏策划/85-温特家的收支与个人资金.md","title":"温特家的收支与个人资金"},"86":{"name":"商品库存与个人愿望","uri":"../游戏策划/86-商品库存与个人愿望.md","title":"商品库存与个人愿望"},"87":{"name":"换装与兴趣活动","uri":"../游戏策划/87-换装与兴趣活动.md","title":"换装与兴趣活动"},"88":{"name":"第四篇与双主角叙事","uri":"../游戏策划/88-第四篇与双主角叙事.md","title":"第四篇与双主角叙事"},"89":{"name":"温特家的分工簿","uri":"../游戏策划/89-温特家的分工簿.md","title":"温特家的分工簿"},"90":{"name":"自由模式备忘","uri":"../游戏策划/90-自由模式备忘.md","title":"自由模式备忘"},"91":{"name":"铎林政变前传备忘","uri":"../游戏策划/91-铎林政变前传备忘.md","title":"铎林政变前传备忘"},"92":{"name":"帝国社会变迁与普通人群像","uri":"../游戏策划/92-帝国社会变迁与普通人群像.md","title":"帝国社会变迁与普通人群像"}},"tests":{"1":{"line":9,"name":"1028 年开局的一个排法","anchor":"一、1028 年开局的一个排法"},"2":{"line":30,"name":"国策进度怎样核对","anchor":"二、国策进度怎样核对"},"3":{"line":61,"name":"白榆粮食仓场的拨款","anchor":"三、白榆粮食仓场的拨款"},"4":{"line":74,"name":"用同一组数字讲清一条税法","anchor":"四、用同一组数字讲清一条税法"},"5":{"line":103,"name":"原先提过的试做范围","anchor":"五、原先提过的试做范围"},"6":{"line":107,"name":"议会试演与可复验的边界","anchor":"六、议会试演与可复验的边界"},"7":{"line":140,"name":"同一段任期里的政治资源","anchor":"七、同一段任期里的政治资源"},"8":{"line":159,"name":"正篇进度怎样复核","anchor":"八、正篇进度怎样复核"},"9":{"line":188,"name":"同一项决议从两个入口办理","anchor":"九、同一项决议从两个入口办理"},"10":{"line":225,"name":"白榆一家人的冬月","anchor":"十、白榆一家人的冬月"},"11":{"line":240,"name":"白榆仓场的四百个工日","anchor":"十一、白榆仓场的四百个工日"},"12":{"line":260,"name":"《漫长的冬天》","anchor":"十二、《漫长的冬天》"},"13":{"line":277,"name":"白榆商铺收到多少钱","anchor":"十三、白榆商铺收到多少钱"},"14":{"line":307,"name":"四百个工日与新技术","anchor":"十四、四百个工日与新技术"},"15":{"line":333,"name":"同样的食品与更高的税档","anchor":"十五、同样的食品与更高的税档"},"16":{"line":348,"name":"银行开门以前","anchor":"十六、银行开门以前"},"17":{"line":359,"name":"同一座仓场的自动借款","anchor":"十七、同一座仓场的自动借款"},"18":{"line":371,"name":"危机中途移交","anchor":"十八、危机中途移交"},"19":{"line":381,"name":"行政效率和重大事务取消","anchor":"十九、行政效率和重大事务取消"},"20":{"line":418,"name":"同月的铁路和御前批复","anchor":"二十、同月的铁路和御前批复"},"21":{"line":448,"name":"从同一个世界重玩","anchor":"二十一、从同一个世界重玩"},"22":{"line":460,"name":"名册上的人都领到了","anchor":"二十二、名册上的人都领到了"},"23":{"line":483,"name":"旧账与新案","anchor":"二十三、旧账与新案"},"24":{"line":507,"name":"同案不同信任","anchor":"二十四、同案不同信任"},"25":{"line":519,"name":"最后一票","anchor":"二十五、最后一票"},"26":{"line":531,"name":"三十七宗案件","anchor":"二十六、三十七宗案件"},"27":{"line":562,"name":"月初读档与迟报更正","anchor":"二十七、月初读档与迟报更正"},"28":{"line":587,"name":"倒计时与剧情指令","anchor":"二十八、倒计时与剧情指令"},"29":{"line":611,"name":"从任职考试到地方换届","anchor":"二十九、从任职考试到地方换届"},"30":{"line":635,"name":"部门扩编和跨部合办","anchor":"三十、部门扩编和跨部合办"},"31":{"line":680,"name":"收权前后的一天","anchor":"三十一、收权前后的一天"},"32":{"line":699,"name":"白榆的最后一票","anchor":"三十二、白榆的最后一票"},"33":{"line":716,"name":"冬赈款和副署","anchor":"三十三、冬赈款和副署"},"34":{"line":729,"name":"两篇里的同一份文件","anchor":"三十四、两篇里的同一份文件"},"35":{"line":739,"name":"失权和交接","anchor":"三十五、失权和交接"},"36":{"line":751,"name":"两城的雇约","anchor":"三十六、两城的雇约"},"37":{"line":765,"name":"两次二十三票","anchor":"三十七、两次二十三票"},"38":{"line":781,"name":"同一刻交接","anchor":"三十八、同一刻交接"},"39":{"line":795,"name":"从序章到修正案定稿","anchor":"三十九、从序章到修正案定稿"},"40":{"line":835,"name":"谁知道真相，谁完成了主线","anchor":"四十、谁知道真相，谁完成了主线"},"41":{"line":850,"name":"书记官尚未拆读","anchor":"四十一、书记官尚未拆读"},"42":{"line":863,"name":"两道命令的先后","anchor":"四十二、两道命令的先后"},"43":{"line":876,"name":"白榆易手","anchor":"四十三、白榆易手"},"44":{"line":894,"name":"两份交接条件","anchor":"四十四、两份交接条件"},"45":{"line":907,"name":"查验日以前","anchor":"四十五、查验日以前"},"46":{"line":920,"name":"看见撤令草案","anchor":"四十六、看见撤令草案"},"47":{"line":933,"name":"四项条件少了一项","anchor":"四十七、四项条件少了一项"},"48":{"line":947,"name":"高压与清醒","anchor":"四十八、高压与清醒"},"49":{"line":959,"name":"署名之后","anchor":"四十九、署名之后"},"50":{"line":972,"name":"迟到的消息","anchor":"五十、迟到的消息"},"51":{"line":985,"name":"一棵树的位置","anchor":"五十一、一棵树的位置"},"52":{"line":998,"name":"冻结中的两天","anchor":"五十二、冻结中的两天"},"53":{"line":1010,"name":"决裂的那一分钟","anchor":"五十三、决裂的那一分钟"},"54":{"line":1022,"name":"两次表决与一次任免","anchor":"五十四、两次表决与一次任免"},"55":{"line":1035,"name":"听证开始时还有两天","anchor":"五十五、听证开始时还有两天"},"56":{"line":1047,"name":"同一份卷宗，不同的朝廷","anchor":"五十六、同一份卷宗，不同的朝廷"},"57":{"line":1059,"name":"一夜之间换了工作","anchor":"五十七、一夜之间换了工作"},"58":{"line":1071,"name":"关门以后的办公厅","anchor":"五十八、关门以后的办公厅"},"59":{"line":1083,"name":"皇帝的保证","anchor":"五十九、皇帝的保证"},"60":{"line":1096,"name":"来得及挣到的威望","anchor":"六十、来得及挣到的威望"},"61":{"line":1108,"name":"同一件往事说两遍","anchor":"六十一、同一件往事说两遍"},"62":{"line":1120,"name":"二十二人到会","anchor":"六十二、二十二人到会"},"63":{"line":1132,"name":"十一月的五点议程","anchor":"六十三、十一月的五点议程"},"64":{"line":1145,"name":"法案过了，政府呢","anchor":"六十四、法案过了，政府呢"},"65":{"line":1157,"name":"第九天暂缓","anchor":"六十五、第九天暂缓"},"66":{"line":1169,"name":"两份北境来文与一则外电","anchor":"六十六、两份北境来文与一则外电"},"67":{"line":1180,"name":"涨薪以后","anchor":"六十七、涨薪以后"},"68":{"line":1193,"name":"第九种思想","anchor":"六十八、第九种思想"},"69":{"line":1205,"name":"一座城里的两种多数","anchor":"六十九、一座城里的两种多数"},"70":{"line":1217,"name":"书桌与工场","anchor":"七十、书桌与工场"},"71":{"line":1229,"name":"同一本书的两个年代","anchor":"七十一、同一本书的两个年代"},"72":{"line":1241,"name":"投过反对票的人","anchor":"七十二、投过反对票的人"},"73":{"line":1253,"name":"一份报纸五种读法","anchor":"七十三、一份报纸五种读法"},"74":{"line":1266,"name":"机关报与地方停售","anchor":"七十四、机关报与地方停售"},"75":{"line":1278,"name":"第一次正式回应","anchor":"七十五、第一次正式回应"},"76":{"line":1290,"name":"事实与舆论","anchor":"七十六、事实与舆论"},"77":{"line":1304,"name":"二十城同时成立","anchor":"七十七、二十城同时成立"},"78":{"line":1316,"name":"同速的两项国策","anchor":"七十八、同速的两项国策"},"79":{"line":1328,"name":"两份纲领","anchor":"七十九、两份纲领"},"80":{"line":1343,"name":"谁在说我们","anchor":"八十、谁在说我们"},"81":{"line":1355,"name":"同日成立，各自办事","anchor":"八十一、同日成立，各自办事"},"82":{"line":1367,"name":"一封报告和一封请求","anchor":"八十二、一封报告和一封请求"},"83":{"line":1379,"name":"同一份纲领，两座城","anchor":"八十三、同一份纲领，两座城"},"84":{"line":1391,"name":"压迫之下的两条路","anchor":"八十四、压迫之下的两条路"},"85":{"line":1403,"name":"写在委托里的事","anchor":"八十五、写在委托里的事"},"86":{"line":1416,"name":"同一个临工","anchor":"八十六、同一个临工"},"87":{"line":1430,"name":"未经批准的停工","anchor":"八十七、未经批准的停工"},"88":{"line":1445,"name":"谁回到了工场","anchor":"八十八、谁回到了工场"},"89":{"line":1459,"name":"一项让步和一份协议","anchor":"八十九、一项让步和一份协议"},"90":{"line":1473,"name":"失败的理由","anchor":"九十、失败的理由"},"91":{"line":1485,"name":"两次会面","anchor":"九十一、两次会面"},"92":{"line":1497,"name":"工会的反对票","anchor":"九十二、工会的反对票"},"93":{"line":1509,"name":"带进会场的两份材料","anchor":"九十三、带进会场的两份材料"},"94":{"line":1521,"name":"同一票和两种评价","anchor":"九十四、同一票和两种评价"},"95":{"line":1533,"name":"四条去路","anchor":"九十五、四条去路"},"96":{"line":1545,"name":"一座城和一张头版","anchor":"九十六、一座城和一张头版"},"97":{"line":1557,"name":"交接后的欠薪","anchor":"九十七、交接后的欠薪"},"98":{"line":1567,"name":"一份名册，两种委托","anchor":"九十八、一份名册，两种委托"},"99":{"line":1578,"name":"两份报告和一场选举","anchor":"九十九、两份报告和一场选举"},"100":{"line":1589,"name":"没有倒阁的一局","anchor":"一百、没有倒阁的一局"},"101":{"line":1600,"name":"旧信抵达的时候","anchor":"一百零一、旧信抵达的时候"},"102":{"line":1611,"name":"从决定以前继续","anchor":"一百零二、从决定以前继续"},"103":{"line":1622,"name":"三十天与四种组织规模","anchor":"一百零三、三十天与四种组织规模"},"104":{"line":1635,"name":"追访临工","anchor":"一百零四、追访临工"},"105":{"line":1646,"name":"被打断的两项国策","anchor":"一百零五、被打断的两项国策"},"106":{"line":1657,"name":"同一份三线日历","anchor":"一百零六、同一份三线日历"},"107":{"line":1726,"name":"谁先听到敲门声","anchor":"一百零七、谁先听到敲门声"},"108":{"line":1738,"name":"白榆何时拿到这张表","anchor":"一百零八、白榆何时拿到这张表"},"109":{"line":1749,"name":"委托人改变了主意","anchor":"一百零九、委托人改变了主意"},"110":{"line":1760,"name":"照常生活的这一周","anchor":"一百一十、照常生活的这一周"},"111":{"line":1771,"name":"好感、约定与第二个视角","anchor":"一百一十一、好感、约定与第二个视角"},"112":{"line":1783,"name":"星期四买的衣服","anchor":"一百一十二、星期四买的衣服"},"113":{"line":1795,"name":"推进时收到了邀请","anchor":"一百一十三、推进时收到了邀请"},"114":{"line":1806,"name":"转场中途的约定","anchor":"一百一十四、转场中途的约定"},"115":{"line":1818,"name":"七个日子和三次会议","anchor":"一百一十五、七个日子和三次会议"},"116":{"line":1829,"name":"同一城的冬天","anchor":"一百一十六、同一城的冬天"},"117":{"line":1840,"name":"在同一张图上回家","anchor":"一百一十七、在同一张图上回家"},"118":{"line":1850,"name":"候车时走到城的另一头","anchor":"一百一十八、候车时走到城的另一头"},"119":{"line":1861,"name":"没有赶上的末班车","anchor":"一百一十九、没有赶上的末班车"},"120":{"line":1872,"name":"找得到人，未必知道发生了什么","anchor":"一百二十、找得到人，未必知道发生了什么"},"121":{"line":1883,"name":"委托收入和两只纸封","anchor":"一百二十一、委托收入和两只纸封"},"122":{"line":1895,"name":"记下来的商品还在吗","anchor":"一百二十二、记下来的商品还在吗"},"123":{"line":1906,"name":"最后一件是谁买走的","anchor":"一百二十三、最后一件是谁买走的"},"124":{"line":1916,"name":"同一个下午，两件事","anchor":"一百二十四、同一个下午，两件事"},"125":{"line":1927,"name":"四段国界与五个人","anchor":"一百二十五、四段国界与五个人"},"126":{"line":1939,"name":"同日交接与只读回叙","anchor":"一百二十六、同日交接与只读回叙"},"127":{"line":1951,"name":"女仆长出门以后","anchor":"一百二十七、女仆长出门以后"},"128":{"line":1962,"name":"从街坊到铎林会场","anchor":"一百二十八、从街坊到铎林会场"},"129":{"line":1974,"name":"几年后再回到同一张饭桌","anchor":"一百二十九、几年后再回到同一张饭桌"},"130":{"line":1986,"name":"同一句答复能否重选","anchor":"一百三十、同一句答复能否重选"},"131":{"line":1998,"name":"一边修铁路，一边办学校","anchor":"一百三十一、一边修铁路，一边办学校"},"132":{"line":2010,"name":"工会先争到了一步","anchor":"一百三十二、工会先争到了一步"},"133":{"line":2022,"name":"同样的成交额，不同的下月工资","anchor":"一百三十三、同样的成交额，不同的下月工资"},"134":{"name":"没有急件的几年","anchor":"一百三十四、没有急件的几年"},"135":{"name":"五项政策能改变什么","anchor":"一百三十五、五项政策能改变什么"},"136":{"name":"一次也不进银行","anchor":"一百三十六、一次也不进银行"}},"funcs":[{"id":"01","group":"历史与操作","name":"新世界、篇章入口与国界","who":"奥伊卡温没","fixed":"每个新世界先玩奥斯温，任一结局点亮一段国界、开放其他三篇。起点须能追到真实完成记录。","act":"后三篇可按六种顺序体验。完成或明确放弃当前篇后换篇，已经保存的其他历史不受临时操作影响。","fail":"读出旧档、第四篇换人或另选姓名，都不能多亮一段国界。","chap":"00 01 30 31 88","case":"end"},{"id":"02","group":"历史与操作","name":"主线、可选任务与前史","who":"奥伊卡温没","fixed":"共同主线保留必要经过。可替代目标看实际成果。人物的开局前史只说明已有处境。","act":"已解决的难题换成交代、复核或新的选择。必经场面可以改变当事人的身份和发言依据。","fail":"提前办成的事又强迫玩家重做。把前史当成新国策发放资源，或在菜单泄露隐藏主线进度。","chap":"01 05 31","case":"school"},{"id":"03","group":"历史与操作","name":"同月先办、严格时刻与转段","who":"奥伊卡温没","fixed":"阶段用于方向，年月用于一般工作和教学。签字、授权、生效、付款、交付、送达按实际先后。","act":"公主可以先核桥址，等批复生效、有拨付依据后再办钱。生活篇要等当地确实可用。","fail":"用月底将会成立的新机关给月初的信盖章。或反过来，不许已有权限的人在月初筹备。","chap":"01 29 30 74","case":"rail"},{"id":"04","group":"历史与操作","name":"场外代选、系统代答与本人重选","who":"奥伊卡温没","fixed":"先看哪一问被指定为共同选择，再认清玩家亲自扮演、场外代选、系统代答或剧情预设。","act":"普通代答和普通场外选择可直接重选，按原作用时点替换相应影响。其他本人已作的重要决定和必要前提仍有效。","fail":"把所有亲手点过的按钮都锁死。或把在另一篇签过的家属意见也当作普通代答。","chap":"05 30 31 44 47","case":"school"},{"id":"05","group":"历史与操作","name":"转交未办事项与系统代办","who":"奥伊卡温没","fixed":"分清明确批准、否决、附条件、暂缓、调查中、从未办理。代办只能使用当时已有的身份、信息与资源。","act":"伊蕾娜可把前篇没处理的铁路重新呈上去。系统按此前局势、人物目标和授权答复，日常补件可以交部门。","fail":"把没点过写成否决，拿未来的紧缩倒推早年的批复，或替退位后的奥斯温加一道政令。","chap":"30 36 47 50","case":"rail"},{"id":"06","group":"历史与操作","name":"精确存读档、月初档与放弃","who":"奥伊卡温没","fixed":"保存世界、分支、篇章、当前人物、时刻、待答、已结算和在途。月界先结旧月、生成报告，再存档，随后送达和处理新月。","act":"待签恢复仍待签。签后未宣读保持保密。放弃本次篇章的槽位处理仍待定。","fail":"读档使未宣读的票变成公开，月初重扣预算，转场漏掉待答，或把试演存档当作正式存档格式。","chap":"00 07 31 35 44 88","case":"hearing"},{"id":"07","group":"历史与操作","name":"随机结果与重试","who":"奥伊卡温没","fixed":"判定前读档可重试。已判定、尚未送信时结果已定。天气和正式表决另按各自规则。","act":"本人可以另选尚未确定的调查办法，改变后续条件。纯查看、加速和未读通知不额外抽取。","fail":"第 55 天已查实，第 60 天送信，第 59 天读档却重抽真相。把一切随机数都当作共同天气也会抹掉合法重试。","chap":"07 19 38 81","case":"case"},{"id":"08","group":"历史与操作","name":"重玩与跨篇相容","who":"奥伊卡温没","fixed":"重玩已完篇另开历史，留原档。首次补写时只核对真的发生冲突的依据、选择、关系与结局。","act":"背景变化自动适配。失去关键前提时保留有效经历，从合适节点接续，按影响继续往后查。","fail":"后玩的篇章只能影响未来游玩的篇章。或一条客运线改变，就把其余三篇清空。","chap":"30 31 47","case":"rail"},{"id":"09","group":"历史与操作","name":"国策并行、队列、自动记录","who":"奥伊卡","fixed":"皇帝授权后主槽与半速次槽并行，次槽可升位。卡拉另有自己的一槽至两全速槽。叙事和分支记录不另占槽。","act":"国家任务、行政事项、卡拉国策按各自受理顺序和条件运行，承接相同事实。可见、可点、开始、完成分别检查。","fail":"皇帝次槽开启，卡拉也跟着多一槽。挂上候办即扣费。点亮已答条款时再跑一次工期。","chap":"02 05 29 52 57 61","case":"school"},{"id":"10","group":"历史与操作","name":"联合国策、互斥与新办法","who":"奥伊卡","fixed":"长期方向与必要门槛分开。公开联合路线可预展，尚未发现的特殊办法按条件出现。选定互斥与并行效果相抵分开。","act":"新成果可以改变尚未回答的方案。相反的两笔合法效果都记来源和期限。","fail":"后来发现办法就自动推翻旧答复。正负相抵时丢掉来源，导致一项到期后另一项也消失。","chap":"02 16 18 52","case":"rail"},{"id":"11","group":"历史与操作","name":"决议、多入口与任务接受","who":"奥伊卡","fixed":"地图、总览、专题共用办理记录。受理时核对资源、角色、目标、条件、互斥、冷却。自愿任务从答应时起算。","act":"接手者可处理未履行的部分。选项里已经答应就不再要求接取，客观期限仍照常推进。","fail":"旧窗口重复受理同一件事。把未接任务算违约，或利用不接任务阻止封河。","chap":"19 48 52 73","case":"aid"},{"id":"12","group":"历史与操作","name":"持续修正与城市特质","who":"奥伊卡温没","fixed":"记录作用对象、来源、开始、期限、替换关系。既有模拟已算的结果仅用特质解释。","act":"同一轮繁荣可以有不同的地方遭遇。各人得到公开状态说明，办事仍查本地条件。","fail":"把已计入运力的通车效果通过城市特质再加一次。金融危机一发生就强制清除黄金年代。","chap":"03 16 20 57 74","case":"risk"},{"id":"13","group":"国家与地方","name":"初次授权、序章与机构补齐","who":"奥伊卡","fixed":"同一敕令实际生效时，皇帝减压并开次槽，公主取得主持权。1028 年 6 月 18 日先认已办完事项，再补齐基础机构。","act":"没来得及主动建立的机构照常可用。卡拉按自己的节奏扩报社。监察机关另有建制。","fail":"补齐机构冒领主动收益，给公主重复减皇帝压力，或把庆典当成卡拉完成著作。","chap":"02 15 29 34 74","case":"school"},{"id":"14","group":"国家与地方","name":"政务会议、批复与部门工作","who":"奥伊","fixed":"区分受托、呈件、会商、御批、送达、部门受理、实际办结。已有出资条款与未决份额分开。","act":"公主选择本人须协调的分歧，部门可同时处理日常核账与核址。重大变更另行呈请。","fail":"收到摘要就开放密件。把部门工作占满个人主持时间，或把进入工作队列当成已经获批。","chap":"28 29 30 36 40","case":"rail"},{"id":"15","group":"国家与地方","name":"政治点数、威望、压力与信任","who":"奥伊卡","fixed":"成本和压力归实际当事人。皇帝威望、公主的三方信任、行政依赖与议会的信任票各有依据。","act":"让玩家看见确定的直接代价、能预判的风险和已知来源。另一篇遇到的是履行、争议或反应。","fail":"把公主得到的信任直接折成议会赞成票，或把卡拉的行动点当成国库资源。","chap":"05 15 33 37 41 73","case":"power"},{"id":"16","group":"国家与地方","name":"地方执行、权限与接管","who":"奥伊卡温没","fixed":"地区、主管机关、有效法律和实际执行范围要同时成立。地方接管演出本身不改变投票资格。","act":"当地人先遇到结果，公主后来才收到呈报。她可以调查缺钱、缺人、异议或失职。","fail":"一城停售自动扩大为全国查禁。把延误直接写成侵吞，或替被暂停的议会投票。","chap":"14 28 32 38 59 64","case":"case"},{"id":"17","group":"国家与地方","name":"选举权、名册、议席与开议","who":"奥伊卡","fixed":"按当届生效制度和实际名册核算。选民、议员、出席者与有效票分别记录。换届后正式职权跟人核对。","act":"离任者可按真实身份陈述。须由有资格的在任者提案或唱票。授权代表另查。","fail":"用十年前的姓名补议席。拿居民支持率充作法定出席，或把家属一票补进开议人数。","chap":"08 09 38 41 44 74","case":"hearing"},{"id":"18","group":"国家与地方","name":"政党、联盟、思想与政治组织","who":"奥伊卡","fixed":"记录建党、结盟条款、成员变化、思想出现和传播范围。工会、党派、政治组织与工人代表各有主体资格。","act":"卡拉的学说、地方传播与组织成立可影响公共讨论。政府按实际法律处理，成员仍可能不同意某项主张。","fail":"第九类思想一出现便自动取得席次，或把盟约外的义务强加给盟友。政党合并后的冲突承诺还要裁决。","chap":"10 11 12 56 61 62","case":"strike"},{"id":"19","group":"国家与地方","name":"议程、立法与法律版本","who":"奥伊卡温没","fixed":"提案、排期、表决、签署、颁布、施行分开。保留正文、覆盖对象、辖区及过渡规定。","act":"行政部门可筹备。工会、工厂、温特按适用日期核对具体案件和实际执行。","fail":"今天签法，昨天已结案的工伤自动按新法重算。把提出动议当作新制度生效。","chap":"09 13 39 56 67 76","case":"law"},{"id":"20","group":"国家与地方","name":"政治承诺、先例与引述","who":"奥伊卡温","fixed":"谁向谁答应了什么、何时到期、是否履行、当时依据是否仅限本案均有区别。","act":"后来可以质询、兑现或依法变更。引用者须能拿出可用材料。","fail":"以本次特许移交推定普遍调卷权。把一次口头支持当作永久一致投票。","chap":"09 45 48 55 68","case":"power"},{"id":"21","group":"国家与地方","name":"设相修宪与二十城批准","who":"奥伊","fixed":"同版草案经中央程序送审，每城正式决定一次。赞成严格超过当地全体席位一半，至少十四城才满足地方条件。","act":"另一篇可安排合法交涉，不能重投。达标后仍须签署、用玺、颁布、生效及必要任命。届满不足永久关闭本案路线。","fail":"十三城加一座恰半的城就算通过，或地方失败后套用中央重提期。压线表决和回报先后待裁决。","chap":"08 09 38 51 52","case":"law"},{"id":"22","group":"国家与地方","name":"副署、强行颁行与人事","who":"奥伊","fixed":"分清是否需要副署、谁以何种权力签字、是否强行颁行。未记录的过程可在已有事实范围内补足。","act":"本人可以改普通核验办法。系统代签的重大政治行为若要改动，按本人有权的节点处理。","fail":"默认自动副署被用来凑议会票数。把皇帝特权内的封存令当作公主可以拒签的普通文件。","chap":"38 39 40 45 47","case":"power"},{"id":"23","group":"国家与地方","name":"监察、腐败与证据","who":"奥伊卡温没","fixed":"账上有差、有人陈述、监察查实、机关处分是四件事。记录有权取得的材料、内容和实际去向。","act":"工人可以分别找卡拉、温特或监察机关。调查者可能得出同一结论，仍不清楚彼此私下接触。","fail":"用玩家记忆指认举报人。见到同一笔款就推定同一消息渠道。把家庭账本当作御前附件。","chap":"18 30 32 33 34 36","case":"case"},{"id":"24","group":"国家与地方","name":"研究院、课题主持与应用","who":"奥伊卡温没","fixed":"兄妹正常施政时都能安排所有槽。研究按实际课题记经费、有效工作与结题。成果只改善其后的适用工作。","act":"在研项目可交接，既有进度保留。成果落到桥工期、行政核查或日用质量。奇数槽的跨篇署名仍要裁决。","fail":"五槽在两篇各多给本人一位主持，档案却同时声称有六位。提前完工后倒算已完工程的速度。","chap":"02 17 51 54","case":"rail"},{"id":"25","group":"国家与地方","name":"倒阁、临时政府与恢复","who":"奥伊卡温没","fixed":"责任内阁有相应条件才进入倒阁。在任绝对多数与普通议案表决分开。失去信任、改组失败、正式罢免分别判。","act":"一次改组机会不能重置。临时政府保留必要事务，科研与治理受限。社会端照实经历影响。","fail":"换篇后再给一次改组。把听证期间的当事人发言资格误作恢复相位。","chap":"41 53 54 74","case":"power"},{"id":"26","group":"国家与地方","name":"危机接管、冻结和恢复","who":"奥伊卡温没","fixed":"同一套宪政危机可从倒阁走到调卷。暂停内部时限、工作和专属消耗，日历、外部义务与符合条件的既有合同继续。","act":"恢复时先认胜案和职权，逐项检查还需不需要办。卡拉另按本篇的接管情节。","fail":"听证期间债务不计到期。原危机还在却创建第二次进度和状态，或国家危机自动冻结卡拉两槽。","chap":"20 45 52 53 70","case":"hearing"},{"id":"27","group":"国家与地方","name":"城市争夺、反制与限时谈判","who":"奥伊卡","fixed":"前篇重要行动与正式文书保留。暂时领先、普通部署和未成条件可重算。具体建议各有期限。","act":"对手已派代表到城，玩家仍可当地争取。改变正式协议按改选规则。敌对同刻互阻仍待决定。","fail":"动了城市领先方就强制改史，或先弹的窗口自动赢得反制。","chap":"46 47 48 49 52 70","case":"power"},{"id":"28","group":"国家与地方","name":"退位、继位与交接后的国家","who":"奥伊卡温没","fixed":"亲署后停止自由治理，文书记载与手续齐备取较晚时刻，兄妹同时交接。生效后仅必要治理与预设变化继续。","act":"各人分开取得消息，旧合同和欠款按依据延续。是否各自完成真正主线单独核对。","fail":"用登基报道决定继位日。给卸任者再发一道政令，或者把交接前已生效的失权冲掉。","chap":"42 50 71 74","case":"end"},{"id":"29","group":"产业与生计","name":"年度预算、税制与地方财力","who":"奥伊卡温没","fixed":"预算授权、实际可动用余额、实付和应付款各有日期。年度依据、已签合同和指定的跨年义务沿原记录。","act":"皇帝考虑下年拨款，行政端查哪项未付。家庭按实际收到的部分安排开销。继位跨预算年度的具体续办人待定。","fail":"把获批上限再算成一笔收入，拿未来退税支付本月合同，或在新君上任时抹去前账。","chap":"03 09 27 36 50 51","case":"aid"},{"id":"30","group":"产业与生计","name":"帝国银行、债务与托管","who":"奥伊卡温没","fixed":"金融参与程度决定操作量。分支内只可降档，已生效政策、债务、实付与损失仍在，三档均有必经政治取舍。","act":"把未办专业事项交后台。用本地雇主能否发薪、银行是否兑付写社会后果，须有本局依据。","fail":"切档重复救助。把银行独立试演里的具体顺位当作已定规则。托管也不能为家庭或工会做决定。","chap":"23 24 27 50","case":"risk"},{"id":"31","group":"产业与生计","name":"工程、采购与验收","who":"奥伊卡温没","fixed":"国策、立项、分摊、拨款、开工、停复工、验收、投入使用分别记。按已完成工作量和实际物资接续。","act":"公主协调超支，工友按工班领薪，居民只用开行的服务。退位或切树后依法在建的部分可继续。","fail":"工程批准就出现客车，或政府换届导致已经铺好的轨道消失。","chap":"02 04 25 29 42","case":"rail"},{"id":"32","group":"产业与生计","name":"货运、客运、贸易与短缺","who":"奥伊卡温没","fixed":"按航段、线路、运力、货种、交付和班次核对。货能到、客能走、当事人能赶上是三个判断。","act":"地方可另找供货或改走水路，生活篇核对票价、到站时刻与最后一程。","fail":"矿车通了就让没药省下半天。进口协议签订就给商店上架，或把同一运费加进商品两次。","chap":"04 22 25 30 83 86","case":"rail"},{"id":"33","group":"产业与生计","name":"工日、雇约、工资与欠薪","who":"奥伊卡温没","fixed":"按受影响工场、工种、实际工班和合同确定应付，再看何时实付。未发的差额记录为欠款。","act":"组织可以拿班簿交涉，行政端按调查材料处理，居民只支配已到账的部分。","fail":"声援等于停工。工资已按停工减少，月末又扣一轮相同的损失。以互助金冲销雇主欠薪。","chap":"06 21 22 27 65 66 67","case":"work"},{"id":"34","group":"产业与生计","name":"家庭消费、商铺赊账与下月订单","who":"奥伊卡温没","fixed":"成交额、现金、应收与可采购额分开。家庭负担与当期有效价、库存有关。下月采购不倒灌本期生产。","act":"同样营业额的两城可有不同现金压力。作为研究例子，可以让读者拿回款和下月班簿核对。","fail":"把赊账当成现金。用两篇各自重算的月工资相加，或据独立经济样本推定整个十年已联通。","chap":"03 06 22 27 50 85 92","case":"aid"},{"id":"35","group":"产业与生计","name":"农业、住房、迁居与公共服务","who":"奥伊卡温没","fixed":"实际收成、住房、同住成员、就业、服务可达性和地方实施范围逐项看。政策日期与受益日期常不同。","act":"温特可以帮当事人找仍开放的服务。没药可能发现常去的店换了人。一户迁居后仍能保留旧地的关系。","fail":"全国平均改善就自动消除每户困难，或一家受损就判全帝国改革失败。","chap":"21 25 26 76 84 92","case":"school"},{"id":"36","group":"产业与生计","name":"救助、申领与实际到户","who":"奥伊卡温没","fixed":"批款、实付、市库收讫、分配、家庭实领和后来的来报各记一次。指定实付与欠付按日期延续。","act":"公主补查遗漏，温特先问是否求助。家庭可据实际到手金额重新安排这周。","fail":"没得到钱就一定来求助，见到登记表就一定获批。实际困难已经解决仍照旧写同一桩求助。","chap":"02 26 30 36 76 85","case":"aid"},{"id":"37","group":"产业与生计","name":"金融危机、复苏与群众处境","who":"奥伊卡温没","fixed":"1033 年下半年金融危机是共同历程，影响范围按当时经济与措施判断。其后的就业状况与制度诉求分开。","act":"1034 年运动仍有本局理由。就业恢复时可以转向工时、保障落实等确有依据的议题。","fail":"为固定运动补造欠薪、失业或相反的御令。把金融危机必经写成所有家庭都必然破产。","chap":"20 23 24 64 66 74","case":"risk"},{"id":"38","group":"产业与生计","name":"气候、天气和重大灾害","who":"奥伊卡温没","fixed":"同一历史同城同时共用天气。地带不同可有不同天气。重大灾害由剧本预设，普通天气只按真实影响处理。","act":"雪可以改约，也可以只改变窗景。上河封冻只影响相关航段，农业、施工和出行分别查实际限制。","fail":"读档重抽共同天气，地图与文字相反，或市区一场雪让全部铁路停运。","chap":"16 25 26 81 83","case":"rail"},{"id":"39","group":"工人运动","name":"工会委托与代表资格","who":"奥伊卡温","fixed":"找卡拉协助、委托交涉、同意具名、赞成停工、参加政治联合分别由有资格的人决定。温特另查家属委托。","act":"卡拉可以提出倡议也可以接受拒绝。无工会委托仍可以作者身份出席听证。","fail":"把第一书记当成全部工会的代表。受访一次就被列进公开声明，或把委托变成一张议员票。","chap":"56 61 65 68 69","case":"strike"},{"id":"40","group":"工人运动","name":"著作、调查与版本","who":"奥伊卡温没","fixed":"写毕、刊印、发行、传到当地和读者回应各有状态。新版不回填旧版。理论、传播和动员分别判断。","act":"公主可依据已有版本发函，卡拉根据后来证据修改下一版，个人可以读后仍不同意。","fail":"把印数当人数，把未来证言塞入旧版，或把读过文章算作已会面。","chap":"12 58 59 68 74","case":"news"},{"id":"41","group":"工人运动","name":"报刊发行、停售与更正","who":"奥伊卡温没","fixed":"记期号、关键内容、署名、实际刊行、地区、送达和更正。保留指定内容及前篇重要选择用到的事实。","act":"卡拉可重选普通来稿。各人按收到的版本阅读，某城某页的限制只在其权限范围内执行。","fail":"把报纸式私人弹窗当作全国新闻。已送达的旧报被后来停售抹掉。重复开报再算传播。","chap":"05 30 59 64 69","case":"news"},{"id":"42","group":"工人运动","name":"公开论战、舆论与事实","who":"奥伊卡温没","fixed":"批评刊出、卡拉正式回应和证据查实各有时点。正式回应后才启动论战。","act":"当事人能补材料、承认局部错误或转向别的工作。政府和读者按各自手中的事实判断。","fail":"未接受可选论战就记败。以赢得舆论代替法律生效、工人表决或事实查明。","chap":"12 58 59 60","case":"news"},{"id":"43","group":"工人运动","name":"成立纲领、二十城组织与自主工作","who":"奥伊卡","fixed":"学说、政治组织、地方工会、全国工会联合组织各有成立与授权。地方按长期方向行动，成员与成熟度分开。","act":"政府收到公开纲领后可以回应。卡拉在当地选择工作重点，工会仍能对具体行动说不。","fail":"政治组织成立当日就算工会全国联合成功。把临时外派人员重复计入成员。","chap":"57 61 62 63 71 73","case":"strike"},{"id":"44","group":"工人运动","name":"行动点、地方支援与必经内容","who":"卡","fixed":"日常收入和明码标价的额外决议归卡拉。国策本身不扣行动点，地方日常与已受理事项继续。","act":"前篇改变困难程度，卡拉仍能选择把有限精力放在哪座城。必要剧情、基础材料不能被零点余额阻断。","fail":"把额外调查同时设为必经主线唯一入口。地方已办好，仍强制卡拉逐一确认。","chap":"57 63 66 73","case":"risk"},{"id":"45","group":"工人运动","name":"地方风险与政治压迫","who":"奥伊卡温没","fixed":"卡拉对有资料的城市可见准确风险值，值代表危险程度。1034 年严重压迫必经，处置机关、范围、起因及后果须与本局相容。","act":"区分活动受限、转入地下、恢复公开活动。各城另看当时禁令与损失。","fail":"将风险百分比当成下月被处分概率。为配合固定剧情替皇帝捏造一道禁令。恢复公开活动就自动补回全部损失。","chap":"59 64 69 74","case":"risk"},{"id":"46","group":"工人运动","name":"停工、复工与三场运动","who":"奥伊卡温没","fixed":"区分倡议、表决、停下劳动、复工。1029、1032、1034 年的三场重大运动承认已有成果，其他普通行动照实际发生。","act":"工会自主行动，卡拉选择帮助什么。政府须依据送达材料和职权处理，家庭按实际影响行动。","fail":"联署城市同时被扣工日。工会已改善条件又退回原点，只为演示一次谈判。","chap":"56 65 66 73 74","case":"strike"},{"id":"47","group":"工人运动","name":"互助金、谈判、执行与成果报告","who":"奥伊卡温没","fixed":"钱归工会。区分承诺、实汇、对方收到、已发、家庭实领。协议分条记范围、适用工班、违约与补发。","act":"普通交涉由地方跟进。重要僵局再请卡拉。罢工结束后用同一份报告续记履行及获知日期。","fail":"同一笔补助发给工会又当全额发给居民。没有发生停工也生成复工报告。普通履行逐日要求玩家点选。","chap":"35 65 66 67","case":"strike"},{"id":"48","group":"工人运动","name":"会见、合作与地方表态","who":"奥伊卡温","fixed":"卡拉与公主先有间接往来，1029 年春首次正式会面。1032 年年中才正式会见皇帝。公开发言和会后私谈分开。","act":"旧承诺可以被重新提起。卡拉就不同议题分别决定合作，地方依已经发生的行动回应。","fail":"把一次合作写成终身站队。把中立城市全部算给卡拉，或给危机饼图增加第四份额。","chap":"46 68 70 74","case":"power"},{"id":"49","group":"工人运动","name":"提前结局、全国大会与谢幕","who":"奥伊卡温没","fixed":"提前革命保留原线失联与失败，另从有效分歧前续办。联合主线 1037 年 10 月 16 日开幕即停止经营。","act":"大会回望真实行动、当年的反对和后来的提名。开幕后的报告与事件只读。","fail":"把系统续办当亲自完成。在谢幕再查一道支持率，或让后来全票抹去从前的反对票。","chap":"31 57 64 71 72 74","case":"end"},{"id":"50","group":"第四篇生活","name":"姓名、性别与共同序章","who":"奥伊卡温没","fixed":"白榆上门在 1028 年 7 月 16 日以后，具体日待定。没药先开门，温特登记。登记前各入口用中性称呼和表现。","act":"登记只补全同一人的身份。体验另一版本从登记前开分支，沿用相容经历。","fail":"早先海报、语音、代词、头像或署名提前指定性别。姓名补全又投一次家属票。","chap":"31 44 75 88","case":"door"},{"id":"51","group":"第四篇生活","name":"行动日、转场与两人交接","who":"温没","fixed":"开放的普通周共用一天。剧本交接只接续当前时刻，向前转场过日历和月界，回忆只读。","act":"已约活动继续。必答停下，普通日常按安排处理。听证周合计七天，11 月 9 日按剧本进入下一段。","fail":"交接刷新下午和余额。七天外多送普通行动日，或在回忆里取得新证据。","chap":"01 05 79 80 88","case":"home"},{"id":"52","group":"第四篇生活","name":"地点、出行、店铺与相遇","who":"温没","fixed":"开门时间、人在不在、末班车、当事人的实际行程分别成立。定位权限因人而异。","act":"没药能看到温特所在地点，仍不知其私人购物。错过可选见面保留真实后果。","fail":"在地图上看一眼就算到访。为让两人见面自动改变路线，或因为交通改变就假定原路线绝不可能。","chap":"31 82 83 84","case":"rail"},{"id":"53","group":"第四篇生活","name":"个案、同意和回访","who":"奥伊卡温没","fixed":"处境、当事人意愿、受托范围、材料使用和实际帮助分开。铎林家属委托依共同剧情必接。","act":"温特询问本人想解决什么。没有委托也可以存在生活困难。经允许的回访才带来新材料。","fail":"把贫困直接制成委托，把同意查访扩大成同意公开姓名，或让家人默认共享案卷。","chap":"30 44 69 76 92","case":"case"},{"id":"54","group":"第四篇生活","name":"家庭账、个人钱与固定开销","who":"温没","fixed":"委托收入全入公款。零用和薪俸从公款转到个人。没药管账，温特看个人及获告知的情况。","act":"本人按可支配金额决定消费。转场继续处理既有收支，不替本人批准额外支出。","fail":"一次委托同时进公款和个人账户，发薪又算外来收入。换人借月报翻家庭明细。","chap":"35 80 85 88","case":"home"},{"id":"55","group":"第四篇生活","name":"商品库存、愿望与赠送","who":"温没","fixed":"城市供给影响货价和有无。特定商品保留唯一去向、成交价与实际支付。家庭仓库和个人背包分开。","act":"看到售罄可改买别的、等货或离开。想买、预订、已买、交付和知道赠送人各有区别。","fail":"把记下愿望当成预付。切人后再卖一件，或从售罄说明泄露尚未送出的礼物。","chap":"22 85 86 88","case":"home"},{"id":"56","group":"第四篇生活","name":"关系、约定与共同经历","who":"温没","fixed":"两人原有关系、各自感受、谁答应了谁和实际共处时间分别保留。两向好感各有依据。","act":"接手者决定自己如何回应。可以回看同一件事的两种感受。私人安排本身就可以成为完整内容。","fail":"同一下午回看两次就累计两次相处。用婚礼给全游戏真结局增加额外条件。","chap":"50 77 78 88","case":"home"},{"id":"57","group":"第四篇生活","name":"分工簿、日常托管与家宅","who":"温没","fixed":"没药正式安排家事，温特可以临时请托。出门后常规事务自动接续，既有收支仍照办。","act":"不在家也能保留原有日常。本人回来处理超出既有安排的新事项。","fail":"临时口头请求就改了常设分工。系统接下新约会、擅批额外支出或替温特接案。","chap":"77 79 85 89","case":"home"},{"id":"58","group":"第四篇生活","name":"肖像换装、爱好与普通消遣","who":"温没","fixed":"服装、物品与个人经历归本人。排练、受邀、答应和登台分开。不是每次消遣都需要长期成长记录。","act":"可用一道缝补、一张车票、一次排练体现物价或交通变化。允许只留人物自己的乐趣。","fail":"换装改写旧场景的历史，或强迫每项爱好通过国家指标回馈策略篇。","chap":"05 77 86 87","case":"home"},{"id":"59","group":"第四篇生活","name":"跨年家庭与普通人群像","who":"奥伊卡温没","fixed":"新增四至六户的范围已定，具体名单、城市与故事未定。记真正发生的求学、迁居、相识和分离。","act":"相隔数年可以再见相同的人。不同道路汇合仍保留来路。家庭评价可以与全国趋势相反。","fail":"把实验样本直接写进正篇。因主角没来就让一家人停止生活，或为反复调用温特而抹去旧帮助。","chap":"26 76 77 84 92","case":"school"},{"id":"60","group":"叙事与反馈","name":"剧情事件窗与连续事件","who":"奥伊卡温没","fixed":"讲述、作答、后续、只读收束共用中央事件窗。一次回答只办理它明说的决定。","act":"普通公务简述来由，重要场面保留关键对白和日期。另一篇补当事人此前的准备、当下的选择或后来的代价。","fail":"每一窗都附资源奖励。把打开、继续、确认签署、翻页和领取混成一个操作。","chap":"05 30 43","case":"hearing"},{"id":"61","group":"叙事与反馈","name":"同刻待答、暂停与快进","who":"奥伊卡温没","fixed":"先结清已发生和到期事项并核条件。策略篇先问有因果优先的，再按最初正式受理次序和稳定序号。","act":"逐窗答复后重查下一问。失效就撤，暂冻待恢复。第四篇按当下剧本移交，未答必答不能快进。","fail":"读档后因槽位改变重排问题，已失效项擅记拒绝。把提问先后当成敌对效果胜负。","chap":"05 35 52 79 88","case":"hearing"},{"id":"62","group":"叙事与反馈","name":"铎林旧案、证言与记忆","who":"奥伊卡温没","fixed":"本人亲见、梦、转述、原件、查明和公开认定分别有出处。玩家可以从场外拼出经过。","act":"封卷时也要给玩家足够信息。每个人只能陈述有依据的部分，当下有权者再决定处置。","fail":"梦中看到的细节直接作为证据。没药提出的疑点被新闻写成已经查明的死因。","chap":"05 30 43 44 69","case":"case"},{"id":"63","group":"叙事与反馈","name":"听证、一份意见与读档","who":"奥伊卡温没","fixed":"先预交，后议员平票，伊蕾娜援例，复核，宣读并计一次。首次必须玩家替温特选择。","act":"本人篇可补家属风险告知、交代与回访。改票只在允许的预交节点或首次提交节点，保留原史。","fail":"先显示平票才让人投。危机跳过代投。换到没药视角又计一票。把援例改成可选。","chap":"31 44 53 69 88","case":"hearing"},{"id":"64","group":"叙事与反馈","name":"调卷与两令送达","who":"奥伊卡温没","fixed":"法院案无御前三选一。议会案可接受、特许、签封存令。两令冲突取相抵文书都送达御前档案官的时刻。","act":"承接当时身份、旧危机进度和案件责任。卡拉等人要等取得可公开的消息。","fail":"议会续查直接等于决裂，或签署瞬间就当作送达。以为交卷已等于发放赔偿。","chap":"44 45 53 55 69","case":"hearing"},{"id":"65","group":"叙事与反馈","name":"月报、年报、原始统计与修订","who":"奥伊卡温没","fixed":"事实、地方上报、中央判断和后来更正分开。原报保留当时所知，后续更新可追溯。","act":"按人物写不同问题。政府查执行，卡拉查工会，温特查委托，没药看家庭或个人。五种具体版式仍属候选。","fail":"把后证倒填成当初就知道，读报又结算一次。所有人读同一份后台总账。","chap":"18 27 35 50 66 85","case":"case"},{"id":"66","group":"叙事与反馈","name":"图鉴、历史档案与关联跳转","who":"奥伊卡温没","fixed":"同一文件核对版本、签字、日期和可见范围。保留原篇记录，当前分支的有效事实另查。","act":"在本人已得材料间追到出处。选项回指前篇操作时先确认确为玩家在本分支亲自作过。","fail":"把已见结局档案当本局证据，联查泄露密件。回看时重触发一轮奖励或把系统选择说成玩家选择。","chap":"05 18 30 31 50 55","case":"news"},{"id":"67","group":"叙事与反馈","name":"地图、城市志、搜索与灰色按钮","who":"奥伊卡温没","fixed":"地图位置、图层、候办、条目数量、悬停和跳转共用可知范围。只对已知且仍有机会的办法说明障碍。","act":"先给人物可查的出处。城志解释已经发生的变化，地图能回到同一事项。资格已确定不符的旧提案按条件撤下。","fail":"搜索密件返回一个空条目，或秘密选项不显示却在分支连线上留下暗示。","chap":"05 16 18 19 30 84","case":"case"},{"id":"68","group":"叙事与反馈","name":"数值预览与进度例外","who":"奥伊卡温没","fixed":"公开确定的直接得失可精确。本人国策进度和提问阈值隐藏。危机对手任务、卡拉已知城市风险有专门规则。","act":"随机决议仅给文字把握。危机对手显示在办名称、进度、剩余时间，冻结时隐藏。好感选择给方向。","fail":"把可见风险当成功率，把对手进度当密令原文，或从队列推算自己下一次提问阈值。","chap":"05 18 19 49 64 78","case":"risk"},{"id":"69","group":"叙事与反馈","name":"通知强度与操作负担","who":"奥伊卡温没","fixed":"必答与重大确认暂停，已知紧迫风险常驻，普通进展汇总。重要披露、送达、继续阅读分开。","act":"同一个人的同一行动只问一次。另一人遇到新责任才另问。普通阅报及例行履行不逼玩家点确认。","fail":"五人轮流点同一张收据，错过弹窗就错过主线，或关闭通知等于签字。","chap":"05 19 35 66 80","case":"strike"},{"id":"70","group":"叙事与反馈","name":"国际消息、背景与纪念演出","who":"奥伊卡温没","fixed":"外交国防在正篇承担叙事。新闻可据本局贸易或生活写作。纪念记录跟着已发生的事实。","act":"可以由一个人读到后产生新的理解，或者只留一幕日常。强化大事演出属于建议。","fail":"读一则国外消息自动开战、扣贸易或派发国家精神。把私人报纸式演出当成实际发行的报纸。","chap":"02 05 16 25 59","case":"news"},{"id":"71","group":"叙事与反馈","name":"个人结局、共同终章与分支记录","who":"奥伊卡温没","fixed":"四篇通关、同一相容历史四条真正主线、五份生涯记录、全局已见资料分别处理。普通共同终章就有共同后日谈和婚礼。","act":"相容的亲自完成可沿用，受影响部分待恢复。第四篇篇末和真正主线的具体判据仍未定。","fail":"把系统续办当玩家完成，或拼接不同世界的结局。把婚礼、读全图鉴当额外门槛。","chap":"01 31 42 50 71 88","case":"end"},{"id":"72","group":"叙事与反馈","name":"存档摘要、插图与声音线索","who":"奥伊卡温没","fixed":"登记前的身份表现和同一场景的天气依既有规则。建议同样检查缩略图、标题、替代文字、配音字幕、音效和未读数量。","act":"档案只给该时点可见的版本。决定性信息应有可读文字，关闭额外演出时仍能作答。","fail":"正文藏住了劝说者，配音标签却提前写出姓名。存档缩略图截到了尚未送达的另一份秘密文书。","chap":"05 18 30 75 81","case":"home"},{"id":"73","group":"产业与生计","name":"政策利率与贷款合同","who":"奥伊卡温没","fixed":"政策草案、按期生效与实际借款报价分开。旧固定合同的本息不随新利率追溯改变。","act":"政府观察新签和续借，雇主是否获得周转要看成交，工会和住户等到发薪或当事人来信才能知道结果。","fail":"选了降息就全城减息，自动给旧债务人补钱，或把企业申请贷款直接写成工资到账。","chap":"03 23 24 06","case":"risk"},{"id":"74","group":"产业与生计","name":"国债的发行、偿还与置换","who":"奥伊卡温没","fixed":"实际认购、结算所得、未获置换的旧债、偿付日期分别承接。发债计划没有自动现金。","act":"下一篇按有效余额和已承诺支出办事。工程只在实际筹够且有批准时才有钱。","fail":"到期 50，置换 30，另还本 10。旧欠 10、新债 30，未偿 40。不得把余额清零或写成已筹足 50。","chap":"03 06 23 24","case":"aid"},{"id":"75","group":"产业与生计","name":"货币发行与投放","who":"奥伊卡温没","fixed":"法源、授权时限、印制、实际投放与融资交割分开。库款、财政收入和可花的预算各有来源。","act":"其他人物经历的是依法执行后真实的收入、供给和物价。普通居民无须替中央重新决定。","fail":"钞票印完就增加库款。依法购债让库款和债务同增，又被记成税收或新增支出授权。","chap":"03 06 23 24","case":"risk"},{"id":"76","group":"产业与生计","name":"监管、逐笔授信与三档交互","who":"奥伊卡温没","fixed":"全面管理的五项常驻操作含预算、利率、国债、发行、监管。宏观只在有取舍时询问。完全托管可始终不进面板。","act":"商业银行按自身余量独立审贷，重大政治选择在原事件与危机树办理。其他篇章只按权限承接影响。","fail":"同一监管要求令所有银行贷款等比改变。强制去银行读教程、点报告才让完全托管的玩家继续。","chap":"06 23 24 74","case":"risk"}],"cases":{"school":{"id":"school","title":"两所校舍，一份到学清册","sub":"公主接下了试办。她接下来要查什么，留给她自己。","scope":"正式原则与试办例","common":"先有铎林、维廷根两城的受托调查。首次授权生效，公主才以主持人身份继续办理。试办范围、有效敕令和已经指定的成果各自保留。","change":"普通查访次序与核查方法可换。不能借换方法撤销前篇玩家批准的方向。若一次延误足以让下一项已选国策失去唯一依据，就要回查。","chap":"02 18 29 30 74 92","ex":"39 130 131","ref":"R01 R06","actors":{"奥":["两城都送来校舍验收，一城送来到学清册。","决定是否继续投入，或要求补查第二城。","缺一份回报不能断言无人入学。"],"伊":["拿到各部和地方真实送达的材料。","可先查学位、路程、费用或教师。掌握本篇新证据后再呈下一次方案。","前篇系统先问了财政部，不能因此锁死她的次序。"],"卡":["从家长来信或工友处知道一部分压力。","若有人主动反映并同意使用材料，可把时间和家庭开销带入调查。","学校开办不自动给她学生名册。"],"温":["只见到愿意求助的人和允许查阅的资料。","若本人想解决的是上学路程，先谈可用的安排。","没有求助和受托，就没有自动生成的个案。"],"没":["邻里谈起孩子的作息，或她亲眼见到一天的变化。","可答应帮忙，也可以保留原约。故事可以停在这顿晚饭。","不用为看见一个孩子上学强制领取政治任务。"]},"conditions":[["提前拿到清册","改用另一套办法更早办妥。只替换这项工作的效果，不再给皇帝一次收益。"],["晚到，但另有有效凭据","若旧决定只要求足够的可核查依据，且当时确实已经取得另一份符合要求的材料，可以保留。若亲自引用的是原清册，不能偷偷换件。"],["晚到，唯一条件落空","先找受影响的原决定。允许保留相容办法，若要改变关键事实则按权限补玩。不要让一张开学清册自动锁住未来十年。"]]},"rail":{"id":"rail","title":"铁路早通了，街角的相遇还在吗","sub":"先玩生活篇，后玩行政篇。后玩的选择发生在更早的年份。","scope":"第 31 章情境延伸","common":"前篇如已决定合资、已签份额、已实付或指定通车日，按范围保留。以下提前通车只在原本留白、授权与资金均成立时试。","change":"公主能办的事情由现有批复、职权和地方进度决定。是否改到旧相遇，还要查服务类型、班次与实际行动。","chap":"04 25 29 30 31 81 83 84 92","ex":"20 21 116 118 119 129","ref":"R01 R12 R20","actors":{"奥":["只收到合资呈件，也可能当年从未过问。","确定方向、附条件或否决。确实留白时由系统按当年处境办理新呈请。","当年明确否决不能写成默许。"],"伊":["桥址、超支、各城份额存在争议。","主持会商、选先解决的分歧，送出自己有权提出的申请。","同月先办不代表可以在御批之前付款。"],"卡":["收到工地来信，或后来读到运价变化。","可查工班、运输成本或工人迁居的具体影响。","货运便宜不证明工人已经领钱。"],"温":["掌握当事人的地址、预约和当天可达路线。","如服务已经开行，可调整查访次序，拒绝或保留不合适的班次。","不能替过去的自己擅改赴约选择。"],"没":["原经历中她绕路，街角遇见后来很重要的人。","查她当日为什么走那里。能坐车却主动步行，和无车可坐，是不同经历。","通了车不代表她一定上车，更不能凭空补一次新相遇。"]},"conditions":[["只通货运，或客车赶不上","原来必须绕路的原因仍成立。保留相遇及其后的经历。"],["赶得上，她仍有已记录的绕路理由","若原选择本来就允许她走这条路，交通背景可以更新。不替她编造绕路动机。"],["唯一相遇原因被推翻","核查由这次相识才发生的承诺和后续事件。从相遇之前最近的有效节点接续。无关篇章保留。"]]},"aid":{"id":"aid","title":"同一笔救助到了哪里","sub":"一张批复、一本市库账和一张收条，说的可以是三种金额。","scope":"跨章推演","common":"国家救济按各级实际收付承接。经济研究中的对照数字只演示核算方法。政府款、工会互助和雇主欠薪分开。","change":"已指定实付不可重发。未拨余额还要看后续合法手续。经济重算若让唯一求助条件消失，检查由此产生的关键相遇。","chap":"03 19 26 27 30 36 50 65 76 85","ex":"10 13 22 65 130 133 135","ref":"R03 R16","actors":{"奥":["批文和地方汇总先到，个别收据可能还没来。","决定支出范围和承诺标准，依凭证查是否达标。","承诺到户时，市库收讫不能当作履约。"],"伊":["名册上都打了勾，窗口外却仍有人等。","查漏登、错发、暂缓或确实缺钱，区分更正记录与补付。","不能按同一批文再拨全额。"],"卡":["工友提供工资单或互助回单。","可查实际缺口，向工会核对支援的对象与范围。","财政发了救济，厂方债务仍要逐笔看。"],"温":["来访者愿意谈哪件事、同意去问谁。","先问要解决的是现金不足、资格争议还是其它困难。","补助到账既不保证生活无忧，也不保证仍有同一件委托。"],"没":["能看见身边人购物、改约或暂缓支出的变化。","按当天手头的钱作安排。若不是受助人，不展示别人的收据。","把全国拨款平均发到每个家庭会制造不存在的收入。"]},"conditions":[["市库已收，家庭待领","政府可以说款项已到当地。家庭仍不能用它付款，协议中的到户承诺也未必履行。"],["家庭已领，凭证后到","生活立即改变。行政端在新凭证送达后补记，不能让家庭再领一次。"],["只有账面变化，或改变关键相遇","普通月账本篇重算。若实际帮助已解决问题，不能照旧生成因该缺口而来的必然求助。"]]},"law":{"id":"law","title":"第十四座城通过以后","sub":"一部修正案至少要经过提案、中央议决、地方批准和颁行。","scope":"已定制度与待裁决时刻","common":"按同一版本核对中央和二十城。每城全席严格过半，十四城满足地方条件。签署、用玺、颁布、生效、依法任命另办。","change":"公主可争取尚未确定的条件。已表决的城不重投。期限届满未达标与中央正式否决的后果不同。","chap":"08 09 13 38 39 41 51 52","ex":"32 34 37 39 54 64","ref":"R07 R09 R17","actors":{"奥":["取得当前版本、中央表决和已经收到的正式回报。","拟定条款，依法在条件满足后办理颁行。","未收到必要文书就提前开放亲署属于待防问题。"],"伊":["主持敕令、议长资格和本人利害关系分别存在。","依权限争取支持、处理兼任与回避，按新法是否生效决定用何种职务。","第十四城通过不自动让她成为宰相。"],"卡":["可能读到刊出的提案、报道和后来公布的正式法律。","考虑是否评论以及工会是否已表达意见。","工会声援不能替市议会投票。"],"温":["只拿到适用日期、委托文本和手头公文。","在需要审批的个案里确认应当找谁。","不能把未来新职权倒套给先前的处分。"],"没":["除非有实际来往，很可能只读到一条新闻。","可以翻过去。","不制造一套生活篇修宪投票。"]},"conditions":[["已有十三城，本城恰好一半","该城未过。若期限届满仍不足十四，本历史关闭这项路线。她仍可能按有效敕令执政。"],["第十四城已经合法通过，正式回报仍在路上","保留这一票和事实时间。御前能否立即办理仍看当时的法定材料。不能复制一城的表决。"],["恰在截止同刻通过","现稿待裁决。建议计合法表决完成时刻，另列凭证送达和核验。在决定落定前并排保留含截止点与不含两种预期。"]]},"strike":{"id":"strike","title":"说好补薪，钱却没到","sub":"一次停工，一份成果报告，几次互不替代的同意。","scope":"既有算例与扩展","common":"工会自主决定。一次倡议、实际停工、复工、签约、补发和收到履行消息分别有依据。停工人数、参与人数和领取互助人数可能都不同。","change":"保留重大运动及真实成果。卡拉可选择是否介入获准的问题，不能替工会表决，国家两篇只处置送到本人的有权事项。","chap":"21 35 56 65 66 67 68 73","ex":"85 86 87 88 89 90 97 132","ref":"R02 R07 R12","actors":{"奥":["产出受影响，另有地方报告到来。","涉及全国制度时决定是否采取行动。","产出变化本身不能告诉他工会内部票数。"],"伊":["受理工场或地方报来的争议，可能只见一张汇总表。","查交接工时、适用雇约和未履行条款。","没有权力替工人同意复工。"],"卡":["收到工会具体委托及工友的部分材料。","选择追访、互助或在预设僵局出现时介入。正常谈妥让地方继续。","不强造僵局，不能把第一书记身份换成代表权。"],"温":["收到求助者提供的班簿或工资凭证。","按委托查欠薪、核对签收，跟进本人想要的结果。","不能从玩家读过工会报告推定个案授权。"],"没":["有接触时听到邻里改了工班，原本的约会受影响。","决定是否换时间，也可保留自己的计划。","没有必要获得工会财务或代替受助人领款。"]},"conditions":[["甲会承诺 100，乙会实收 80，家庭拿到 50","按第 132 组，乙会本笔余 30，待汇 20 不能动用，家庭实得 50。厂方欠薪未变。"],["签约本月，涨薪下月生效","本月按本月雇约。下月查适用班次。补发旧欠按实付记，原月报保留。"],["没有停工也谈成","记录真实交涉和约定。不要补造罢工人数、损失和复工报告。"]]},"news":{"id":"news","title":"皇帝已经读过的那期报纸","sub":"后来轮到卡拉编辑，她还可以撤掉些什么？","scope":"第 59 章情境延伸","common":"同一期指定报道只刊行一次。保留前篇重大决定实际采用的内容、署名、公开范围与送达。普通摘要和普通回复可以重选。","change":"先问御前行动依赖的是事实、一句原话、署名，还是这份文件本身。案例中的稿件只用于测试依赖范围。","chap":"05 18 30 43 55 58 59 60 69","ex":"27 73 74 75 76 93 96","ref":"R05 R08 R18","actors":{"奥":["已收到一份工伤报道，依据其中一项事实要求核查。","明确要查什么，等待正式来报。","看到工伤消息不等于已拿到工人的私信。"],"伊":["收到调查指令与一页节录。","决定查班簿还是先找地方负责人。","没有附上的署名不能从档案链接补出来。"],"卡":["现在轮到她审稿。","保留已被引用的事实，可改变不构成依据的标题、版序或旁文。如果签名有风险，仍核对公开授权。","不能删掉前篇唯一依据再让核查无来由发生。"],"温":["委托人递来一份旧报。","问对方想不想追索，另行取得授权。","替别人读报不自动建立委托。"],"没":["她也许只看见邻居递过来的广告页。","可以只谈店铺或继续生活。","同处一屋不代表读过同一版。"]},"conditions":[["只改普通来信的答复","直接交给本人选择。旧效果被替换，原篇留当时记录，不把同一期报纸再发一次。"],["标题正是御前引用的证据","保留被引用的必要文字。若要撤稿，查具体选择与最早失去的前提。不能把一句公开原话偷换成匿名传闻。"],["后来一城停售","当地发行受限。原来收到的报纸仍在，别处按各自情形处理。不能倒推全国查禁。"]]},"hearing":{"id":"hearing","title":"书记官还没拆读那一票","sub":"同一个结果，要有五个人各自承担的事情。","scope":"正式主线与对应反例","common":"1035 年 11 月 3、4 日开会，5 日休会，6 日复会。预交意见在前，议员有效票平分，伊蕾娜援例，主持人复核裁定，书记官宣读并计一次。","change":"第一次遇到预交节点必由玩家替温特选。在第四篇温特预交时可以确认改票，或重玩原首次提交节点。其他人不能覆写。","chap":"43 44 45 53 69 75 79 88","ex":"40 41 42 55 93 94 115 128","ref":"R04 R05 R15 R18","actors":{"奥":["留在宫中，福格特到场，御前所知来自已有经过及收到的材料。","会期内不干预听证。闭幕后看胜案，若续查并收到决议，再决定如何答复。","玩家看见会场不代表他坐在席上，不能再给他投一票。"],"伊":["以亲历者身份说明当年处理急报的经过。","平票后亲自援例，只读。即使失权仍可经准许陈述，后来按现有职权应对。","援例时不知道温特票意，不能根据投票结果决定是否开口。"],"卡":["作为作者受邀。工会发言权与公开权限分别核实。","选择可报道的材料，收到公开结果后再写。会后与温特交谈，是否质疑越权另查所知。","没有家属投票权，不能引用 5 日兄妹私谈。"],"温":["按委任在预交时只知道两种处理办法，不知道即将平票。","选择法院办理或议会续查。即使沿用旧票，仍可处理告知风险、家属要求与事后交代。","拿到查访同意不代表政治风险已获授权。"],"没":["3 日可从工友所述的灭火和坍塌次序提出术式疑点。","保留她提出问题的时刻，和对自己生活的决定。逐场交接尚待安排。","疑点不能确定父母死因。她不提交第二份家属意见。"]},"conditions":[["第一次预交后、宣读前读档","不再询问，不公开给伊蕾娜或卡拉。先唱议员票，再按程序计一次家属意见。"],["后来温特仍选同案，或反悔又取消","继续原历史。可补原来没表现的责任与回访。不能再触发一次政治结算。"],["从议会案确认改为法院案","原分支完整保留。新分支不再有这次议会调卷引出的封存令。倒阁若已经发生，按它自身的程序继续。"]]},"power":{"id":"power","title":"交卷了，兄妹之间就没事了吗","sub":"一样交出原件，政治责任可能完全不同。","scope":"正式主线与条件分支","common":"法院胜案依承诺交卷。议会胜案时另问皇帝接受直接调卷、仅特许本案移交或签封存令。只有相抵的两道正式文书都到御前档案官手里，才触发这次冲突。","change":"重大文书与已签条款保留。普通部署可以改变。进入两令冲突后，即使交卷和解，政治决裂仍成立。未在此处决裂的常规路线仍有后续争议。","chap":"39 41 42 45 46 47 48 49 52 53 54 55 70","ex":"42 43 44 45 46 52 53 56 61 95","ref":"R07 R11 R14","actors":{"奥":["议会确实选择续查且御前收到相应决议。","决定按议会权限移交、以御前特许移交或封存。","不提供临时改送法院的第四项。法院案不弹同样三问。"],"伊":["序幕中的身份取决于既有敕令、相位或失权。","可以交涉和争取地方，若要拒绝系统替自己签下的重大协议，从成立前核查分支。","不能用拒绝副署阻止皇帝专属的封存令。"],"卡":["只收到公开消息和组织自己的情报。","依具体议题争取合作，继续自己的工作，特殊节点才切入专门任务。","城市中立份额不代表卡拉，政府决裂不自动接管她的两槽。"],"温":["从家属获知他们关心的进展。","向获授权的对象说明实际进度，区分已交、已判和收到赔偿。","档案官交了原件不等于家属已经读到。"],"没":["可能听到议论，未必掌握正式文书。","可以只谈她自己关心的人。","不能借玩家记忆推断密令签署过程。"]},"conditions":[["续查后直接移交或特许","两种办法都可能交卷。必须保留授权理由与先例的差异。避免这一次两令冲突不能消除已有的倒阁危机。"],["封存令已签，两令只有一道送达","保持待送达。第二道到达才以较晚时刻接续。换篇和重新读到报告都不再开一轮危机。"],["本来已有危机","沿用当时进度、费用和限制。查哪项政治手续仍须完成。失权者不会因情节要她出场而恢复职位。"]]},"home":{"id":"home","title":"橱窗里最后一件礼物","sub":"人换了，下午还没有过完。","scope":"同篇交接与跨篇代答对照","common":"第四篇只有一个入口。温特与没药交接同一段生活，真正在当下发生的事保留。普通周共用一个行动日，听证周为七个连续日期。","change":"前篇玩家替没药答过普通回信，到第四篇可以重选。第四篇当下温特刚答过的邀请，换没药只能决定自己的回应。","chap":"75 77 78 79 80 82 83 84 85 86 87 88 89","ex":"107 111 114 120 121 123 126 127","ref":"R04 R13","actors":{"奥":["可能只看到日用品供给或运输改善的汇总。","无需新操作。","全国指标不列私人礼物的买主。"],"伊":["可能收到物资供给情况。","只在有正式公务时处理。","查供应不会打开家庭背包。"],"卡":["可能在工友来信里读到物价压力。","有材料与相应机会才能追访。","商铺售罄不自动生成政治委托。"],"温":["已用个人零用买下最后一件，尚未送出。","可以考虑何时送出。购买与赠送是不同动作。","不能为买礼物直接动用公款或再拿一份委托分成。"],"没":["地图可以找到温特。到店后看见商品售罄。","可另选一款或把想要的东西记下来。她能查家庭账，个人秘密仍归对方。","不能从售罄提示得知买主，也不能重开同一下午。"]},"conditions":[["转交视角时还没送礼","钱、物和库存沿用，没药至多知道她已看到的部分。约定仍在。收到礼物时再改变归属和本人经历。"],["换成一段回忆","可以重看当时的经过，不可在回忆里换礼物、答邀约、花钱或取得当下证据。"],["往前跳了几个月","经过真实月界、已有约定和日常安排。遇到必答停下。跳过普通日子不构成冷落，愿望也不会自动下单。"]]},"case":{"id":"case","title":"同一张清册，三条消息来源","sub":"卡拉知道有人来过，监察机关也查到错漏。谁能证明两件事有关？","scope":"白榆调查候选对照","common":"同一笔救助可以同时留下业务凭证、工友陈述、私人委托和公开处分。发生、接触、谈话内容、获知接触和查实各自有来源。","change":"可以独立查到同一问题。调查先后不自动证明因果。密件不得因角色切换而公开。","chap":"18 30 32 33 34 35 36 43 76 84 92","ex":"22 23 24 27 65 109 128","ref":"R05 R13 R14","actors":{"奥":["看到监察密呈里的已核部分。","决定如何处置已查明的事项，或根据证据继续查。","不能自动知道工人曾见谁。"],"伊":["市府清册与补登申请内容不一。","核对漏登、迟报与是否需要暂缓，按职权处理。","不一致本身不能认定腐败。"],"卡":["亲耳听过一名工人的陈述。","征求是否具名，再核实与选择报道内容。","知道对方说过不等于证词已被查实。"],"温":["本人同意在限定范围内求助。","可在许可范围内联系机构。撤回公开许可后停止新的披露。","不能自动取得卡拉的私信，也不能把机构受理写成结案。"],"没":["只在街上遇见当事人。","可有一次普通问候，或根据对方刚说的话作回应。","没有个案权限。共同熟人也有私人生活。"]},"conditions":[["先登报道，再有公开处分","如果调查早已独立开始，不能让报道领走调查的功劳。处分只公开其实际披露的部分。"],["隐去来信人的姓名","需查标题、搜索、灰色按钮、图标计数、联查、语音和存档摘要。任何一处泄漏都会绕过正文。"],["更正后来送到","保留原月报、当时可见的材料和据此作出的决定。从更正实际取得时起更新判断。"]]},"risk":{"id":"risk","title":"一次不进银行，也会遇到金融危机","sub":"把国家选择留给该决定的人，把真实后果交给受到影响的人。","scope":"主线新增三档与跨篇推演","common":"帝国银行成立时选择参与档位。常规政策按月生效，重大事项另按批准和执行期。三档都经过必经的金融危机，不保证所有损失都发生。","change":"切换为更低档位保留既有事实。无需每月确认，完全托管不必进入银行。居住地、行业和雇约决定谁实际受到影响。","chap":"03 20 21 22 23 24 64 66 74 85","ex":"16 18 84 132 134 135 136","ref":"R10 R13 R22 R29 R30","actors":{"奥":["全面管理能看到当前政策和约束。宏观档遇到真实取舍才收到方案。完全托管仍有政治抉择。","常驻五项各自有边界。即使避免了部分损失，必经危机仍照实际局势安排。","不准直接改就业、物价和产出，也不要求所有档位都看完专业报表。"],"伊":["地方有真实的积压、预算或付款请求时才能据此办事。","核查哪些已获准、哪些暂缓、哪些已经支付。","不能借另一篇换人让同一笔救助再支一次。"],"卡":["从组织和工场掌握就业、工时或欠薪变化。","1034 年仍有全国劳动权益运动，按真实问题组织。","不能为运动补写不存在的失业或伪造政府命令。"],"温":["有人确实请求帮助或自行解决了困难。","按当事人希望处理个案。也可能因为预防有效而无需接案。","不因全国危机自动获得受托资格。"],"没":["只感到本地货品、价格、家计和周围安排的变化。","重新决定采购或继续原来的日常。","不能强制她去帝国银行选择利率。"]},"conditions":[["有钱按期付薪，危机处理得好","保留好结果。写业务风险、劳动条件与长期保障等仍有依据的取舍。已复业的银行不为表演再倒一次。"],["同样经营额，现款不同","第 133 组赊购多出 609.95 洛朗应收，没有增加等额回款。只能在下一期按真实可用款影响订单。"],["个人降档或换到社会视角","降档在本分支按既有规则办理。社会视角只接后果，不能新弹一套中央管理设置。对新分支另从存档时点核对。"]]},"end":{"id":"end","title":"同一夜交接，几天后才知道","sub":"四篇进度、五个人的经历和一个共同终章不能互相替代。","scope":"正式结算与未定时点","common":"常规交接以 1036 年 11 月 19 日夜为基准，可浮动。实际生效取文书记载与手续齐备较晚者。其后卡拉和第四篇可继续。","change":"保留真实通关及相容经历。系统延续不能补授玩家真正主线。普通共同终章与真结局分别判断，第四篇具体收束条件待定。","chap":"01 10 31 42 50 71 72 74 88","ex":"8 21 35 38 44 49 50 97 99 102 125","ref":"R19 R21","actors":{"奥":["退位书待署，后续还有用玺、核验与登记。","亲自走完退位树，主动或被迫亲署并有效交接均可。亲署后不再加办治理。","系统替他走完不算玩家亲自完成。"],"伊":["按实际失权、继位和实权判断。","此前未政治性失权且继位掌实权，可以完成自己的真正主线。","曾生效的完全失权不会被后来登基抹掉，正常卸去相位也不自动算失权。"],"卡":["交接后按实际渠道得知，新政府保留必要运转。","联合主线仍可经营到 1037 年 10 月 16 日大会开幕。","提前结束的原历史不补播后来消息。开幕后不再另设支持率门槛。"],"温":["在事务所或当事人处听说。具体来源供试排。","查旧案与承诺谁还在处理，按权限跟进。","不因换君失去旧委托，也不自动知道御前谈判。"],"没":["可以比温特晚几天知道，正常延续路线仍应有获知机会。","在自己的场景回应这件事或一段私人约定。","没有读第一份公告不能使交接推迟。"]},"conditions":[["系统续办奥斯温，另三篇亲自完成","同一相容历史四篇均通关可进普通共同终章。尚缺本人退位主线。后来亲自补完时只复核受影响部分。"],["奥斯温交权，伊蕾娜此前已经失权","两人可在同一夜交接，个人主线结果仍不同。复核的对象是各自所需的经历。"],["四条真正主线分属两个世界","全局保留看过的结局。不能把两份历史拼接成真结局。婚礼和兄妹共同后日谈在普通共同终章已有相应安排。"]]},"door":{"id":"door","title":"先开了门，后来才签发那张表","sub":"玩家先见到结果，回到年初再玩原因。这正是跨篇最值得做的一场教学。","scope":"第 108 组与排期建议","common":"第四篇唯一开局在 1028 年 7 月 16 日以后。伊蕾娜在本人篇仍要亲自启动户籍整理。行政端发文、地方收到、具备执行依据和档案员上门分别记时。","change":"建议把保证上门成立的最低要求与只改变问话的补充来函拆开。先排最慢合法路径，给公主留出真实选择空间。敲门日、公文和工期均未定。","chap":"29 30 31 50 74 75 88","ex":"107 108 125 126","ref":"R04 R08 R24","actors":{"奥":["已有的敕令和建制只提供相应职权。","保持原有授权与庆典日程。","无需皇帝逐户批准或取得温特家的登记答案。"],"伊":["她要知道白榆何时能照办，哪些材料还没到。","本人亲自启动教学，选择相容的执行办法。即使先前看过上门结果，也保留她真正要做的事。","不能自动跳过本人的必做操作，不能让换方法重办登记。"],"卡":["没有传到她手里的具体消息。","这次完全可以没有新事件。","不能凭全国性的工作取得私人户籍表。"],"温":["档案员拿着当地可以使用的登记表。","在同一张表上登记身份并回答关系。","有两处住处也只有一个温特。补姓名不改已经有效的票。"],"没":["她先听见门响、接待来人并听清来意。","请温特来填表，再按已发生的答复继续。","同一场戏不从敲门前再开一天，不替温特另填一份。"]},"conditions":[["公主先玩，补函也赶到","档案员可依实际取得的材料追加相应询问。户籍登记与好感教学各一次。"],["第四篇先玩，公主后来让补函晚到","若补函只影响普通措辞，沿用已经合法的上门与重要答复，调整背景。若那句原话本身是重要选择的唯一依据，则单独核对。"],["基础依据也晚到","这已超出换句台词可修补的范围。先检查是否另有当时真实有效的合法依据。否则必须复核受影响的开局。不能补造公文或省略必经敲门。"]]},"work":{"id":"work","title":"总工资一样，为什么还有二十户不够用？","sub":"御前的平均数没有错。拿到班簿以后，看到的是同一座城里的另一件事。","scope":"第 06 章第 11、13 组 · 演出建议","common":"100 名临工各养一户，原有 20 个工日，日薪 1 洛朗，每户本月需 24。新增 400 个有薪工日，暂不计其他来源。由工场排班。以下场面都是演示。","change":"先保留订单、实付和确实指定的班簿。只固定合计时，分布可按当时合法的工作安排推演。若前篇已用实名班簿追付，就要保留相关人员和金额，不能用同总额的另一份工资表替代。","chap":"03 04 18 21 22 26 30 35 56 76 92","ex":"11 13 14 22 129 130 133","ref":"R06 R13 R16 R26","actors":{"奥":["收到汇总。总工资从 2,000 升到 2,400，平均从 20 到 24。","可以要求了解分配。若只收到汇总，就只陈述受调查临工的平均变化。","平均达到生活所需，不证明百户都够用。皇帝不逐人排班。"],"伊":["另取实际班簿，才看出是人人多做 4 天，还是 80 人多做 5 天。","若二十户没有新增工日，先查排班依据、所需证明和本地可用服务。若都够用，承认效果。","20 人没分到新增班次，不等于雇主拖欠了他们的工钱。"],"卡":["如果工友联系她，她拿到的是对方愿意交出的那部分记录。","可以商议下一轮轮班办法或追访工友。先取得委托，再代表具体对象。","不能把少排班写成已经发生罢工，不能默认拿到政府核查全卷。"],"温":["有人主动来访并同意委托后，才知道这家人的账。","可核实赊欠与来款。若工钱已够，不再沿用只因 4 洛朗缺口而来的求助。","20 户不足不等于产生 20 件委托。另有困难也要有实际来源。"],"没":["若已与其中一户相识，她可能只听到朋友改变了周末计划。","可以换个不用多花钱的见面办法，也可以继续自己的生活。","她不凭一段闲谈得知全城的工资分布。样本家庭尚未定为正篇熟人。"]},"conditions":[["甲，100 人各多做 4 天","每户 24，工资合计 2,400，按试算条件无人短缺。此前已承认这项成果，就写生活如何改善。"],["乙，80 人各多做 5 天","80 户各有 25，20 户各有 20。总额也是 2,400。后者每户少 4，合计少 80。前者各余 1，不能假定已经转送给后者。"],["再跟一户，看次月的 4 洛朗","当月赚 20，赊 4，救助在途。下月工钱 24，上月救助 4 到手并用于还旧账。店里收现 28，新增消费仍是 24。不要倒填工资、重复补助或把这家自动变成政治证人。"]]}},"paths":{"奥奥":{"shown":"我想让国家往哪走，自己承担什么代价？","via":"大事用国策、议会、法令和御前批复。未办妥的工资、材料和执行细节由各自机构继续。","action":"给出能负责的范围，过后能回看当时答应了谁、谁真的受益。","kind":"本人重点","case":"power"},"伊伊":{"shown":"纸上的决定，哪一步还没有人把它办成？","via":"先看自己有无主持权，再看批复、地方条件和手中来文。","action":"让玩家解决执行中的分歧、争取权限、保住政治责任。文书齐备时不要重复跑腿。","kind":"本人重点","case":"school"},"卡卡":{"shown":"我能为谁发言，谁仍有权拒绝我？","via":"区分个人著作、报社、政治组织、地方工会和工人自己的表决。","action":"让玩家选择调查、写作、合作和援助。委托有限，拒绝也能留下真正的后果。","kind":"本人重点","case":"strike"},"温温":{"shown":"来找我的人到底想解决什么？","via":"困难先存在，当事人决定是否求助、委托到哪一步。制度和材料限定实际办法。","action":"查访、协调、说明风险、应对改变主意、结案或获准回访。","kind":"本人重点","case":"case"},"没没":{"shown":"我今天想怎样过，愿意替谁改变原来的安排？","via":"物价、班次、亲友、工作与个人心愿进入同一天。家宅有日常安排，私人生活有自己的价值。","action":"给行动、消费、兴趣和关系留空间。一次愉快的下午可以到此为止。","kind":"本人重点","case":"home"},"奥伊":{"shown":"已经批准中央与地方合资","via":"批复确已送到。先前已签份额有效，尚未议定的部分仍开放。","action":"可选核账办法并协调超支，不能把合资自行改成中央全付。","kind":"规则举例","case":"rail"},"奥卡":{"shown":"一项劳动保障法改变了要求","via":"先看哪天、哪些人受保障，再看当地实际实施和组织获知时间。","action":"目标已经争到，就查有没有落实、谁仍未被覆盖。","kind":"规则举例","case":"strike"},"奥温":{"shown":"救济预算获批","via":"经拨付、地方执行和本人处境，仍有人愿意求助，温特取得委托。","action":"从申请转为核错、解释或追付。实际解决了就不再写同一桩求助。","kind":"候选联动","case":"aid"},"奥没":{"shown":"帝国建设改变城市供应","via":"运到当地、商品实际到店、她有时间与预算。","action":"改变买什么或什么时候出门。没有接触政策文件也能受影响。","kind":"候选联动","case":"home"},"伊奥":{"shown":"地方试办留下可核实的结果","via":"呈件送达，超出原权限的事项尚未被正式拒绝或决定。","action":"御前决定是否推广、要求补件或附条件。玩家仍扮演伊蕾娜时由系统依规接办。","kind":"规则举例","case":"school"},"伊卡":{"shown":"核查了换班记录","via":"只有可取得的答复或工会回信到达才成为卡拉的材料。","action":"可修改报道、推动补发或质疑覆盖范围。不能引用未公开附件。","kind":"候选联动","case":"news"},"伊温":{"shown":"办理办法传到了白榆","via":"表格有合法依据且当地收到可执行文本。行政教学日期不能代替这一步。","action":"按当时实际服务与委托办理，不让办事人引用月底才发出的文件。","kind":"规则举例","case":"door"},"伊没":{"shown":"铁路提前验收","via":"客运已开、有赶得上的车、她有条件乘坐。另核对原来为何绕路。","action":"更改行程或保留仍有理由的原相遇。必要前提消失才触及重玩。","kind":"规则举例","case":"rail"},"卡奥":{"shown":"报道促成一次核查","via":"文章真正刊行、御前收到、原决定确实以报道为据。","action":"要求查明事实。若另有独立调查，不要把先后次序当成因果。","kind":"规则举例","case":"news"},"卡伊":{"shown":"工人行动形成正式诉求","via":"当事人同意转交，或地方另有上报，且在职权内。","action":"核班簿、协调政府责任或请示。公主不能替工会签复工决定。","kind":"规则举例","case":"strike"},"卡温":{"shown":"工人请她转告一桩欠薪争议","via":"当事人同意转介，温特获得自己的委托及必要资料。","action":"先听本人目标，再问是否联系机构。不能整份接手工会内部报告。","kind":"候选联动","case":"case"},"卡没":{"shown":"报上刊出与街坊有关的文章","via":"这一期真的到了她手里。她可能只读到某一版。","action":"可以问候熟人，也可继续自己的事。没有强制调查。","kind":"规则举例","case":"news"},"温奥":{"shown":"家属选择议会续查","via":"预交后等平票、援例、复核和宣读，御前收到决议。","action":"决定如何交卷。若是法院胜案，就按既有承诺处理，不出现同一组三问。","kind":"指定选择","case":"hearing"},"温伊":{"shown":"具名意见已经交给书记官","via":"伊蕾娜援例时尚不知答案。宣读以后才知道案子交给谁。","action":"她不选择是否援例。会后依在任或失权时的处境跟进。","kind":"指定选择","case":"hearing"},"温卡":{"shown":"听证以后要谈代理责任","via":"公开案子去向不等于已核实每一家授权。另查卡拉实际得知的事实。","action":"对监督的态度与是否认可代理分别写。知道不足时先问。","kind":"指定场面","case":"hearing"},"温没":{"shown":"温特刚用自己的钱买下礼物","via":"同篇交接。库存已经变，位置可见，私人物品仍不对她公开。","action":"可以决定改买或等待。不能重做上一人的消费。","kind":"同篇交接","case":"home"},"没奥":{"shown":"她在听证提出术式疑点","via":"现场陈述中被记录和转达的部分进入御前材料。","action":"可以在已获材料内追问，不能凭一项疑点定死因。","kind":"渠道待编排","case":"hearing"},"没伊":{"shown":"工友描述与她提出的次序疑点","via":"她在场听到或收到记录的部分可以用于核对，另查身份与授权。","action":"决定以后核哪一项原始材料。不会恢复已失去的职权。","kind":"渠道待编排","case":"case"},"没卡":{"shown":"工友说明与没药的推断有别","via":"按当日会场可听见与获准刊登的内容分别核实。","action":"把目击、推断、旧稿分开报道。不能把术式疑问写成已查明的死亡原因。","kind":"规则举例","case":"hearing"},"没温":{"shown":"她开门接待来人，请温特过来","via":"同篇交接同一张表。身份尚未登记时其他篇用中性称呼。","action":"温特填写自己的姓名。已经发生的接待、日程和双方经历不重开。","kind":"同篇交接","case":"door"}},"refs":[{"id":"R01","form":"国策","group":"路线","title":"长线事业要给人取舍","example":"原版通用树的工业节点给予研究加成，建设节点以工业为前置。战斗机与轰炸机方向另设互斥。前置、排斥和完成收益各有定义。","adapt":"奥斯温决定国家先投入什么。树上给出将开放的议案、决议或工程，伊蕾娜篇承接尚待办妥的地方条件。","guard":"让二选一有具体原因，例如同一份制度的相反条款。工期冲突、钱暂时不够和永久互斥要分开。","src":"H1 H2 H3","chap":"02 04 29","pack":"HOI4"},{"id":"R02","form":"决议","group":"主动操作","title":"看得见、办得成、下次再办","example":"原版改善劳动条件的决议常驻可见，受稳定度等条件限制。它有启动花费、一定时期内的增益和负担，并规定再次可用的间隔。","adapt":"在城市、总览和劳工专题都可打开同一笔巡查行动。点下去前能查费用和条件，受理后从任一处看进度。","guard":"绝密对象连灰色占位也隐藏。所有入口共用同一笔支出和冷却。原版天数和代价不照抄。","src":"H4","chap":"16 18 19","pack":"HOI4"},{"id":"R03","form":"任务","group":"主动操作","title":"外部倒计时与自愿承诺","example":"原版边境事件的警告由其他效果激活，标出关联地区，到期后撤去旧警告并引出下一项。脚本中演示效果和实际执行分列。","adapt":"冬季封河如期发生。承诺封河前补煤，须在玩家实际答应后才计履约期限。地图点回正处理的河段。","guard":"外部事件发生、机会出现、人物接下承诺分别记时。关闭提醒不算拒绝，拒绝承诺也不能让河流停在秋天。","src":"H5","chap":"19 25 48 52","pack":"HOI4"},{"id":"R04","form":"事件","group":"信息与选择","title":"把能选的答案交给有资格的人","example":"原版 germany.5 在一个应邀事件里列出不同答复。拒绝有额外条件，自动扮演另有选择权重。","adapt":"每项选择写清当事人、权限、当前收到的材料和能承诺的范围。卡拉凭工会委托才有资格代表该会发言。","guard":"玩家场外代选不改变当前主角。未受委托时仍可作为作者陈述，不能因为只有一个选项就自动替温特签字。","src":"H8","chap":"05 30 44 69","pack":"HOI4"},{"id":"R05","form":"新闻","group":"信息与选择","title":"当事人已经行动，外界晚一点才读到","example":"原版 germany.4 的选项中安排六小时后出现 news.36，后者通过不同条件提供不同回应。","adapt":"分别记原决定、消息发布、寄出和各人的取得时刻。报纸、使者、会议纪要可按同一事实分别成稿。","guard":"六小时只是样本。新闻版式不保证公开，报道确认按钮不再执行原决定，也不能证明幕后动机。","src":"H6 H7","chap":"05 18 59","pack":"HOI4"},{"id":"R06","form":"国策","group":"路线","title":"中国线的教育改革如何交给玩家接着做","example":"TNO 的教育国策引出事件、设置专题变量并启动周期任务。每个周期更新指标，满足条件后可主动办理提升决议。该决议扣费、改变多个结果并引出另一事件。","adapt":"两城试办用一个国策定范围。伊蕾娜从来报中挑一处阻碍亲自处置，普通登记由部门办。第四篇只挑一户有具体难处的人跟下去。","guard":"不要把周期任务转成每月必点。诺岚隐藏本人国策进度，校舍验收、到学和家庭开销各用各的凭据。","src":"T1 T2 T3 T4 T5 T6","chap":"02 18 29 92","pack":"TNO"},{"id":"R07","form":"立法","group":"路线","title":"广东的劳动条例为什么能撑起多次操作","example":"TNO 的提案国策检查议程，设定各方初始支持并提出条例。后续行动可以争取票数。启动表决另有时间、事件与提醒，通过、搁置和失败各能进历史。","adapt":"奥斯温确定草案，中央议会处理席位和表决。伊蕾娜组织执行，卡拉以抬头、辖区、施行日追问工场是否照办。","guard":"借分段职责。诺岚中央议会、地方修宪和家属陈情各用原程序，不移用广东票数及自动保证胜负的条件。","src":"T7 T8 T9 T10 T11 T14","chap":"08 09 38 44 56","pack":"TNO"},{"id":"R08","form":"事件","group":"信息与选择","title":"一项提案分出两种阅读体验","example":"广东同一国策安排数小时后及数天后的两个事件。两个事件都只有一项回应，办理提案的效果在国策中。提案事件和通过事件另有各自标题。","adapt":"第一窗只把争议交给玩家看。另一篇可以从工场的日常揭示代价。真正的承诺放在有权办理的人手里。","guard":"叙事可以只留经历。不能因为窗里写了提案，就让商店、工会和账簿立刻按已经生效的法律结算。","src":"T7 T12 T13 T14","chap":"05 09 30 92","pack":"TNO"},{"id":"R09","form":"事件分支","group":"路线","title":"回答以后由树记录走过哪一条路","example":"TNO 中国线 chi.5501 的两个按钮分别直接完成不同的国策节点。它允许剧情对话改变树上已经走过的路径。","adapt":"兄妹篇拟订条款时在事件窗选择。对应节点随选择点亮，原问题在树上可回看。另列还须提交、表决或亲署的部分。","guard":"区分只开放、实际启动、直接办结与纪念节点。不得让玩家再花工期点一次已经答过的条款。","src":"T19","chap":"02 05 36 38","pack":"TNO"},{"id":"R10","form":"危机","group":"路线","title":"同一冲击怎样写出几种处境","example":"TNO 石油危机脚本设置共同阶段，排除部分地区的通用处理，另给广东和中国安排不同延迟的事件。广东按当地条件改变债务等项目，中国另一事件设置状态并更新国策树等。","adapt":"诺岚金融危机共用一次发生记录。御前面对预算，行政端面对积压，卡拉跟进欠薪，家庭遇到当周现金不足。消息可以分批抵达。","guard":"共同原因不保证每户都失业。通用冲击和地方专门计算要核对是否重复。消息延迟也不能推迟实际扣款。","src":"T15 T16 T17 T18","chap":"20 23 24 52 66 85","pack":"TNO"},{"id":"R11","form":"阶段树","group":"路线","title":"新阶段从旧决定分出来","example":"广东的同一段收尾逻辑按先前记录换到不同发展树，另处理当时的状态和法规。LAR 的准备、进行等阶段也分别定义和切入不同树。","adapt":"用明确的历史结果决定下一阶段开放什么。危机接管只留本刻能办的事。恢复时重新检查现任职权、旧进度和未答问题。","guard":"不要把每次戏剧性转折都做成换树。铎林听证已有固定会场和四天安排，无专属国策树。","src":"T20 L6 L7 L8","chap":"02 42 44 52 53","pack":"TNO LAR"},{"id":"R12","form":"持续状态","group":"结果","title":"到期、升档和替换要有区别","example":"中国线既可授予有期限的国家精神，也能把一个能源精神替换成下一阶段。脚本将建设、状态与一次性经济变化分别书写。","adapt":"卡拉三场运动的主精神逐次更新，地方真实成果另留。铁路通车改变运力后，城市特质可解释变化。","guard":"同一收益只能有一个计算来源。不能三版精神并领，也不能因换人、看城市志而叠加运力。","src":"T21 T22","chap":"16 57 66","pack":"TNO"},{"id":"R13","form":"专题图表","group":"操作界面","title":"在一处比较几个口径","example":"广东经济界面点击不同图表时切换总量、增长和债务比率，并调取相应图段。","adapt":"御前先看眼下需决定的事。需要判断趋势时查总量、增幅与负担，再查原报、日期和更正。其他人只读有渠道取得的数据。","guard":"切图只是查阅。实际余额、报表估算和预测分别标明，图线与悬停不能绕过人物权限。","src":"T23","chap":"03 18 23 35","pack":"TNO"},{"id":"R14","form":"提醒","group":"操作界面","title":"提示可以直接带人回到待办","example":"TNO 的提醒栏使用动态列表，区分不同点击动作。广东表决启动时会尝试追加一条尚不存在的提醒。","adapt":"把同一封批复在地图、待办和顶栏汇成一件。明示已知风险、此刻能做的事和办理入口。","guard":"关闭角标不代表任务完成。重大必答另行暂停。隐情不能从图标数量、排序或右键菜单漏出。","src":"T24 T9","chap":"05 18 19 52","pack":"TNO"},{"id":"R15","form":"超级事件","group":"信息与选择","title":"把纪念演出与要人负责的决定分开","example":"TNO 的超级事件有独立界面与显示条件。点下对应按钮和关闭该类演出时，脚本都可进入同一段收尾处理。","adapt":"若需要大型纪念演出，放在事实成立以后。可以加强黄金年代或交接已成的感受。仍按中央事件窗组织正文，演出规格待定。","guard":"不把这种形式定成新必备系统。玩家关闭演出、快进或读档都不得漏算，也绝不能替玩家提交家属意见。","src":"T25 T26","chap":"02 05 42 44 50","pack":"TNO"},{"id":"R16","form":"决议","group":"主动操作","title":"不同政策也能汇到同一项赈济","example":"LAR 两种改革方向都提示发粮。决议实际可见条件也接受两条路线，受理时扣资源，持续一段时间后再改变声望，并有再次办理间隔。","adapt":"保留不同来由和承担者，共用一次地方调粮。另追仓库出货、运力、签收与家庭实领。","guard":"提示文字只能说明意图，须核对真实出现条件。模组声望变化不能代替诺岚的逐笔签收，冷却不能充当运输期。","src":"L1 L2 L3","chap":"03 19 25 30 85","pack":"LAR"},{"id":"R17","form":"谈判桌","group":"操作界面","title":"讨论、确认和离开是不同操作","example":"LAR 谈判专题按双方名单生成内容。关闭按钮与确认锁定分别处理，后者再检查当前状态。","adapt":"会议先看谁在场、谁能代表谁、哪一版条款尚可改。送签和返回分开。回到总览仍能找到同一份呈件。","guard":"议席、出席、受托、签署和实际兑现逐项核对。不把任何一方看过方案写成已经同意。","src":"L4","chap":"08 36 39 48 67","pack":"LAR"},{"id":"R18","form":"新闻","group":"信息与选择","title":"同一条消息，有几个不同的读者","example":"LAR 的一则峰会新闻用共用标题与正文，按身份或政治条件安排回应。","adapt":"同一期已刊的公开内容保持一致。皇帝从稿件想到责任，卡拉考虑下一次核实，没药关心约定能否照常。只在当事人收到后开放。","guard":"分歧可以写在读者反应上。人物没有收到的材料不能出现在按钮里，读者评论也不能改掉已经刊行的原文。","src":"L5","chap":"05 59 69 88","pack":"LAR"},{"id":"R19","form":"篇末","group":"结果","title":"谢幕之后让人安静回看","example":"LAR 在特定事件中唤出独立收尾界面，可切到尾声和制作名单。翻页、关闭各有操作。","adapt":"个人结束先给本人经历，再从卷宗回查。共同终章读取当前相容历史。第四篇一份通关、两个人的总结。","guard":"关闭谢幕和达成主线分开，阅读往事不添一份功绩，未达成的条件不在回看中泄露。","src":"L9 L10","chap":"31 50 71 88","pack":"LAR"},{"id":"R20","form":"科研与工程","group":"主动操作","title":"什么时候才算拥有一种能力","example":"STL 包内 NASA 工程研究把开办扣点、持续期、到期加成与后续分支分开。另有一项由指令激活、不可手动选择的倒计时。","adapt":"把出资、研究完成、工场采用和实际可用分开。帝国研究院有成果可以改变核验，公共工程部仍须建设和验收。","guard":"原例的天数与点数不移植。倒计时条存在不证明它可以点击，也不证明任务成功。","src":"S1 S2","chap":"04 17 18 19","pack":"STL"},{"id":"R21","form":"会议与事件链","group":"路线","title":"让一场大会前后都有事可做","example":"STL 包内 TER 的会议事件切入专用树。树上一个节点完成后改变内部力量，触发另一事件，回应又预约十天后的下一幕。","adapt":"卡拉成立会议可用事件回答纲领问题，后续将各地实际决定送回来。1037 年全国大会按原规则收束，可从开幕前的处境与会后记录形成呼应。","guard":"只借动作顺序。两场大会不同，不能给只读尾声另加治理，也不应把每次会谈都变成一次换树。","src":"S3 S4 S5 S6","chap":"57 62 71 74","pack":"STL"},{"id":"R22","form":"地区追踪","group":"结果","title":"同一后果在不同地方继续发展","example":"STL 包内 SWRW 的重建脚本按周期、地区与条件更新稳定和经济记录。专题分别读两项状态，有地区和身份条件。","adapt":"一份全国性法律可以在二十城先后落地。城市用已知事实解释差异，普通家庭用账单或上工安排表现变化。","guard":"诺岚已有真实雇约、工日与价格计算。不能再套第二套地方惩罚。专题打开与否不改变经济。","src":"S7 S8","chap":"14 16 18 21 92","pack":"STL"},{"id":"R23","form":"地图决议","group":"操作界面","title":"选中地点，再决定是否办事","example":"广东地图按钮设置所选地区，相关决议读取该地区，分别检查显示、上限和成本，再对选中地区生效。","adapt":"玩家可从白榆点一次看到运力和受阻情况。要调车，再确认具体项目、目标和现时条件。温特看城市和亲自到访也分开。","guard":"仅看地图不扣费。确认前换城、换人或失权，必须重新核目标，不能把原来的授权带过去。","src":"T27 T28","chap":"05 19 82 84","pack":"TNO"},{"id":"R24","form":"条件文本","group":"信息与选择","title":"一段说明按事实拼出几句","example":"广东脚本按稳定、局势和政治影响等变量分别决定是否有一段文字可用。","adapt":"把共用事实、收件人的已知材料、当事人的解释和可选行动分开写。它们可以独立变化。","guard":"先检查知情，再选用文字。仅按后台数值拼接容易从句尾、人名或缺项推知秘密。","src":"T29","chap":"05 16 18 30 59","pack":"TNO"},{"id":"R25","form":"隐藏事件","group":"结果","title":"程序有事办，玩家可以不用点","example":"广东有一个隐藏事件在相关局势持续时再次预约自己，条件改变时取消相应任务。","adapt":"日常补件、月底汇总或已受理协议的普通跟进可由后台处理。只在需作新的决定或获知重要结果时打断。","guard":"隐藏事件不等于可以代答。必须有停止条件，读档、恢复、清除任务时不能留下第二条相同预约。","src":"T30","chap":"05 19 35 52 67","pack":"TNO"},{"id":"R26","form":"周期更新","group":"结果","title":"哪些事每天做，哪些事月底再看","example":"广东按周和按月调用不同更新，月度包含经济记录、图表、人口和研究等，另有局势检查。","adapt":"按真实日期更新经济和机构，按角色渠道发报告。生活篇一个行动日可以代表一周安排，一次交易仍发生在自己的日期。","guard":"不能把一次购物复制七天，或让一项固定签署等到下个月才生效。","src":"T31","chap":"01 27 35 79 80","pack":"TNO"},{"id":"R27","form":"成就与记录","group":"结果","title":"先分资格，再判断实际结果","example":"LAR 成就脚本分别写开局适用条件和达成事实，有的看已经留下的记录，有的检查当下的外部关系。","adapt":"用同样的区分审查角色通关、本分支有效经历和全局已见记录。前两者由当前历史判定。","guard":"仅借判断思路。没有为诺岚新增成就系统，不能通过可见成就把隐藏主线列成待办。","src":"L11","chap":"01 31 50","pack":"LAR"},{"id":"R28","form":"多选项事件","group":"信息与选择","title":"同一专题里，日常推进和关键取舍轮流发生","example":"TNO 中国线提升教育的一项决议引出 chi.97。事件三种选择分别改变科研、治理或工业方面的变量，各自更新对应修正。","adapt":"适合把确实冲突的资源用途放进一次取舍。公主决定先处理哪个瓶颈，另一处问题留给本人之后跟进。","guard":"不要直接套用模组的收益、按钮个数或重复频率。两个选择若只差一段无人依赖的措辞，可以把重心放回人物表达。","src":"T3 T5 T32","chap":"05 18 29 30","pack":"TNO"},{"id":"R29","form":"常驻经济面板","group":"操作界面","title":"没有急件的三年，玩家能主动做什么","example":"TNO 经济界面的央行政策选择器有展开和选择处理。赤字货币化滑块另查赤字与上下限，后台读取该比例计算相关影响。消费品调整也有独立的操作代价。","adapt":"全面管理允许平日主动拟调政策利率、预算、国债、货币发行和银行监管。先看现状和限制，再提交，生效后查实绩。其他篇按薪资、供给和履约接收结果。","guard":"参考的是主动性与反馈，五项范围按诺岚第 23 章。完全托管不用打开面板，宏观调控有需要才用通俗文字说明得失。","src":"T33 T34 T35 T36 T41 T42","chap":"03 06 23 24","pack":"TNO"},{"id":"R30","form":"读数与实际操作","group":"操作界面","title":"看见利率，能不能直接改它","example":"TNO 文件有利率显示和升降控件定义，简中值位置有固定示例。国债计息另有基础、评级、修正和债务计算。在本机本体的 scripted_guis 中未检出这两个升降按钮同名的点击处理。","adapt":"诺岚已有直接拟调政策利率的规定。建议用三笔账检查体验，旧固定借款照旧，生效后比较新签和续借。企业是否真正借到、工人是否发薪另算。","guard":"控件定义和说明不足以证明本机 TNO 可直接按这两键调息。也不能据一次静态未命中断言所有版本、路径都不可调。","src":"T37 T38 T39 T40","chap":"03 06 23 24","pack":"TNO"}],"src":{"H1":{"pack":"HOI4","path":"common/national_focus/generic.txt","span":"1004-1022","keyword":"id = industrial_effort","line":1005},"H2":{"pack":"HOI4","path":"common/national_focus/generic.txt","span":"1065-1074","keyword":"prerequisite","line":1068},"H3":{"pack":"HOI4","path":"common/national_focus/generic.txt","span":"390-424","keyword":"mutually_exclusive","line":394},"H4":{"pack":"HOI4","path":"common/decisions/_generic_decisions.txt","span":"65-102","keyword":"improved_worker_conditions","line":65},"H5":{"pack":"HOI4","path":"common/decisions/WTT_border_conflicts.txt","span":"278-316","keyword":"timeout_effect","line":305},"H6":{"pack":"HOI4","path":"events/Germany.txt","span":"9-119","keyword":"news.36","line":113},"H7":{"pack":"HOI4","path":"events/NewsEvents.txt","span":"1287-1324","keyword":"news.36","line":1288},"H8":{"pack":"HOI4","path":"events/Germany.txt","span":"128-200","keyword":"germany.5","line":129},"T1":{"pack":"TNO","path":"common/national_focus/tno_CHI_shared.txt","span":"17-44","keyword":"CHI_education_tick","line":41},"T2":{"pack":"TNO","path":"common/decisions/TNO_chinese_decisions.txt","span":"1487-1536","keyword":"CHI_education_tick","line":1488},"T3":{"pack":"TNO","path":"common/decisions/TNO_chinese_decisions.txt","span":"1538-1585","keyword":"CHI_increase_Education_Efficiency","line":1538},"T4":{"pack":"TNO","path":"events/TNO_China.txt","span":"260-275","keyword":"chi.12","line":261},"T5":{"pack":"TNO","path":"events/TNO_China.txt","span":"1782-1798","keyword":"chi.97","line":1783},"T6":{"pack":"简中","path":"localisation/simp_chinese/TNO_China_l_simp_chinese.yml","span":"447-447","keyword":"chi.97.t","line":447},"T7":{"pack":"TNO","path":"common/national_focus/TNO_Guangdong_shared.txt","span":"692-718","keyword":"legco_introduce_ordinance","line":714},"T8":{"pack":"TNO","path":"common/national_focus/TNO_Guangdong_shared.txt","span":"721-750","keyword":"GNG_legco_change_votes","line":749},"T9":{"pack":"TNO","path":"common/scripted_effects/TNO_Guangdong_scripted_effects.txt","span":"10319-10347","keyword":"legco_ordinance_vote_start","line":10326},"T10":{"pack":"TNO","path":"common/scripted_effects/TNO_Guangdong_scripted_effects.txt","span":"10385-10436","keyword":"GNG_pass_ordinance","line":10396},"T11":{"pack":"TNO","path":"common/scripted_effects/TNO_Guangdong_scripted_effects.txt","span":"9015-9065","keyword":"GNG_stall_ordinance","line":9033},"T12":{"pack":"TNO","path":"events/TNO_Guangdong.txt","span":"3363-3395","keyword":"guangdong.139","line":3364},"T13":{"pack":"TNO","path":"events/TNO_Guangdong.txt","span":"1044-1059","keyword":"guangdong.46","line":1045},"T14":{"pack":"简中","path":"localisation/simp_chinese/TNO_Guangdong_l_simp_chinese.yml","span":"823-826","keyword":"guangdong.140.t","line":826},"T15":{"pack":"TNO","path":"events/TNO_Oil_Crisis.txt","span":"128-202","keyword":"oil_crisis_full_swing","line":140},"T16":{"pack":"TNO","path":"events/TNO_Guangdong.txt","span":"4241-4266","keyword":"GNG_oil_crisis_effects","line":4254},"T17":{"pack":"TNO","path":"common/scripted_effects/TNO_Guangdong_scripted_effects.txt","span":"23141-23176","keyword":"GNG_legco_faction_in_power","line":23163},"T18":{"pack":"TNO","path":"events/TNO_China.txt","span":"6068-6093","keyword":"CHI_reload_tree","line":6084},"T19":{"pack":"TNO","path":"events/TNO_China.txt","span":"6095-6127","keyword":"complete_national_focus","line":6114},"T20":{"pack":"TNO","path":"events/TNO_Guangdong.txt","span":"3298-3322","keyword":"load_focus_tree","line":3304},"T21":{"pack":"TNO","path":"common/national_focus/tno_CHI_shared.txt","span":"1489-1506","keyword":"add_timed_idea","line":1497},"T22":{"pack":"TNO","path":"common/national_focus/tno_CHI_shared.txt","span":"3684-3701","keyword":"swap_ideas","line":3692},"T23":{"pack":"TNO","path":"common/scripted_guis/TNO_GNG_Economy_GUI.txt","span":"241-272","keyword":"GNG_draw_graphs","line":244},"T24":{"pack":"TNO","path":"common/scripted_guis/TNO_alertbar.txt","span":"1-27","keyword":"TNO_alerts","line":10},"T25":{"pack":"TNO","path":"common/scripted_guis/TNO_Super_Events.txt","span":"1-36","keyword":"TNO_super_event_option_effect","line":34},"T26":{"pack":"TNO","path":"common/scripted_effects/TNO_super_events_scripted_effect.txt","span":"63-118","keyword":"TNO_super_event_option_effect","line":70},"L1":{"pack":"LAR","path":"common/national_focus/tnolar_CHI_shared.txt","span":"2241-2264","keyword":"CHI_Oil_Crisis_distribute_food","line":2260},"L2":{"pack":"LAR","path":"common/national_focus/tnolar_CHI_shared.txt","span":"2379-2397","keyword":"CHI_Oil_Crisis_distribute_food","line":2394},"L3":{"pack":"LAR","path":"common/decisions/TNOLAR_chinese_decisions.txt","span":"3622-3676","keyword":"CHI_Oil_Crisis_distribute_food","line":3622},"L4":{"pack":"LAR","path":"common/scripted_guis/TNOLAR_CHI_Table_GUI.txt","span":"48-99","keyword":"confirm_lock_button_click","line":69},"L5":{"pack":"LAR","path":"events/TNOLAR_WorldEvents.txt","span":"12-63","keyword":"TNOLAR_WORLD.1","line":13},"L6":{"pack":"LAR","path":"events/TNOLAR_China.txt","span":"1818-1840","keyword":"TNOLAR_china_war_prepare_tree","line":1833},"L7":{"pack":"LAR","path":"events/TNOLAR_China.txt","span":"2494-2521","keyword":"TNOLAR_china_war_tree","line":2508},"L8":{"pack":"LAR","path":"common/national_focus/tnolar_CHI.txt","span":"5-47","keyword":"TNOLAR_china_war_prepare_tree","line":20},"L9":{"pack":"LAR","path":"events/TNOLAR_China.txt","span":"4808-4822","keyword":"TNOLAR_Country_Closing_Screen_Show","line":4818},"L10":{"pack":"LAR","path":"common/scripted_guis/TNOLAR_Country_Closing_Screen.txt","span":"1-47","keyword":"epilogue_visible","line":18},"S1":{"pack":"STL","path":"common/decisions/NASA.txt","span":"669-702","keyword":"USA_GLN_Research_Improved_Engineering","line":669},"S2":{"pack":"STL","path":"common/decisions/NASA.txt","span":"566-582","keyword":"USA_GLN_NASA_Ares_Landing_Mission","line":566},"S3":{"pack":"STL","path":"events/TER_CPC_party_congress.txt","span":"3-16","keyword":"load_focus_tree","line":14},"S4":{"pack":"STL","path":"common/national_focus/TER_CPC_0_generic.txt","span":"14-25","keyword":"CPC_eighth_national_congress_tree","line":15},"S5":{"pack":"STL","path":"common/national_focus/TER_CPC_1p_8th_congress.txt","span":"172-193","keyword":"CPC_8th_congress.6","line":189},"S6":{"pack":"STL","path":"events/TER_CPC_party_congress.txt","span":"74-90","keyword":"CPC_8th_congress.19","line":86},"S7":{"pack":"STL","path":"common/on_actions/SWRW_reconstruction_on_actions.txt","span":"1-82","keyword":"rc_stability_decay","line":49},"S8":{"pack":"STL","path":"common/scripted_guis/SWRW_CE_RUS_reconstruction.txt","span":"1-27","keyword":"rc_econ_display","line":18},"T27":{"pack":"TNO","path":"common/scripted_guis/TNO_GNG_Map_GUI.txt","span":"1-24","keyword":"GNG_map_selected_state","line":14},"T28":{"pack":"TNO","path":"common/decisions/TNO_Guangdong_decisions.txt","span":"1598-1647","keyword":"var:GNG_map_selected_state","line":1641},"T29":{"pack":"TNO","path":"common/scripted_localisation/TNO_Guangdong_scripted_loc.txt","span":"1-31","keyword":"GetGNGStatusStab","line":4},"T30":{"pack":"TNO","path":"events/TNO_Guangdong.txt","span":"4580-4627","keyword":"guangdong_commonRiots.0","line":4581},"T31":{"pack":"TNO","path":"common/on_actions/TNO_Guangdong_on_actions.txt","span":"163-184","keyword":"GNG_econ_graph_monthly_tick","line":178},"T32":{"pack":"TNO","path":"events/TNO_China.txt","span":"1793-1813","keyword":"chi.97.c","line":1807},"L11":{"pack":"LAR","path":"common/achievements/01_TNOLAR_achievements_BP.txt","span":"1-40","keyword":"possible","line":8},"T33":{"pack":"TNO","path":"common/scripted_guis/TNO_economy.txt","span":"987-1048","keyword":"Econ_deficit_monetization_slider_left_click","line":987},"T34":{"pack":"TNO","path":"common/scripted_guis/TNO_economy.txt","span":"1050-1061","keyword":"centralBank_policyDisplay_selector_click","line":1050},"T35":{"pack":"TNO","path":"common/scripted_guis/TNO_economy.txt","span":"2962-2988","keyword":"central_bank_policy_btn_click","line":2977},"T36":{"pack":"TNO","path":"common/scripted_effects/TNO_economy_backend_scripted_effects.txt","span":"3571-3594","keyword":"deficit_monetization_pct","line":3576},"T37":{"pack":"TNO","path":"common/scripted_effects/TNO_economy_backend_scripted_effects.txt","span":"3448-3472","keyword":"interest_rate_from_credit_rating","line":3449},"T38":{"pack":"TNO","path":"interface/TNO_countryeconomyview.gui","span":"1677-1687","keyword":"interest_rates_value","line":1678},"T39":{"pack":"TNO","path":"interface/TNO_countryeconomyview.gui","span":"8989-9032","keyword":"econ_tab_actions_interest_rates_raise","line":9015},"T40":{"pack":"简中","path":"localisation/simp_chinese/TNO_economy_l_simp_chinese.yml","span":"373-378","keyword":"econ_tab_action_interest_rates_value","line":376},"T41":{"pack":"TNO","path":"common/scripted_guis/TNO_economy.txt","span":"620-628","keyword":"Econ_consumer_goods_slider_left_click","line":620},"T42":{"pack":"TNO","path":"common/scripted_effects/TNO_economy_backend_scripted_effects.txt","span":"4759-4780","keyword":"selected_central_bank_id","line":4762}},"versions":{"HOI4":"1.20.2.1","TNO":"1.10.0c · 目标 1.20.*","简中":"1.10.0cCN · 目标 1.*","LAR":"1.0.0g · 目标 1.19.*","STL":"1.3.0a · 目标 1.19.*"},"filecount":40,"questions":[{"rank":"先定","name":"什么才是必须保留的依据","conflict":"奥斯温确实因为一篇报道下令。如果只记“他查了”，卡拉可以让报道根本不存在。如果锁整版，她连别的来信都没法选。","suggest":"逐项注明原决定究竟用到事实、某人署名、某句原话、某份原件还是其中一个足够的条件。只约束决定当时确实依赖的部分。需要原件时保留原件。","test":"删掉一个形容词就让后篇重打，范围过大。删掉皇帝亲口引用的唯一证据却照样核查，范围过小。","chap":"05 18 30 31 59","case":"news","owner":"总策划与内容"},{"rank":"先定","name":"后玩的一篇要改坏以前的经历，何时告诉玩家","conflict":"执行办法通常直接替换。可一旦它推迟了唯一的来函，另一篇已经出现的关键相遇就可能失去前提。过早预告会泄密，太晚告知会让人白玩。","suggest":"尽量在编排时保证普通选项都相容。确实发生关键冲突时，在仍能收回、已知影响可说明的最后决定前提示。允许保留原记录。未见秘密只在分支层说明已完成经历受影响，不写原因。按原有权限找改选节点。","test":"普通代答经常弹框，或一看警告就知道隐藏剧情，都应退回改写。变动只在随机结果后才能确定时，先保留分歧前有效节点，事后再把受影响部分讲清。","chap":"15 30 31 47 52","case":"rail","owner":"总策划与技术"},{"rank":"先定","name":"经济事实要细到哪一笔","conflict":"只有总额会把“在路上”误作“已到家”。每月每户都相同又会使后篇无法经营。","suggest":"指定正式债务与剩余义务、关键选择依赖的付款、重要交付和实际领到的部分。若只要求某日以前足额，可指定这个条件。若签收条本身入戏，就保留原数、对象和日期。其他数值按各篇运行。","test":"同一收条在两篇有两个金额就太松。某户少买一块布便使全国预算无法相容就太紧。若无合法资金来源仍能保留支付，须回查上游。","chap":"03 23 27 30 50 65 67 85","case":"aid","owner":"策略组、生活组与经济专项"},{"rank":"排期前","name":"白榆敲门需要哪份当地依据","conflict":"公主教学必做，档案员必来，玩家可反向体验。若把整套行政成绩都写成敲门的前提，公主的自由会被迫缩成一条路。","suggest":"由两组先列白榆当日需要的最少有效材料，再列影响问话和体验的补件。按最慢合法办理时间倒排最早可敲门日。必须亲自启动的行政教学仍保留。","test":"最慢合法路径赶不上门，或先玩第四篇后只能自动跳过公主教学，说明排期不合格。不要用虚构文件、移庆典或推迟所有人开局缝补。","chap":"29 30 74 75 80","case":"door","owner":"总策划、策略组与生活组"},{"rank":"排期前","name":"五个科研槽，谁留下主持署名","conflict":"兄妹两篇都能安排全部课题，奇数时当前角色多主持一项。两篇如果各自固定三份署名，就会产生冲突。","suggest":"操作份额沿用各篇规则。普通课题不在前篇提前写死另一人的永久署名。若指定项目已在重要文书中写明主持者，保留该任期。换人记真实交接，空余项目再分，无法同时满足时交裁决。其他篇无操作需求时不新增选择。","test":"五项署名全已固定且与新篇主持名额冲突，建议只能揭示冲突，不能两头都满足。必须决定是调整分配规则，还是少指定姓名。","chap":"02 17 30 51 54","case":"rail","owner":"策略组与总策划"},{"rank":"排期前","name":"家属同意的范围，什么时候第一次写死","conflict":"卡拉篇先演会后谈话，第四篇后玩才出现详细委托过程。若前者已坐实越权，后者再给出相反事实就会冲突。","suggest":"先分“是否越权”和“卡拉是否有依据知道”。未核实就让她追问。要保留尖锐批评的版本，事先明确它依赖的事实和送达路径。温特仍决定如何解释与回访。","test":"只因选议会就必定斥责，或只因选法院就必定赞同。后来交卷顺利，先前风险告知却被自动补成充分。","chap":"43 44 69 76 88","case":"hearing","owner":"卡拉分策划、生活组与总策划"},{"rank":"排期前","name":"固定政治压迫怎样承认玩家真实政策","conflict":"共同历程里有一次严重压迫。前篇可能一直保护公开活动。把所有路径都归咎同一道皇令，会直接否定玩家政治选择。","suggest":"分别列出各条历史中实际具权限的机关、对象、处置依据、通知范围、损失和恢复路径。先试最宽缓与最严厉两端，无法成立就退回剧情设计。","test":"找不到合法或已明确的剧情依据，却用“全国关注上涨”生成一份相反御令。切换组织形态还清空旧成绩。","chap":"59 64 66 69 74","case":"risk","owner":"策略组与总策划"},{"rank":"实现前","name":"第十四城与截止同刻，收到回报前怎么办","conflict":"两种口径在边界上结论相反。依本地正式表决时刻可能足额，依中央收讫时刻可能逾期。另有截止点本身是否计入的问题。","suggest":"建议判定地方资格看依法完成的正式表决，截止时刻计入。御前办理仍查收到的有效材料。迟到凭证只确认既有事实。若剧情要以收讫为准，须明写并给玩家可预见的送达时间。","test":"分别试截止前、同刻、后一分，再分别让回报早晚到。出现已永久失败又自动签署，或收两次回报算两座城，均不可接受。","chap":"08 38 51 52","case":"law","owner":"策略组、总策划与技术"},{"rank":"实现前","name":"同刻反制、承诺到期和待亲署","conflict":"同刻先弹出来的问题，并不必然先取得法律效果。双方都能阻断对方时，先读哪一窗不该决定输赢。","suggest":"无因果先后的对抗建议先取同一时刻已成立条件，依据专项允许的阻断方式同时核验。双方有不可调和的权力冲突时预写僵局或上级裁定。亲署时复查必须持续的资格，承诺按原文规定的动作验收。","test":"换槽、快进或读档就改变胜者。筹备已经结束就默认签署。把“已寄出”和“已送达”的期限混用。","chap":"19 39 48 49 52","case":"power","owner":"总策划、策略组与技术"},{"rank":"实现前","name":"旧篇原报、当前分支与人物回忆出现不同文字","conflict":"本人重选后可能有不同的月账和普通回复。用新文本覆盖旧原报会伪造记录，将两份记录混排又会让玩家误解。","suggest":"回看原游玩保留当时记录。当前分支的叙述按有效事实和版本重作，指定共同文书仍保持一致。若同一原件有两版，先查是否真有更正或分支，不能只换标题糊过去。","test":"旧篇工资被改，当前履约却引用另一个世界的收条。搜索、按钮或标题暴露未送达的新版。","chap":"05 30 31 35 50 59","case":"news","owner":"内容、总策划与技术"},{"rank":"实现前","name":"交接跨年，谁继续办理必要开支","conflict":"兄妹停止操作后，卡拉和生活篇仍在前进。预算已送审未获批、旧合同到期和新项目尚未批准是不同情况。","suggest":"延续有明确合同与法源的日常义务。尚无依据的新增支出不凭空批准。预算未决时的法定续办人、临时支付范围和首个受影响日期交专项决定。","test":"新政府靠重开一轮国策解决一切，或者把旧欠和合法的在建工程也一并抹去。","chap":"03 09 42 50 51 71","case":"end","owner":"总策划与策略组"},{"rank":"编剧前","name":"第四篇哪些阶段交给玩家，怎样结束","conflict":"听证是高潮，代投过家属票的人也许早知道胜案。若把投票当作第四篇唯一目标，迟玩的玩家会失去最重要的亲历。","suggest":"把开门、关键委托、听证整周和隔年重逢分别作为可操作时期的候选依据。每段只在确有新行动时交接。把篇末条件建立在两人的必要经历上，具体日子和门槛留给总策划。","test":"提前知道票意就只剩回放。每个阶段都要求满好感、全部支线或每周打卡，甚至用婚礼当作本篇必须先达成的条件。","chap":"50 75 79 80 88 92","case":"home","owner":"总策划与生活组"}],"dates":[{"date":"1028 年 1 月 1 日","kind":"确定","title":"三篇策略的同一起点","detail":"奥斯温面对积压政务，伊蕾娜受托调查两城试办，卡拉接下小报和未完成的书稿。后玩的角色也从当时能取得的资料开始。","chap":"01 29 58 74","case":"school"},{"date":"1028 年 2 月 5 至 19 日","kind":"窗口","title":"第一次授权","detail":"以 12 日为中心看实际生效日。御前减压、次槽开放与公主取得主持权共用同一时刻。卡拉的进度独立。","chap":"02 15 29 74","case":"school"},{"date":"1028 年 6 月 18 日","kind":"确定","title":"黄金年代","detail":"卡在转段时点刚完成的国策先结算，随后只补齐还缺的三家基础机构。常设监察在此后另办。","chap":"02 16 23 34 52 74","case":"risk"},{"date":"1028 年 7 月 16 日以后","kind":"待排","title":"白榆的敲门声","detail":"只确定在此以后。核对当地实际生效且已送达的依据。第四篇先玩也不跳过伊蕾娜本人的行政教学。","chap":"29 75 79 88","case":"door"},{"date":"1028 年 10 月至入冬","kind":"确定与窗口","title":"初版、追悼与间接往来","detail":"10 月 16 日初版刊行，23 日十三周年追悼。入冬因救济与劳动问题间接接触。此时尚未正式会见公主。","chap":"58 68 74","case":"news"},{"date":"1029 年","kind":"窗口","title":"公主会见卡拉，第一场运动","detail":"春季见面，与 5 月大选的先后未定。下半年铎林教学罢工，保留工会已争得的让步。","chap":"08 66 68 74","case":"strike"},{"date":"1030 至 1031 年","kind":"窗口与条件","title":"思想、修宪和组织各有来路","detail":"1030 年 10 月 23 日前后独立出现第九种思想。1031 年 6 月 18 日前后开放可选设相。下半年政治组织成立才给卡拉第二个全速槽。","chap":"12 38 57 61 74","case":"law"},{"date":"1032 年","kind":"窗口","title":"第二场运动与御前会面","detail":"上半年跨城联合，年中正式会见皇帝并有会后私谈。11 月 16 日当日还没有兄妹首次重大政治冲突。","chap":"66 68 74","case":"strike"},{"date":"1032 年末至 1033 年","kind":"窗口","title":"首次重大分歧、换届和金融危机","detail":"分歧在 1032 年末至 1033 年初。1033 年 5 月第二次大选，后半年必经金融危机。先看旧制度及存量合同。","chap":"20 23 24 74","case":"risk"},{"date":"1034 年","kind":"窗口","title":"第三场运动、严重压迫与反对票","detail":"上半年全国劳动权益运动有实际成果。下半年政治压迫，冬季工会否决联合政治倡议。后来的合作不抹去它。","chap":"57 64 66 74","case":"strike"},{"date":"1035 年春至秋","kind":"条件与窗口","title":"倒阁可以不发生，听证仍要来","detail":"整届不信任须有相关制度与合法程序。卡拉恢复公开活动，年中修订或再版，10 月 23 日二十周年。","chap":"41 53 58 64 74","case":"power"},{"date":"1035 年 11 月 2 至 8 日","kind":"确定","title":"生活篇整周，听证四天三会","detail":"2 日周一准备，3、4 日开会，5 日休会，6 日复会，7、8 日是会后生活。既有危机内部只在规定会期暂停，非整周。","chap":"44 53 69 74 79","case":"hearing"},{"date":"1035 年复会后","kind":"有条件","title":"两令冲突的最早可能","detail":"若续查、皇帝签封存且两令都到御前档案官，以后到者为准。旧危机接续。其他路径的后续政治冲突另有来由。","chap":"45 47 53 74","case":"power"},{"date":"1036 年下半年","kind":"基准可浮动","title":"两篇共用的皇位交接","detail":"11 月 19 日夜为基准。亲署停止自由治理，法定手续与文书时刻取较晚者。实际交接和得知消息分开。","chap":"42 50 74","case":"end"},{"date":"1037 年 5 月至 10 月","kind":"确定与条件","title":"换届与大会开幕","detail":"5 月全国大选。全国联合主线在 10 月 16 日大会开幕，当刻结束常规操作。报告、提名与演说按实际经历谢幕。","chap":"57 71 72 74","case":"end"},{"date":"第四篇收束与共同终章","kind":"待排","title":"四段国界与五份生涯","detail":"同一相容历史中四篇通关可看普通共同终章，四条真正主线另解锁真结局。第四篇具体条件、共同终章日期尚待确定。","chap":"01 31 50 88 92","case":"end"}]}</script>
+<script>"use strict";
+/* 所有输入都指向研究样例。这里不读写游戏记录。 */
+const Lab = (() => {
+ const box=(kind,head,before,now,after,caution,caseId)=>({kind,head,before,now,after,caution,caseId});
+ const input=(name,options,d=0)=>({name,options,d});
+ const scenes={
+  rail:{name:"一条铁路",heading:"火车通了。没药还会在街角遇见那个人吗？",brief:"先玩第四篇，没药因交通不便绕路。后来扮演伊蕾娜，在旧历史留白处把工程提前。试着只改一个条件。",source:"第 31 章的相遇例 · 出行动机为对照设定",chapter:"04 25 30 31 83 84",inputs:[input("那天的铁路",["只通货运","有客车，赶不上","有客车，赶得上"]),input("绕路的来由",["没车是唯一原因","另有已记录的约定"]),input("街角那一幕",["关键相识","一句背景"])],
+   run(a,b,c){
+    const service=["矿车已经开行，旅客仍没有可乘的班次。","客运开行了。她赶不上当天这班车。","客车已经开行。当天有一班她确实赶得上。"][a];
+    const alt=b?"原记录还有一项必须绕路去办的约定。":"原记录明确说她因无合适的车才绕路。";
+    const note="“可以乘车”不等于“已经乘车”。仅当原经过真的失去了唯一依据，才继续查相遇与此后的关系。";
+    if(a<2)return box("keep","原来的绕路仍然说得通",service,alt,"沿用她的行程和已经发生的事。货运效果只在实际受益的运输环节结算。",note,'rail');
+    if(b)return box("adapt","车开了，约定还在",service,alt,"按原有约定保留行程。若文字提到无车，修正交通说明。不要替她买票或改约。",note,'rail');
+    if(c)return box("adapt","只需改掉一处背景",service,alt,"没有关键相遇、付款或承诺依赖这句话。调整不再成立的说明，保留有效通关。",note,'rail');
+    return box("review","从相遇之前复核这段经历",service,alt,"这次相识及依赖它的承诺失去前提。原历史保留，受影响部分从此前有效节点接续。别篇只查实际波及之处。",note,'rail');
+   }},
+  school:{name:"一份清册",heading:"只是慢了两份，为什么会改到前篇？",brief:"分歧前办完 30 份。旧办法每天 10 份，新办法每天 8 份，过五天看御前当时需要什么。三个条件均为研究假设。",source:"第 06 章第 130 组的延伸 · 演示数值，不是游戏门槛",chapter:"18 29 30 31",inputs:[input("本人所选办法",["每天 8 份","每天 10 份","每天 12 份"]),input("当时唯一需要",["至少 60 份","至少 75 份","一份指定的原件"],1),input("原件送达",["尚未送达","已经送达"],0)],
+   run(a,b,c){
+    const per=8+a*2,n=30+per*5,need=[60,75][b],ok=b===2?!!c:n>=need;
+    return box(ok?'keep':'review',ok?"旧决定的条件依然成立":"旧决定缺了一项必要依据","旧篇当时共办成 80 份。保留已完成的 30 份，新办法取代旧办法。","本篇共 "+n+" 份。"+(b===2?(c?"指定原件已经按时送达。":"总数再多也不能证明指定原件到了。"):"当时要求至少 "+need+" 份，"+(ok?"数量足够。":"还差 "+(need-n)+" 份。")),ok?"直接用本篇效果。旧篇留原账，不另发奖励，也不要求重选。":"查明有没有当时真实合法的补救。没有就保护旧决定，若确需改动，回到允许改选的节点。","这里展示后台试算。本人国策进度、下一问阈值和无权知道的事情不能显示在正式玩家界面。",'school');
+   }},
+  door:{name:"一声敲门",heading:"先登记，后来才发文，会不会登记两遍？",brief:"玩家可以先经历白榆上门，再回到公主早期教学。下列来函只影响普通问话，地方的必要依据另看。",source:"第 06 章第 108 组 · 敲门日与文书尚未排定",chapter:"29 30 31 75 88",inputs:[input("玩家先到哪里",["先到第四篇","先到公主篇"]),input("上门那天",["材料齐备","仅补函未到","唯一依据未到"],1)],
+   run(a,b){
+    const prior=a?"先亲自启动户籍整理，地方收到并依法办理以后才上门。":"先在白榆登记，系统已经按当时的依据处理了必要政务。";
+    const now=a?"来到第四篇后，没药开门，温特填表。":"回到公主篇仍须亲自启动教学。可以换普通执行办法。";
+    const note="上门必有，谁先玩不决定公文是否按时抵达。身份登记不会使先前的家属票失效。";
+    if(b===2)return box('review',a?"先解决排期，不能拿未来的文件敲门":"原来的开门经历缺了必要依据",prior,"假设已走到拟定的上门日，白榆仍无合法执行依据。",a?"在同一组日期下不能开场。要核最慢送达和最早上门日，不移动其他共同纪念日。":"检查改变来源和受影响的原经历。不能倒填文书。优先让各普通教学选项都能满足合法窗口。",note,'door');
+    return box(b?'adapt':'keep',a?"登记只做一次":"亲自办一次政务，不重办那次登记",prior,now,b?"档案员不能引用未到的补函。上门与重要答复照旧。":"材料都到了。按已知内容提问，一次登记、一次好感教学。",note,'door');
+   }},
+  hearing:{name:"家属一票",heading:"签下意见以后，哪一步才让局势改变？",brief:"从同一份家属意见出发，看宣读、御前选择和档案官收件怎样接续。这里只比较合法路径，不提供修改游戏存档的操作。",source:"第 44、45、53 章 · 以 46 人全员投有效票为例",chapter:"44 45 47 53 69 79",inputs:[input("预交意见",["交法院","议会续查"],1),input("处于哪一步",["已签未读","宣读，待答","接受调卷","本案特许","封存，未齐","两令都到"],4),input("听证前",["无既有危机","已有倒阁危机"])],
+   run(a,b,c){
+    const pre="温特亲自签交一份意见。议员先唱 23∶23，伊蕾娜在未知票意时援例。复核宣读后为 24∶23。";
+    const before=c?"原有危机在听证会期暂停内部推进，外部义务继续。":"此前没有倒阁引起的危机。";
+    const closing=c?"旧危机仍按已有进度和手续继续。":"没有因这次调卷产生两令冲突。";
+    const rule="首次必须由玩家替温特作答。改票只在第四篇温特预交或重玩首次提交节点时确认另开历史。";
+    if(b===0)return box('wait',"密封着，谁都不能多投一票",before,"此刻只完成预交。尚未唱票、援例或宣读。伊蕾娜和卡拉不能依据票意行动。","存读档仍保留原意见和保密状态。等复会程序继续，不能重复预交。",rule,'hearing');
+    if(!a)return box('keep',"法院案获胜，不问御前三选一",before,pre,"按承诺照单移交，另查认定、赔偿与拨款。"+closing,rule,'hearing');
+    if(b===1)return box('wait',"胜案已经公开，还须等御前答复",before,pre,"议会续查。御前收到决议后，才面对接受、特许和封存三种立场。",rule,'hearing');
+    if(b===2||b===3)return box('keep',b===2?"直接调卷，保留这次授权理由":"特许本案，不写成永久通例",before,pre,(b===2?"承认本次议会决议可直接办理。":"由皇帝另签本案移交令。")+closing,rule,'hearing');
+    if(b===4)return box('wait',"封存令已签，尚未形成两令冲突",before,pre,"两道正式文书尚未都送达御前档案官。换篇不会加速送达。"+(c?"原危机继续。":""),rule,'hearing');
+    return box('change',c?"原危机进入新阶段，只接管一次":"以较晚的送达时刻开始这次危机",before,"议会续查获胜，调卷决议和封存令均已送达御前档案官。","兄妹在此事上决裂。后来交卷可以和解这件事，不能抹去已经发生的政治决裂。"+(c?"沿用原有进度、消耗和状态。":""),rule,'power');
+   }},
+  money:{name:"互助金",heading:"乙会收到 80，家庭能花多少？",brief:"甲会承诺 100。只看这一笔，没有别的资金来源。试着改变实际汇到数和原先指定的一次到户给付。",source:"第 06 章第 132 组 · 金额变体供研究",chapter:"27 30 35 65 66 67",inputs:[input("乙会实收",["40","80","100"],1),input("应保留的到户记录",["尚未发","已付 50","已付 80"],1),input("卡拉收到回单",["还没有","已收到"])],
+   run(a,b,c){
+    const bank=[40,80,100][a],paid=[0,50,80][b],rest=bank-paid;
+    const note="工会互助不替厂方还欠薪。政府救济、工资和互助分开。查看成果报告没有新交易。";
+    if(rest<0)return box("review","这组记录无法同时成立","保证 100，实际只汇来 "+bank+"。","旧签收须付 "+paid+"，缺 "+(-rest)+"。","查原来付这笔钱的真实来源。不能补造余额、拿承诺充钱、擅改旧收条，或让现金变成负数后继续。",note,"strike");
+    return box("keep",paid?"家庭实领 "+paid+"，乙会剩 "+rest:"乙会有钱了，家庭尚未领到","甲会承诺 100。乙会已收 "+bank+"，还有 "+(100-bank)+" 未到。","已收 "+bank+" ＝ 已发 "+paid+" ＋ 本笔留存 "+rest+"。未到款不能用。",c?"卡拉可按回单更新原报告，明确实付与获知日期。不能补发第二次。":"卡拉还不能从回单确认。实际账已经变化，消息迟到也不能把实领拖到明天。",note,'strike');
+   }},
+  news:{name:"一篇报道",heading:"报社想改稿，哪几个字必须留下？",brief:"奥斯温篇已经亲自要求核查工伤。卡拉篇回到发稿当天。假定这是作出决定的唯一材料。",source:"第 59 章的条件延伸 · 标题与署名影响为假设",chapter:"05 30 31 55 59 69",inputs:[input("原决定明确用到",["已刊事实","实名来源","标题原话"]),input("本人本次改动",["换标题","改匿名","撤稿","延迟至决定之后"])],
+   run(a,b){
+    const ok=b<2&&!(a===1&&b===1)&&!(a===2&&b===0);
+    return box(ok?"adapt":"review",ok?"让卡拉自己改稿":"被改掉的正是当时所需的依据",["御前只依赖已刊并送达的工伤事实。","原决定以这份实名陈述为必要依据。","皇帝在决定里逐字引用了原标题。"][a],["改写标题，事实与署名不变。","保留标题与事实，正文删去署名。","这期撤下唯一一份相关报道。","稿件仍在，却赶不上当时的决定。"][b],ok?"仍核公开授权。先前必要事实满足时保留原决定，普通部分在本人篇替换，不再结算一次传播。":"保留原来生效的关键内容。真要改，检查允许的节点和受影响的已完成经历，不用编造来信替它补上。","这是假定署名与标题变量彼此独立的练习。指定原件、公开许可和其他明确约束优先。",'news');
+   }}
+ };
+ const sequence=['伊卡生','伊生卡','卡伊生','卡生伊','生伊卡','生卡伊'];
+ const playnames={奥:"奥斯温篇",伊:"伊蕾娜篇",卡:"卡拉篇",生:"第四篇"};
+ function order(seq,railChange=false,revote=false){
+   if(!sequence.includes(seq)) throw Error('未知次序');
+   const done=new Set(), log=[], state={vote:'议会续查',history:1,register:0,teach:0,print:0};
+   for (const who of '奥'+seq) {
+    let text,check;
+    if(who==='奥'){
+      text="本例先正常走过听证。玩家在预交时替温特选议会续查，程序结束只计一票。";
+      check="假定御前已依一则工伤报道发起核查，旧报是当时的必要依据。其余细节留白。";
+    } else if (who==='伊') {
+      state.teach++;
+      text=done.has('生')?"虽已在白榆开过门，公主教学仍由玩家亲自发起。检查当地当日可用的依据。":"先亲自开启户籍整理。保留真正办到白榆的日期与权限，具体问话留给第四篇。";
+      check=done.has('卡')?"照本人已经刊出的有效材料核查。":"卡拉尚未亲自审稿。只保留本篇真正用到的报道内容。";
+      if(railChange) check+=done.has('生')?" 另案中，原街角相遇的唯一条件消失，复核第四篇从相遇开始的影响。":" 另案中客车已开，第四篇首次到来时按新条件安排相遇，不追认旧路。";
+    } else if (who==='卡') {
+      state.print++;
+      text="保留御前据以核查的内容与送达。普通部分可编辑，原传播不再发生一次。";
+      check=done.has('生')?"会后交谈依温特实际处理、且卡拉已经核实的部分展开。":"家属授权未核实时先追问。别替后玩的第四篇写死当事人是否越权。";
+    } else {
+      state.register++;
+      text=done.has('伊')?"按实际抵达的依据上门。没药开门、温特登记，各办一次。":"系统接续已有依据。玩家先过白榆的开门和登记，给公主留出普通执行选择。";
+      check=done.has('卡')?"回查会后谈话已明确引用的依据与授权。不能从卡拉的态度反推全部经过。":"先留下家属同意的实际范围，后来卡拉只有在取得材料后才能据此评价。";
+      if(revote){state.vote='交法院';state.history++;check+=" 本例在预交时确认改票。分出法院案，检查已玩篇章依赖议会续查的后续。";}
+    }
+    done.add(who);
+    log.push({who,title:playnames[who],text,check,at:state.history});
+   }
+   return {state,log,reverse:seq.indexOf('生')<seq.indexOf('伊'),know:seq.indexOf('生')<seq.indexOf('卡')};
+ }
+ return {scenes,order,sequence,playnames};
+})();
+if(typeof module !== "undefined")module.exports=Lab;
+</script>
+<script>"use strict";
+const $=s=>document.querySelector(s), all=(s,root=document)=>[...root.querySelectorAll(s)];
+const D=JSON.parse($('#book').textContent), V=$('#view'), R=D.roles;
+const topnav={start:"先看一例",paths:"谁影响谁",cases:"逐案推演",functions:"功能对照",orders:"游玩顺序",time:"共同年表",refs:"参考玩法",review:"审查意见",sources:"依据与范围"};
+const packs={HOI4:"钢铁雄心 IV",TNO:"TNO 本体",LAR:"LAR",STL:"STL",简中:"TNO 简中"};
+const caseOrder=['work','door','school','rail','news','case','strike','aid','risk','law','hearing','power','home','end'];
+const pathNames=[
+ ['本人的事','授权办事','劳动保障','救济到户','城市供应'],
+ ['呈请推广','本人的事','核查答复','地方表格','提前通车'],
+ ['工伤报道','工人诉求','本人的事','本人转介','当天报纸'],
+ ['家属意见','预交与援例','代理责任','本人的事','礼物售罄'],
+ ['会场疑点','工友陈述','获准报道','开门填表','本人的事']
+];
+const words={keep:"沿用既有经历",adapt:"只调整相关部分",review:"须复核前提",wait:"还要等",change:"进入新阶段"};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const unique=a=>[...new Set(a)];
+const join=a=>a.join("");
+const split=s=>s.split(" ").filter(Boolean);
+const opt=(v,t,d)=>`<option value="${esc(v)}" ${String(v)===String(d)?"selected":""}>${esc(t)}</option>`;
+const options=(map,d)=>{const list=Object.entries(map);if(list.every(([k])=>/^\d+$/.test(k)))list.sort((a,b)=>Number(a[0])-Number(b[0]));return join(list.map(([k,v])=>opt(k,v,d)))};
+const match=(obj,q)=>q.trim().toLowerCase().split(/\s+/).every(part=>JSON.stringify(obj).toLowerCase().includes(part));
+const pill=(t,cl="")=>`<span class="pill ${cl}">${esc(t)}</span>`;
+const intro=(tag,h,p)=>`<div class="intro"><div class="eyebrow">${tag}</div><h1>${h}</h1><p>${p}</p></div>`;
+const head=(h,p="")=>`<div class="sectionhead"><h2>${h}</h2><span class="count">${p}</span></div>`;
+const jump=(tag,h,p,url)=>`<a class="block jump" href="#${url}"><span class="no">${tag}　↗</span><h3>${h}</h3><p>${p}</p></a>`;
+const facts=entries=>`<dl class="facts">${join(entries.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`))}</dl>`;
+const rule=(label,body,alt=false)=>`<div class="rule ${alt?'alt':''}"><h4>${label}</h4>${body}</div>`;
+const empty='<div class="empty">没有符合这些条件的记录。可以换一个词，或清除筛选。</div>';
+const chaps=(s,label="正式章")=>`<div class="flinks"><span class="no">${label}</span>${join(split(s).map(k=>`<a target="_blank" rel="noopener" href="${D.docs[k].uri}">${k}　${D.docs[k].name}</a>`))}</div>`;
+const testlinks=s=>`<div class="flinks"><span class="no">第 06 章算例</span>${join(split(s).map(k=>D.tests[k].line==null?`<span>${k}　${D.tests[k].name} · 研究补充，未附原文</span>`:`<a target="_blank" rel="noopener" href="${D.docs['06'].uri}#${encodeURIComponent(D.tests[k].anchor)}">${k}　${D.tests[k].name} · 第 ${D.tests[k].line} 行</a>`))}</div>`;
+const recase=(k,t)=>`<a href="#cases/${k}">${t||D.cases[k].title} ↗</a>`;
+const refLink=k=>`<a href="#refs/${k}">${k}　${D.refs.find(x=>x.id===k).title} ↗</a>`;
+const openLink=(id,t,route)=>`<a href="#${route}/${id}" class="btn">${t}</a>`;
+const shortcuts=(lst)=>`<div class="caseLinks">${lst.join("")}</div>`;
+const go=(route)=>{if(location.hash==="#"+route){window.scrollTo(0,0);render()}else location.hash=route};
+const pick=(name,vals,cur,idx)=>`<fieldset class="choice"><legend>${name}</legend><div class="cluster">${join(vals.map((v,i)=>`<button type="button" data-pick="${idx}" data-choice="${i}" aria-pressed="${i===cur}">${v}</button>`))}</div></fieldset>`;
+const qlinks=(items,sel)=>join(items.map(([r,t])=>`<a class="btn ${r===sel?'on':''}" ${r===sel?'aria-current="page"':''} href="#review/${r}">${t}</a>`));
+$('#links').innerHTML=join(Object.entries(topnav).map(([k,v])=>`<a href="#${k}" data-tab="${k}">${v}</a>`));
+$('#mobile').innerHTML=options(topnav,"start");$('#mobile').onchange=e=>go(e.target.value);
+$('#ver').textContent="·　分支基准 "+D.base.slice(0,7);
+$('#up').onclick=()=>window.scrollTo(0,0);
+let closed=[];
+function beforePrint(){if(closed.length)return;closed=all('details:not([open])',V);closed.forEach(d=>{d.open=true})}
+function afterPrint(){closed.forEach(d=>{d.open=false});closed=[]}
+window.addEventListener('beforeprint',beforePrint);window.addEventListener('afterprint',afterPrint);
+$('#print').onclick=()=>window.print();
+for(const table of all('.prose table')){
+ const labels=all('th',table).map(x=>x.textContent);
+ for(const tr of all('tbody tr',table))all('td',tr).forEach((td,i)=>{if(i)td.dataset.label=labels[i]||''});
+}
+for (const a of all('.prose a[href^="../游戏策划/"]')) {a.target='_blank';a.rel='noopener'}
+
+let labKey='rail',labVals=[],orderVals=[0,0,0];
+function homepage(part,params){
+ const scenes=Lab.scenes;
+ labKey=Object.hasOwn(scenes,part)?part:'rail';
+ const def=scenes[labKey];
+ labVals=def.inputs.map(({d,options},i)=>{const n=Number(params.get("v")?.split(".")[i]);return Number.isInteger(n)&&n>=0&&n<options.length?n:d});
+ V.innerHTML=`<div class="hero"><div><div class="eyebrow">四篇　／　五个人　／　同一段历史</div><h1>换个人，这件事还能怎么做？</h1><p class="lead">先找出前篇<strong>已经办成了哪一步</strong>，再把余下的决定交给眼前的人。</p></div><div class="heroQuick">
+ <a href="#review/brief"><b>先读审查结论</b><span>三件事与三处待定</span></a>
+ <a href="#cases/work"><b>看白榆四百个工日</b><span>一份月报，二十户人家</span></a>
+ <a href="#cases/hearing"><b>看铎林听证</b><span>一份意见，五人各自经历</span></a>
+ <a href="#orders"><b>先玩第四篇会怎样</b><span>对照六种顺序</span></a></div></div>
+ <section class="block"><div class="labs" aria-label="选择对照案例">${join(Object.entries(scenes).map(([k,s])=>`<button type="button" data-lab="${k}" aria-pressed="${k===labKey}">${s.name}</button>`))}</div>
+ <div class="labgrid"><div><h2>${def.heading}</h2><p class="desc">${def.brief}</p><button class="quickresult" id="quickresult" type="button"></button><div id="choices"></div><div class="labsource">${def.source}</div></div><div id="result" aria-live="polite" class="results"></div></div></section>
+ ${head("按你现在的问题往下看","以下推演供讨论，未改动正篇")}
+ <div class="three">
+ ${jump("01　人物与去向","谁会受到这项政策的影响？","点两个人，看消息怎样过去，什么权力不能跟过去。","paths/奥伊")}
+ ${jump("02　76 项功能","除了剧情和数值，还漏了什么？","从国策、权限到商店库存、地图提示与读档，逐项检查。","functions")}
+ ${jump("03　30 个参考例","这件事适合用国策，还是事件窗？","对照原版、TNO、LAR 和 STL 的具体做法与脚本位置。","refs")}
+ </div>
+ <div class="two pad">
+ ${jump("04　设计审查笔记","怎样保留一条证据，又不锁死一整篇？","试写、数值例子、反例和建议的第一轮验收。","review/essay")}
+ ${jump("05　待讨论","哪些决定现在就值得讨论？","优先明确要保护的依据、何时提醒、哪些账目必须一致。","review/questions")}</div>`;
+ all("[data-lab]",V).forEach(b=>b.onclick=()=>{history.replaceState(null,"","#start/"+b.dataset.lab);homepage(b.dataset.lab,new URLSearchParams());$('[data-lab="'+b.dataset.lab+'"]').focus({preventScroll:true})});
+ drawLab()
+}
+function drawLab(){
+ const s=Lab.scenes[labKey];
+ if(labKey==='hearing'&&labVals[0]===0&&labVals[1]>1)labVals[1]=1;
+ $('#choices').innerHTML=join(s.inputs.map((p,i)=>{
+  if(labKey==='school'&&i===2&&labVals[1]!==2)return '';
+  const court=labKey==='hearing'&&i===1&&labVals[0]===0;
+  return pick(p.name,court?["已签未读","已经宣读"]:p.options,labVals[i],i)
+ }));
+ const o=s.run(...labVals);
+ $('#result').innerHTML=`<div class="outcome t-${o.kind}"><span class="key">${words[o.kind]}</span><h3>${o.head}</h3>${facts([["原先",o.before],["眼前",o.now],["接下去",o.after]])}<div class="guard">${o.caution}</div></div><div class="navend">${recase(o.caseId,"看五个人分别怎么办")}<a href="#functions/c-${o.caseId}">查相关功能 →</a></div>`;
+ $('#quickresult').textContent=o.head+"　↓";$('#quickresult').onclick=()=>$('#result').scrollIntoView({block:'start'});
+ all('#choices [data-pick]').forEach(b=>b.onclick=()=>{
+  let i=+b.dataset.pick,j=+b.dataset.choice;labVals[i]=j;drawLab();
+  history.replaceState(null,"","#start/"+labKey+"?v="+labVals.join('.'));
+  $('#choices [data-pick="'+i+'"][data-choice="'+j+'"]').focus({preventScroll:true})
+ });
+}
+function casepage(p){
+ let id=caseOrder.includes(p)?p:'work',c=D.cases[id];
+ const lab=Object.hasOwn(Lab.scenes,id)?id:id==='power'?'hearing':id==='strike'||id==='aid'?'money':null;
+ V.innerHTML=`<div class="chosen"><aside class="menu"><h3>14 组情境　·　选择一件事</h3>${join(caseOrder.map((k,i)=>`<a class="${k===id?'on':''}" href="#cases/${k}" ${k===id?'aria-current="true"':''}>${String(i+1).padStart(2,"0")}　${D.cases[k].title}</a>`))}</aside>
+ <section class="reading"><select class="selector" id="caseSelect" aria-label="切换案例">${join(caseOrder.map((k,i)=>opt(k,(i+1)+'　'+D.cases[k].title,id)))}</select>
+ <div class="block"><div class="eyebrow">逐案推演　／　${c.scope}</div><h1 style="font-size:clamp(25px,3vw,36px)">${c.title}</h1><p class="lead">${c.sub}</p>
+ <div class="stack pad">${rule("大家沿用哪部分",c.common)}${rule("这一回还有什么能改",c.change,true)}</div>
+ <div class="topicline">${lab?openLink(lab,"换一个条件试试","start"):""}${openLink('c-'+id,'只看相关功能','functions')}<a class="btn" href="#orders">换一种顺序看</a></div>
+ <div class="sub">下表是按正文边界设计的分工示例。具体选项和材料须以实际剧情为准，与此事无关的人可以不出场。</div>
+ </div>
+ ${id==="work"?'<div class="block" id="daywages"></div>':''}
+ ${head('同一件事，五个人怎么经历')}
+ <div class="datawrap"><table class="roletable"><thead><tr><th>人物</th><th>手里有什么</th><th>可以做什么</th><th>不能推断或代办什么</th></tr></thead><tbody>
+ ${join(Object.entries(c.actors).map(([k,v])=>`<tr><td>${R[k]}</td>${join(v.map((s,i)=>`<td data-label="${['所知','行动','边界'][i]}">${s}</td>`))}</tr>`))}</tbody></table></div>
+ ${head("只改一个条件再看") }<div class="stack block">${join(c.conditions.map((x,i)=>rule((i+1)+'　'+x[0],x[1],i===2)))}</div>
+ ${head("回到依据")}${chaps(c.chap)}${testlinks(c.ex)}${shortcuts(split(c.ref).map(refLink))}
+ <div class="sub pad">正式章链接按仓库目录定位。只下载网页时可查标题与行号。超出分支基准的补充算例仅列题名。</div></section></div>`;
+ $('#caseSelect').onchange=e=>go("cases/"+e.target.value);
+ if(id==="work")workPanel();
+}
+function paths(p){
+ let k=Object.hasOwn(D.paths,p)?p:'奥伊', [a,b]=[...k], item=D.paths[k],keys=Object.keys(R);
+ V.innerHTML=intro("人物　／　五种职责","谁的决定，到了谁手里？","选一位行动者，再选一位接手者。表中每格只举一条可能的联系。同一个人对应本篇重点，温特与没药之间是同一篇内的交接。")+
+ `<div class="filters"><label>从谁开始<select id="from">${options(R,a)}</select></label><label>交给谁<select id="to">${options(R,b)}</select></label><button id="swap">交换两人 ⇄</button></div>
+ <div class="profileFlex"><section class="block"><h3>行是行动者，列是接手者</h3><div class="matrix"><span>去向 ↘</span>${join(keys.map(y=>`<span>${R[y]}</span>`))}${join(keys.map((x,i)=>`<span>${R[x]}</span>${join(keys.map((y,j)=>`<a href="#paths/${x+y}" class="${i===j?'same':''}" aria-current="${x+y===k}" aria-label="${R[x]}到${R[y]}，${pathNames[i][j]}">${pathNames[i][j]}</a>`))}`))}</div><p class="sub">选择两个人，看中间必须经过什么。只要没有受影响的行动、信息或处境，就无需额外安排一场戏。</p></section>
+ <section class="block"><div class="eyebrow">${item.kind}</div><h2>${R[a]}${a===b?"的视角":" → "+R[b]}</h2><div class="stack pad">${rule(a===b?"核心问题":"从哪里来",item.shown)}${rule(a===b?"主要玩法":"中间经过什么",item.via)}${rule(a===b?"值得留给玩家的事":"接手以后",item.action,true)}</div>
+ <div class="navend">${recase(item.case)}<a href="#functions/p-${b}">查${R[b]}的功能 →</a></div></section></div>
+ ${head("也可以顺着一个人往下查")}<div class="grid5">${join(keys.map((n,i)=>jump('0'+(i+1)+'　'+R[n],D.paths[n+n].shown,D.paths[n+n].action,'paths/'+n+n)))}</div>`;
+ $('#from').onchange=e=>go('paths/'+e.target.value+b);$('#to').onchange=e=>go('paths/'+a+e.target.value);$('#swap').onclick=()=>go('paths/'+b+a);
+}
+
+function workPanel(){
+ let distribution=1,anchor=0;
+ const root=document.getElementById('daywages');
+ if(!root)return;
+ function show(){
+  const increased=distribution?80:100, days=400/increased, unchanged=100-increased;
+  const totals=increased*(20+days)+unchanged*20;
+  const shortage=unchanged*4;
+  const blocked=distribution===0&&anchor>0;
+  const reason=[
+   '若前篇只用过平均数，两套真实排班都可能与它相容。仍须单独核对已有的实名材料、合同与求助经历。',
+   '旧篇已经用班簿确认乙案中谁领了多少。改为甲案会推翻这些明确记录，即使总额相同也不能直接替换。',
+   '旧篇中某户正因本月短缺 4 洛朗求助，且这是一次关键相识的唯一前提。改为甲案要先查那段关系。仅有缺口并不必然产生委托。'
+  ][anchor];
+  root.innerHTML=`<div class="meta">只用于比较两种排班，游戏里不由皇帝逐人派工</div>
+  ${pick("这 400 个工日怎样分",["甲　百人各加四天","乙　八十人各加五天"],distribution,0)}
+  <div class="pad"><h3>御前汇总　·　总工资 ${totals.toLocaleString('en-US')} 洛朗，人均 ${totals/100}</h3>
+  <div class="workplot" aria-label="${increased} 户工资够用，${unchanged} 户仍有缺口"><div style="width:${increased}%"></div></div>
+  <div class="sectionhead" style="margin:6px 0"><span>${increased} 户各领 ${20+days} 洛朗</span><span>${unchanged?unchanged+' 户各领 20，合计少 '+shortage+' 洛朗':'在试算条件下，每户都刚好够用'}</span></div>
+  <p class="sub">门槛是每户 24 洛朗。${distribution?'多出的 80 洛朗在另外 80 户手里。没有实际转账就不能把两组相抵。':'每人都多了四天工作。这里仅指当月的这一项缺口。'}</p></div>
+  ${pick("假设旧篇走过乙案，当时明确用到了什么？",["仅有汇总","实名班簿","一户的求助"],anchor,1)}
+  <div aria-live="polite" class="note ${blocked?'':'plain'}"><strong>${blocked?'先查受影响的决定或经历。':distribution?'整体和明细相容。':'平均数可以沿用。'}</strong>${reason}</div>`;
+  all('[data-pick]',root).forEach(b=>b.onclick=()=>{
+   const i=+b.dataset.pick,j=+b.dataset.choice;
+   if(i===0)distribution=j;else anchor=j;
+   show();root.querySelector('[data-pick="'+i+'"][data-choice="'+j+'"]').focus({preventScroll:true});
+  })
+ }
+ show();
+}
+
+const mechanismTable=[
+ ["国策","National Focus","一段时间专心推进什么？","通用树有前置、互斥和完成收益。TNO 还可从事件写回已定分支，或在阶段变化时换树。","选择试办方向，只交给后篇确定的区域和权限。实际开班由执行和到学凭据说明。","R01 R06 R09 R11"],
+ ["决议","Decision","现在花什么资源，具体办哪件事？","按钮可见和当前可办分开。有的持续一段时间，有的可再办，有的要先选地区。","一项补查从总览、地图和呈件都能进。重入查原进度，不能再扣费。","R02 R16 R23"],
+ ["限期任务","Mission","谁在等，何时算来不及？","任务可由其他效果唤起。时间届满可能引出另一个状态或下一件事。也有只用于周期更新的任务。","区分承诺的履约期、客观封河和法定期限。玩家同意以后才承担自愿任务。","R03 R06 R20"],
+ ["剧情事件","country_event","哪句话、哪一刻值得停下来？","标题、正文和图之下可以只有一句回应，也可以按条件出现不同选项。事件能接着预约另一幕。","权限与责任发生变化时问一次。未答必答项暂停。普通回应留给本人重选，指定意见另按历史规则办理。","R04 R08 R21 R28"],
+ ["新闻事件","news_event","消息何时传出去，读者怎样回应？","同一标题可有不同接收者反应。触发动作和发出新闻可相隔一段时间。","同一篇报道各自送达。标题、署名和授权要合得上。私人事件用了报纸版式，仍可能只归当事人知道。","R05 R18"],
+ ["超级事件","Scripted GUI","哪些结果值得记一辈子？","本机 TNO 用独立界面显示，允许关闭此类演出并有相应的收尾处理。不是原版新闻事件的另一种名字。","只借纪念性。重大关口可在结果成立后强化演出，不为此新设一票、一笔奖励或一个达成要求。","R15"],
+ ["隐藏事件与周期处理","hidden / on_actions","什么必须继续发生，但不用问玩家？","脚本可以后台重查、移除失效任务、更新周或月数据。隐藏处理不保证有玩家弹窗。","日常部门事务、普通履约和报告结算自动推进。到必须亲自选择的地方停住。","R25 R26"],
+ ["国家精神与修正","Ideas / Modifiers","为什么眼下仍然受到影响？","持续状态可有期限，同系列可以替换。界面可依条件显示相应文字。","国家、城市、群众和人物各有作用范围。单独记录来源、期限和解除条件，已在实体账中体现的影响只解释一次。","R12 R24"],
+ ["地图、横幅与专题","Decision category / Scripted GUI","要比较多个对象，还是只作答一次？","选择地区、看议案支持、切换图表和确认方案可分别在专题内完成。","需要往复查看的工会、银行、议会、工程留在专题。制度性结果交给对应程序。","R07 R13 R17 R22 R23 R29 R30"],
+ ["提醒与档案","Alerts / History","现在必须知道吗？以后从哪里找？","提醒可以回到相关事项。广东条例还记录议程结果，LAR 另有独立收尾页。","重要变更只提醒一次，普通履约并入原记录。自己的原报和另一人的密件不可互查。","R07 R14 R19"],
+ ["条件与文字","Triggers / Scripted localisation","谁能看到哪个版本的哪一句？","条件既可影响可选按钮，也可影响文本片段。不同条件可能公开不同信息。","先查人、时点与渠道。对所有可见入口一起筛选，连标题、计数、剪影和搜索结果都要过一遍。","R04 R18 R24"],
+ ["阶段结束与判定","Closing screen / Achievements","哪些结果要带到下一段，哪些只供回看？","LAR 用专题收尾，成就脚本另分适用与达成条件。","各人可查自身经历。普通共同终章与同一历史四条真正主线独立核验。借鉴记录方式，不添加额外门槛。","R19 R27"]
+];
+function mechanismGuide(){
+ const row=(x)=>`<tr><td><b>${x[0]}</b><br><code class="sub">${x[1]}</code></td><td data-label="先问">${x[2]}</td><td data-label="参照">${x[3]}</td><td data-label="诺岚">${x[4]}<div class="cluster pad">${join(split(x[5]).map(i=>`<a aria-label="打开参考 ${i}" href="#refs/${i}">${i} ↗</a>`))}</div></td></tr>`;
+ return `<details class="fold"><summary>${pill("速查")}<span class="summarytitle">国策、决议、任务、Event 弹窗等 12 种功能怎么分工</span></summary>
+ <div class="inside"><p>左边按策划遇到的问题分类。英文供查脚本，部分是模组自制界面和组合效果。每行可点编号追到实际样本。</p>
+ <div class="datawrap pad"><table class="ftable"><thead><tr><th>功能</th><th>先问玩家要做什么</th><th>参考作品怎样做</th><th>在诺岚怎样安排</th></tr></thead><tbody>${join(mechanismTable.map(row))}</tbody></table></div>
+ <div class="guard">读脚本时先核对实际前置和执行效果。提示显示“解锁”仍须回查决议出现条件。脚本里的 complete_effect 也可能承担扣除开办费用，后续效果在 remove_effect 或另一个事件里，LAR 发粮与 STL 研究就是例子。</div></div></details>`
+}
+
+function filterInput(id,label,vals="",d="",allText="全部"){
+ if(!vals)return `<label class="grow">${label}<input type="search" id="${id}" placeholder="${esc(allText)}" value="${esc(d)}" autocomplete="off"></label>`;
+ return `<label>${label}<select id="${id}">${opt("",allText,d)}${options(vals,d)}</select></label>`
+}
+const ismap=a=>Object.fromEntries(unique(a).map(x=>[x,x]));
+function bindFilters(ids,route,draw){
+ const filter=()=>{let args=new URLSearchParams();for(const id of ids){let s=$('#'+id).value;if(s)args.set(id,s)}
+ history.replaceState(null,"","#"+route+(args.toString()?"?"+args.toString():""));draw()};
+ for(const id of ids){const x=$('#'+id);x[x.tagName==='INPUT'?'oninput':'onchange']=filter;}
+ $('#clear').onclick=()=>{for(const id of ids)$('#'+id).value='';filter()};
+ draw()
+}
+const count=(n,t,unit)=>`<div class="count" role="status">当前显示 ${n} / ${t} ${unit}</div>`;
+const shortNames=names=>[...names].map(n=>R[n]).join("、");
+const printNames=names=>names==="奥伊卡温没"?"四篇五人":[...names].map(n=>'<span style="white-space:nowrap">'+R[n]+'</span>').join("、");
+function funcpage(p,pr){
+ const grp=ismap(D.funcs.map(x=>x.group)), who=p.startsWith("p-")?p.slice(2):pr.get('who'),which=p.startsWith('c-')?p.slice(2):pr.get('which');
+ const names=Object.fromEntries(caseOrder.map(k=>[k,D.cases[k].title]));
+ const book=Object.fromEntries(Object.keys(D.docs).sort().filter(k=>k!=='90'&&k!=='91').map(k=>[k,k+' '+D.docs[k].name]));
+ V.innerHTML=intro("查漏　／　76 项","从功能追到人物和后果","先搜你想到的功能，或选择人物、专题、案例和章节。人物表示要检查的潜在影响，不保证有操作权。每行的最后一栏用反例检查设计。")+
+ `<div class="filters" id="funcfilters">${filterInput("q","关键词","",pr.get("q"),"例如　家属、拨款、主持、来信") }${filterInput("who","影响到谁",R,who)}${filterInput("group","专题",grp,pr.get("group"))}${filterInput("which","案例",names,which)}${filterInput("doc","正式章",book,pr.get("doc"))}<button id="clear">清除筛选</button></div><div id="matches"></div>`;
+ bindFilters(['q','who','group','which','doc'],'functions',()=>{
+ const q=$('#q').value,f=$('#who').value,g=$('#group').value,c=$('#which').value,d=$('#doc').value;
+ let list=D.funcs.filter(r=>(!f||r.who.includes(f))&&(!g||r.group===g)&&(!c||r.case===c)&&(!d||split(r.chap).includes(d))&&match([r,shortNames(r.who),D.cases[r.case].title,split(r.chap).map(i=>D.docs[i].name)],q));
+ $('#matches').innerHTML=count(list.length,D.funcs.length,"项")+
+ (list.length===0?empty:`<div class="datawrap pad"><table class="ftable"><thead><tr><th>功能与出处</th><th>保留到哪一步</th><th>下一篇能做什么</th><th>用这一点检查错误</th></tr></thead><tbody>
+ ${join(list.map(r=>`<tr data-func="${r.id}"><td><span class="no">${r.id}　${r.group}</span><div>${r.name}</div><div class="sub">${printNames(r.who)}</div>
+ <details class="evidence"><summary>第 ${r.chap.replaceAll(' ','、')} 章</summary>${chaps(r.chap,"")}</details>
+ <div class="sub">${recase(r.case,"看对应案例")}</div></td><td data-label="保留">${r.fixed}</td><td data-label="接手">${r.act}</td><td data-label="反例">${r.fail}</td></tr>`))}
+ </tbody></table></div>`);
+ })
+}
+function timetable(){
+ V.innerHTML=intro("篇内时间　／　16 处交汇","同一个日期，四篇各到哪一步？","按世界中的先后查日期。民生与政治共用日历。阶段可以先准备，正式权限要生效，收款要到账，人物要等消息。日期窗口和固定日分别标明。")+
+ `<div class="timeline">${join(D.dates.map(t=>`<section class="moment"><div class="when">${t.date}<br>${pill(t.kind,t.kind.includes("确定")?"":t.kind.includes("待")?"warn":"pending")}</div><div class="details"><h3>${t.title}</h3><p>${t.detail}</p><div class="cluster pad">${recase(t.case)} <details class="evidence" style="margin:0"><summary>查第 ${t.chap.replaceAll(' ','、')} 章</summary>${chaps(t.chap)}</details></div></div></section>`))}</div>`
+}
+function orderpage(p,pr){
+ orderVals=[p&&Lab.sequence.includes(p)?Lab.sequence.indexOf(p):0,pr.get("rail")==="1"?1:0,pr.get('vote')==='1'?1:0];
+ V.innerHTML=intro("游玩时间　／　六种次序","换顺序，会影响什么？","固定奥斯温先玩。这里选取正常经过听证的一局，假设御前已经引用一则报道，玩家先替温特选择议会续查。推演只检查这些经历。")+
+ `<div class="block orderHead" id="orderopts"></div><div id="orderresult" aria-live="polite"></div>`;drawOrder()
+}
+function drawOrder(){
+ const [p,x,y]=orderVals,seq=Lab.sequence[p],res=Lab.order(seq,x,y);
+ const wire=s=>[...s].map(k=>k==='生'?'第四篇':R[k]).join(' → ');
+ $('#orderopts').innerHTML=pick("奥斯温篇结束以后",Lab.sequence.map(wire),p,0)+`<div class="two">${pick("另试铁路提前通客车",["相遇仍然成立","旧相遇的唯一前提消失"],x,1)}${pick("第四篇温特到达预交时",["沿用议会案","确认改投法院案"],y,2)}</div>`;
+ $('#orderresult').innerHTML=head("先经历后果，还是先决定原因？","原历史一直保留")+
+ `<div class="four steps">${join(res.log.map((s,i)=>`<section class="block"><div class="meta">第 ${i+1} 次进入　·　${s.at===1?'原历史':'新分支'}</div><h3>${s.title}</h3><p>${s.text}</p><div class="sub">${s.check}</div></section>`))}</div>
+ <div class="block pad"><div class="stack">
+ ${rule("同样关键选择下，应该保持的事","伊蕾娜亲自启动户籍教学一次，白榆登记一次，同期报道只刊行一次，当前历史只有一份有效家属意见。"+(res.reverse?"这一轮先见到开门，后来亲自办理原因。":"这一轮先发起行政工作，后来看到当地执行。"))}
+ ${rule("卡拉的会后谈话",res.know?"第四篇已经明确家属经历。卡拉仍只能引用当时有证据的部分。":"先玩了卡拉。若她不知情，保留追问。若已明确核实越权，后来补写第四篇必须能解释她掌握的证据。")}
+ ${rule("客运的影响",!x?"未改变关键相遇，保留原选择。":res.reverse?"第四篇曾经发生过关键相识。假定唯一依据被改变，复核相识及其后果，不能默默消去关系。":"客车先被开通。第四篇尚未完成，按本次条件编排，无需恢复并不存在的通关记录。",!!x&&res.reverse)}
+ ${rule("这一份历史的票",!y?"议会续查。重见、援例、宣读和个别回忆都不再增加票数。":"当前分支改由法院办理。原分支仍为议会续查。新分支逐一检查此前已经完成的 "+wire('奥'+seq.slice(0,seq.indexOf('生')))+" 中依赖议会续查的后果。尚未游玩的篇章直接按新历史进入。",!!y)}
+ </div><div class="guard">两组反例各自独立，分别核对登记、交通与投票。这里不假设某个结局必然相容，也不替玩家自动完成受影响的内容。奥斯温若提前结束，原终局不续写，应从不可逆节点之前另续一支。</div>
+ ${shortcuts([recase('door'),recase('rail'),recase('hearing'),recase('end')])}</div>
+ ${chaps('30 31 44 47 59 69 75 88')}`;
+ all('#orderopts [data-pick]').forEach(b=>b.onclick=()=>{
+  let i=+b.dataset.pick,j=+b.dataset.choice;orderVals[i]=j;drawOrder();
+  history.replaceState(null,"","#orders/"+Lab.sequence[orderVals[0]]+"?rail="+orderVals[1]+"&vote="+orderVals[2]);
+  $('#orderopts [data-pick="'+i+'"][data-choice="'+j+'"]').focus({preventScroll:true})
+ })
+}
+function originEntry(k){
+ const src=D.src[k];
+ return `<li><span class="no">${k}</span>　${src.pack}　<code>${esc(src.path)}</code>　<span>第 ${src.span.replace('-','–')} 行</span>　<code>${esc(src.keyword)}</code>（${src.line}）</li>`
+}
+function refItem(r,show=false){
+ const connected=Object.values(D.cases).filter(c=>split(c.ref).includes(r.id));
+ return `<details class="fold" data-ref="${r.id}" ${show?"open":""}><summary><span class="no">${r.id}</span>${pill(r.pack,"neutral")}<span class="summarytitle">${r.form}　·　${r.title}</span></summary><div class="inside">
+ ${facts([['脚本样本',r.example],['诺岚可借',r.adapt],['要守住的事',r.guard]])}
+ ${chaps(r.chap)}${connected.length?shortcuts(connected.map(c=>recase(c.id))):''}
+ <details class="evidence"><summary>查看 ${split(r.src).length} 处脚本依据与行号</summary><ul>${join(split(r.src).map(originEntry))}</ul><div class="sub">文件名从对应游戏或模组根目录算起。可按行号或关键词定位。版本不同请重新核对。</div></details></div></details>`
+}
+function refsPage(p,pr){
+ let selected=D.refs.find(r=>r.id===p);
+ V.innerHTML=intro("原版　／　TNO　／　LAR　／　STL","有一件事要设计，把它放在哪里？","同一次行动可以先出现在国策树，再交给决议办理，途中用事件询问，完成后留下状态或文书。先决定玩家要做什么，再选呈现位置。")+
+ (selected?`<div class="topicline"><a class="btn" href="#refs">← 返回全部 30 例</a></div>${refItem(selected,true)}`:`
+ <div class="block"><div class="flow"><span>国策定方向</span><i>→</i><span>决议办具体事务</span><i>→</i><span>事件中的取舍</span><i>→</i><span>机构按程序处理</span><i>→</i><span>状态、履行和消息</span></div>
+ <p class="desc">例如一项劳动条例。长期路线说明为何提出，决议争取支持，事件解决一次分歧，议会决定是否通过。执行端查谁真的得到保障，报纸只写已能公开的部分。允许只用其中几步。</p>
+ ${shortcuts(['R06','R07','R09','R15','R16','R29'].map(refLink))}</div>
+ ${mechanismGuide()}<div class="note plain">原版参照基础操作。TNO 重点看中国和广东，子模组分开看 LAR 与 STL 包内的内容。这里核对的是脚本和少量简中文本，具体游玩路径未实机验证。<a href="#sources">查版本和官方出处 ↗</a></div>
+ <div class="filters">${filterInput('q','关键词','',pr.get('q'),'例如　国策、事件、新闻、决议、超级事件、NASA') }${filterInput('pack','来源',ismap(['HOI4','TNO','LAR','STL']),pr.get('pack'))}${filterInput('kind','用途',ismap(D.refs.map(r=>r.group)),pr.get('kind'))}<button id="clear">清除筛选</button></div><div id="refresult"></div>`);
+ if(selected)return;
+ bindFilters(['q','pack','kind'],'refs',()=>{
+  let q=$('#q').value,b=$('#pack').value,g=$('#kind').value;
+  const list=D.refs.filter(r=>(!b||split(r.pack).includes(b))&&(!g||g===r.group)&&match([r,split(r.src).map(k=>[D.src[k].path,D.src[k].keyword]),r.form.includes('事件')?'event popup':r.form.includes('决议')?'decisions':'',r.form.includes('国策')?'national_focus focus tree':''],q));
+  $('#refresult').innerHTML=count(list.length,D.refs.length,'例')+(list.length?join(list.map(r=>refItem(r))):empty);
+ })
+}
+
+const formQuestions=[
+ ["哪一件事？","用一句能被核实的话写清谁对谁做到了哪一步。"],
+ ["谁有权决定？","本人、场外代选、系统代答或预设。哪一问必须由玩家亲自完成？"],
+ ["哪些部分必须成立？","保留正式决定和必要前提。具体原件、涉及范围、允许的替代证明分别列。"],
+ ["哪些部分可以不同？","本人第一次重选、普通背景、尚未谈妥的条款、允许的补救。"],
+ ["什么时候发生？","阶段、年月、严格时刻。区分提交、批准、生效、执行、送达和知情。"],
+ ["谁得到什么？","人物、渠道、取得时间、材料版本、能证明什么、能否公开。"],
+ ["下一篇怎么玩？","逐人写仍有价值的操作或新视角。可以明确写这一人无需出场。"],
+ ["放在哪里？","国策、行政树、决议、会议、地点、事件、新闻、状态、提醒、档案。"],
+ ["如何算一次？","付款人、收款人、具体批次、实际履行、未清义务、修正从何时替换或退出。"],
+ ["如果先玩结果？","后来的原因改变以后，哪些经历仍相容？最早受影响的事实和可恢复节点在哪里？"],
+ ["玩家要看到什么提醒？","已知代价、是否不可逆、可否取消。检查标题、数量、灰项、跳转、音画与存档摘要。"],
+ ["怎么验证？","换顺序、试早晚一刻、改选或取消、未答与已答读档、换人、回看、托管。写出一条不应发生的结果。"]
+];
+const exampleAnswers=[
+ "白榆在档案员到门时已有合法有效、当地已收到的户籍核查依据。",
+ "伊蕾娜本人篇亲自启动教学。第四篇没药开门，温特登记。先玩第四篇时行政工作由系统依规则承接。",
+ "保留当日合法依据与已发生的一次登记。某补函是否必要须逐项确认。",
+ "普通执行顺序可以另选。补函只影响普通问话时，可按送达情况改变说明。",
+ "先核有效与送达，再上门。敲门时间为 1028 年 7 月 16 日以后，具体日期未定。",
+ "伊蕾娜按行政权限接触公务。档案员只用已到且适用的文书。来人不能自动知道私人答复。",
+ "伊蕾娜选办法，没药接待，温特填表。卡拉无消息可不出场，奥斯温无需逐户审批。",
+ "早期行政教学和第四篇连续事件。日后可在共同终章回想当年的档案员。",
+ "教学经历、登记与关系回应各一次。执行办法重选只替换本次影响。",
+ "仅补件迟到保留关键经历。唯一依据缺失则检查第四篇开局和受影响的原决定。",
+ "普通办法不弹提示。已知重大冲突时提供保留原历史的选择，不泄露未发生的剧情。",
+ "先第四篇再伊蕾娜。分别试必要件先到、补函晚到、必要件晚到。不能重填一张表或用未来文件当日执法。"
+];
+let draft=new Array(formQuestions.length).fill('');
+function worksheet(){
+ const wrap=$('#worksheet');
+ const redraw=()=>{
+ wrap.innerHTML=`<div class="note plain">只填与这件事有关的部分。切换本页栏目时暂存，关闭或刷新网页即清空。若要带走，请下载自己的文本。这个工具不写入策划目录。</div><div class="topicline"><button id="ex">${draft.some(Boolean)?"查看白榆示例":"用白榆示例试填"}</button><button id="save" type="button">下载填写稿 .md ↓</button></div><div id="showcase"></div>
+ <div class="two">${join(formQuestions.map(([q,h],i)=>`<label class="field block"><strong>${i+1}　${q}</strong><span>${h}</span><textarea data-blank="${i}" aria-label="${esc(q)}" rows="4" maxlength="2400">${esc(draft[i])}</textarea></label>`))}</div>`;
+ all("[data-blank]",wrap).forEach(t=>t.oninput=()=>{draft[+t.dataset.blank]=t.value;$('#ex').textContent=draft.some(Boolean)?"查看白榆示例":"用白榆示例试填"});
+ $('#ex').onclick=()=>{if(!draft.some(Boolean)){draft=[...exampleAnswers];redraw()}else{
+ const x=$('#showcase'); x.innerHTML=x.innerHTML?'':`<div class="block" style="margin-bottom:16px"><h3>白榆示例　·　保留你已填的内容</h3><ol>${join(exampleAnswers.map(t=>`<li>${t}</li>`))}</ol></div>`
+ }};
+ $('#save').onclick=()=>{
+ let text="# 跨篇事件审查草稿\n\n供讨论。未纳入正式策划。\n\n"+formQuestions.map(([q,h],i)=>"## "+(i+1)+"　"+q+"\n\n"+(draft[i].trim()||"待议。"+h)).join("\n\n");
+ const u=URL.createObjectURL(new Blob([text+"\n"],{type:"text/markdown;charset=utf-8"}));let a=document.createElement('a');a.href=u;a.download="跨篇事件审查草稿.md";a.click();setTimeout(()=>URL.revokeObjectURL(u),5000);
+ };
+ };redraw()
+}
+function reviewPage(p){
+ const tabs=[["brief","速读结论"],["essay","设计审查笔记"],["questions","待讨论的 12 件事"],["form","试填一件新事件"]];
+ if(!tabs.some(t=>t[0]===p))p="questions";
+ V.innerHTML=intro("审查意见　／　供讨论","先保住决定的依据，再给后篇留选择","这部分区分已定规则和研究建议。最先要裁决的是哪些事实必须一致、何时提醒改史、哪些收支需要跨篇核对。")+
+ `<div class="topicline">${qlinks(tabs,p)}</div>`;
+ if(p==="brief"||p==="essay"){$('#'+p).hidden=false;return}
+ if(p==='form'){V.insertAdjacentHTML('beforeend','<section id="worksheet"></section>');worksheet();return}
+ V.insertAdjacentHTML('beforeend',join(D.questions.map((r,i)=>`<details class="fold" ${i===0?'open':''}><summary><span class="no">${String(i+1).padStart(2,"0")}</span>${pill(r.rank,i<3?"warn":"neutral")}<span class="summarytitle">${r.name}</span></summary><div class="inside">${facts([["为什么要定",r.conflict],["研究建议",r.suggest],["反过来试",r.test],["建议核对",r.owner]])}${chaps(r.chap)}${shortcuts([recase(r.case)])}</div></details>`)))
+}
+const official=[
+ ["HOI4  ·  国策路线","https://www.paradoxinteractive.com/games/hearts-of-iron-iv/add-ons/hearts-of-iron-iv-battle-for-the-bosporus","Paradox 的国策树与可选历史路线介绍。"],
+ ["HOI4  ·  事件与决策","https://www.paradoxinteractive.com/media/press-releases/paradox-interactive/protect-the-straits-in-hearts-of-iron-iv-battle-for-the-bosporus","Paradox 对事件和决策路线的说明。"],
+ ["HOI4  ·  决议与任务","https://store.steampowered.com/news/posts/?appids=394360&enddate=1521048029&feed=steam_community_announcements","《唤醒勇虎》发布公告中列出的政治点数用途。"],
+ ["TNO 本体","https://steamcommunity.com/sharedfiles/filedetails/?id=2438003901","制作组的工坊页，介绍经济、事件、法律、地图与各地专属界面。"],
+ ["LAR · 新秩序：道阻且长","https://steamcommunity.com/sharedfiles/filedetails/?id=3256452254","该名称指 TNO 的子模组，和诺岚项目分开。"],
+ ["STL · Sperne Tuta Limina","https://steamcommunity.com/sharedfiles/filedetails/?id=3532278099","STL 包的工坊入口。对 NASA、TER 和 SWRW 的观察只归到所核对版本中的文件。"]
+];
+function sourcesPage(){
+ const docs=Object.keys(D.docs).sort(),tests=Object.keys(D.tests);
+ V.innerHTML=intro("资料与范围　／　2026 年 12 月 29 日","每一条都可以回去核对","单文件可离线查阅。正式章节按本分支相对路径链接，外部出处另开网页。第三方游戏和模组仅列文件定位与分析，不附源码或素材。")+
+ `<div class="two"><section class="block"><div class="meta">游戏工程</div><h2>分支基准 ${D.base.slice(0,7)}</h2>
+ <p>研究快照参考到 afa4a78。本分支第 06 章收录前 133 组算例，银行补充第 134 至 136 组只列题名，不提供原文链接。共 93 份编号章，功能索引关联其中 91 份，第 90、91 章为远期备忘。算例用于核对，不用来覆盖专题。</p>
+ <p>核对总策划确认的六项跨篇原则及第 30、31 章。没有把岗位交接、桌面旧副本、独立经济实验或冬赈的单独试玩设定当成正篇定案。</p>
+ <p class="sub"><code>${D.base}</code></p></section>
+ <section class="block"><div class="meta">参考作品　·　脚本静态核对</div><h2>${D.filecount} 份文件，${Object.keys(D.src).length} 处定位</h2>
+ <div class="stack pad">${join(Object.entries(D.versions).map(([k,v])=>`<div class="cluster"><b>${packs[k]}</b><span class="sub">${v}</span></div>`))}</div>
+ <p>分别阅读每套脚本和少量简中文本。不据此推定同时加载、全部剧情可达，或安装版本与工坊现版相同。</p></section></div>
+ <div class="note">页面内的演示仅用于确认推理和可读性。没有执行正篇、加载第三方模组或改动任何正式策划。案例里的玩家体验、提示、建议与待审条款须经项目负责人决定。</div>
+ ${head("核对具体出处","可搜章节、算例编号、关键词与脚本文件名")}
+ <div class="filters">${filterInput("q","查出处","",null,"例如　历史继承、108、LegCo、预交") }${filterInput("sourceKind","类型",{book:"正式章节",check:"第 06 章算例",raw:"游戏及模组文件"},"book")}<button id="clear">清除筛选</button></div><div id="sourceResults"></div>
+ ${head("外部原始出处","版本和具体触发条件以对应版本的脚本为准")}
+ <div class="two">${join(official.map(([t,u,p])=>`<div class="block"><h3><a href="${esc(u)}" target="_blank" rel="noreferrer noopener">${t} ↗</a></h3><p>${p}</p></div>`))}</div>`;
+ function search(){
+  const q=$('#q').value,kind=$('#sourceKind').value;
+  let books=docs.filter(k=>match([k,D.docs[k].name],q)),nums=tests.filter(k=>match([k,D.tests[k].name],q)),raw=Object.keys(D.src).filter(k=>match([k,D.src[k]],q));
+  $('#sourceResults').innerHTML=`<div class="block">${!kind||kind==='book'?count(books.length,docs.length,"份章节")+(books.length?chaps(books.join(' '),""):empty):""}${!kind||kind==='check'?count(nums.length,tests.length,"组算例")+(nums.length?testlinks(nums.join(' ')):empty):""}${!kind||kind==='raw'?count(raw.length,Object.keys(D.src).length,"处文件定位")+(raw.length?`<div class="evidence"><ul>${join(raw.map(originEntry))}</ul></div>`:empty):""}</div>`
+ }
+ $('#q').oninput=search;$('#sourceKind').onchange=search;$('#clear').onclick=()=>{$('#q').value='';$('#sourceKind').value='';search()};search();
+}
+function render(){
+ let raw=location.hash.slice(1),[addr,q]=raw.split('?');
+ let [r,p]=addr.split("/");
+ try {p=decodeURIComponent(p||"")} catch{p=""}
+ const params=new URLSearchParams(q||"");
+ if(!Object.hasOwn(topnav,r))r="start";
+ $('#brief').hidden=true;$('#essay').hidden=true;
+ all('nav [data-tab]').forEach(a=>a.dataset.tab===r?a.setAttribute("aria-current","page"):a.removeAttribute('aria-current'));
+ $('#mobile').value=r;
+ document.title=topnav[r]+" · 道阻且长跨剧本玩法审查";
+ ({start:homepage,cases:casepage,paths,functions:funcpage,time:timetable,review:reviewPage,refs:refsPage,orders:orderpage,sources:sourcesPage})[r](p,params);
+ if(addr!=='main')window.scrollTo(0,0);
+}
+if("scrollRestoration" in history)history.scrollRestoration='manual';
+window.addEventListener("hashchange",render);
+render();
+</script>
+</body></html>
