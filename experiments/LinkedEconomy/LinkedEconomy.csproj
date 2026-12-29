@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Nolan.Linked</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Nolan.Core/Nolan.Core.csproj" />
+    <!-- 同一份源文件一次编译。保留两份实验各自的原始工程与固定历史复现途径。 -->
+    <Compile Include="../Macro/Model/*.cs" Link="Macro/%(Filename)%(Extension)" />
+    <Compile Include="../Micro/Ledger.cs" Link="Micro/Ledger.cs" />
+    <Compile Include="Contracts.cs;Civic/**/*.cs;Firms/**/*.cs;Homes/**/*.cs;Engine/**/*.cs" />
+  </ItemGroup>
+</Project>

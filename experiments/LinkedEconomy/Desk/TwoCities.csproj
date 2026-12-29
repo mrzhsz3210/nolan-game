@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <AssemblyName>TwoCities</AssemblyName>
+    <RootNamespace>Nolan.Linked.Desk</RootNamespace>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../LinkedEconomy.csproj"/>
+    <EmbeddedResource Include="Page.html;Desk.js;Paper.css" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
