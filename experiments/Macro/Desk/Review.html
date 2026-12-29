@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>诺岚帝国 · 经济推演室 | 道阻且长</title>
+<style>
+:root{--paper:#f6f2e9;--ink:#242322;--red:#992e26;--rule:#c9c1b0;--muted:#655f56;--green:#235f58;--light:#fffcf5;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#202223;color:#f7f2e7;border-top:5px solid var(--red)}header>div,main,footer{width:min(1240px,92%);margin:auto}
+header>div,.row,.spread,.tabs,.pair{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header>div{min-height:70px;justify-content:space-between}.brand{display:flex;align-items:center;gap:13px;font:700 22px var(--serif);letter-spacing:.09em}.brand span{font:13px "Microsoft YaHei";color:#d6cabb;letter-spacing:.18em;border-left:1px solid #796e62;padding-left:12px}
+nav{display:flex;gap:3px;align-self:stretch}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{background:transparent;border:1px solid var(--rule);padding:7px 14px;border-radius:2px}
+button:hover,select:hover{border-color:var(--red);color:var(--red)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c67c28;outline-offset:3px}
+nav button{padding:10px 16px;border:0;border-radius:0;color:#d9d4cb;border-bottom:4px solid transparent}nav button.on,nav button:hover{color:white;border-color:#c35747;background:#ffffff0c}
+main{padding:25px 0 30px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35}
+h1{font-size:clamp(29px,3vw,43px);letter-spacing:.025em}h2{font-size:23px}h3{font-size:19px}p+p{margin-top:10px}
+.eyebrow,.tag{font-size:12px;letter-spacing:.13em;font-weight:700;color:var(--red)}.eyebrow{margin:0 0 7px}
+.sub,.note,small,footer{color:var(--muted)}.note,small,footer{font-size:13px}.sub{margin-top:9px;max-width:880px}
+.spread{justify-content:space-between}.heading{margin-bottom:22px;align-items:flex-end}.tabs{gap:0}.tabs button{border-radius:0;padding:7px 16px;margin-left:-1px}.tabs button.on,button.primary{background:var(--red);border-color:var(--red);color:#fff}.tabs button.on{position:relative}
+button:disabled{opacity:.6;cursor:default}.plain{border:0;text-decoration:underline;text-underline-offset:4px;padding-inline:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.paper{position:relative;background:var(--light);padding:21px 24px;border:1px solid var(--rule);border-top:3px solid var(--ink);box-shadow:0 3px 0 #d9d0be55}
+.paper.redline{border-top-color:var(--red)}.stamp{color:var(--red);border:3px double currentColor;padding:1px 9px;transform:rotate(-4deg);letter-spacing:.14em;font-family:var(--serif);font-weight:700}
+.ledger{background:var(--ink);color:var(--paper);padding:21px 24px 23px;position:relative;overflow:hidden}.ledger small{color:#e4dbcd}.ledger .number{color:#fff;font-size:48px;letter-spacing:-.015em}.ledger .tag{color:#f0ad94}
+.ledger svg{display:block;width:100%;margin-top:13px}.number,.amount{font-family:Cambria,Georgia,serif;font-size:29px;line-height:1.3;font-weight:600}
+.amount{font-size:24px}.bad{color:var(--red)}.good{color:var(--green)}.muted{color:var(--muted)}.rubric{border-bottom:1px solid var(--rule);padding-bottom:11px;margin-bottom:14px}
+.block{margin-top:20px}.spacer{margin-top:12px}.line{border-top:1px solid var(--rule);padding-top:15px;margin-top:16px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:16px;border-top:1px solid var(--rule);padding:14px 0}
+.item{display:flex;flex-direction:column;gap:4px}.grid2,.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.evidence button{padding:9px;text-align:left}.evidence .on{background:#ece6d9;color:var(--green);border-color:#849389}
+.options{display:grid;gap:8px;margin-top:12px}.option{text-align:left;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;padding:10px 13px;background:#fffdf8}
+.option small{display:block;font-size:13px;line-height:1.5;margin-top:3px}.option b{font-size:16px}.index{font:italic 20px Cambria;color:var(--red)}
+.memo{background:#eee7d8;padding:12px 16px;border-left:3px solid #a67f46}.memo.good{border-color:var(--green);background:#e1ebe5}.memo.bad{border-color:var(--red);background:#f1e3db}
+details{margin-top:16px;border-top:1px solid var(--rule);padding:12px 0 0}summary{cursor:pointer;color:var(--muted)}summary:hover{color:var(--red)}details[open] summary{margin-bottom:12px}
+.scroll{overflow:auto}table{width:100%;font-size:14px;text-align:right;border-collapse:collapse;white-space:nowrap}th,td{padding:9px 12px;border-bottom:1px solid #dcd6ca}th{font-size:13px;color:var(--muted);font-weight:500}td:first-child,th:first-child{text-align:left}tr.hit{background:#eee6d7;color:var(--red)}tbody tr:hover{background:#ede9df}
+.filter{display:flex;gap:17px;align-items:flex-end;flex-wrap:wrap;border-block:1px solid var(--rule);padding:13px 0;margin-top:13px}label{display:grid;gap:4px;font-size:13px;color:var(--muted)}select{background:var(--light);color:var(--ink);font-size:15px;max-width:100%}input{accent-color:var(--red)}
+.months{display:flex;align-items:center;gap:4px;margin:12px 0;flex-wrap:wrap}.months button{font-size:13px;flex:1;white-space:nowrap;padding:6px 5px;border:0;border-bottom:2px solid var(--rule)}.months .on{color:white;background:var(--red);border-color:var(--red)}
+.track{height:8px;background:#e9e1d2;overflow:hidden;margin:6px 0 13px}.fill{height:100%;background:var(--green)}.track .warn{background:var(--red)}
+.chart{width:100%;display:block}.key{display:inline-block;width:15px;height:3px;background:var(--red);margin:0 6px 4px 0}.grey{background:#7d827c}
+.reading{padding:12px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:100px 1fr;gap:8px}.reading b{font-family:var(--serif);font-size:17px}.reading small{display:block}
+.belt{background:#262726;color:var(--paper);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px 21px;margin-top:18px}.belt b{font-size:18px;color:#fff}.belt span{color:#dd9a7b}
+footer{border-top:1px solid var(--rule);padding:17px 0 28px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}a{color:var(--green)}
+@media(max-width:980px){header>div{padding-top:11px;gap:8px}nav{overflow-x:auto;width:100%}nav button{padding:8px 12px;white-space:nowrap}.layout,.grid3{grid-template-columns:1fr;gap:16px}.paper{padding:18px}.grid3{gap:12px}.chart{max-height:300px}}
+@media(max-width:700px){h1{font-size:25px;text-wrap:balance}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0}nav button{padding:6px 2px}main{padding-top:18px}.brand{font-size:18px}.brand span{font-size:12px}.grid2{grid-template-columns:1fr}.tabs button{padding:6px 10px;font-size:14px}.heading{gap:16px}.ledger{padding:18px}.ledger .number{font-size:39px}.reading{grid-template-columns:1fr}.reading small{display:inline;margin-left:6px}.filter label{width:100%}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.number{font-size:24px}.note{font-size:13px}h2{font-size:21px}.evidence button{font-size:14px}.paper{padding:16px 14px}.belt{font-size:13px}}
+</style>
+<header><div><div class="brand"><svg width="38" height="42" viewBox="0 0 40 44" aria-hidden="true"><path fill="#ab3d31" d="M1 1h38v28L20 43 1 29z"/><g stroke="#fff2dd" stroke-width="1.6" fill="none"><path d="M7 29h26M9 26V12l11 12V10m0 14 11-12v14M7 8h26"/></g></svg>诺岚帝国<span>道阻且长 · 经济推演</span></div><nav id="navigation"></nav></div></header>
+<main id="page"></main>
+<footer><span>独立研究版　·　四篇共用一段历史　·　数值与人物情境供试算</span><span>可离线使用　 /　 不改动正篇存档</span></footer>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent), page=document.querySelector('#page');
+const navs=['工场来函','二十城推演','赋税与冬赈','停工与货路','运行原理','御前预算'];
+let pane=0;
+const fmt=(v,d=2)=>v.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sign=(n,d=2)=>(n>0?'+':'')+fmt(n,d);
+const btn=(text,doit,cl='')=>'<button class="'+cl+'" onclick="'+doit+'">'+text+'</button>';
+const tabs=(words,id,func)=>'<div class="tabs">'+words.map((w,i)=>btn(w,func+'('+i+')',i===id?'on':'')).join('')+'</div>';
+const metric=(name,value,unit='',cls='')=>'<div class="item"><small>'+name+'</small><div><span class="number '+cls+'">'+value+'</span> <small>'+unit+'</small></div></div>';
+const grid=(labels,rows,focus=-1)=>'<div class="scroll"><table><thead><tr>'+labels.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr class="'+(i===focus?'hit':'')+'">'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const select=(title,choices,id,code)=>'<label>'+title+'<select onchange="'+code+'">'+choices.map((s,i)=>'<option value="'+i+'" '+(i===id?'selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+const head=(k,title,intro,tools='')=>'<div class="spread heading"><div><div class="eyebrow">'+k+'</div><h1>'+title+'</h1><p class="sub">'+intro+'</p></div>'+tools+'</div>';
+const details=(label,body)=>'<details><summary>'+label+'</summary>'+body+'</details>';
+function change(i){pane=i;render();window.scrollTo(0,0)}
+function render(){
+ document.querySelector('#navigation').innerHTML=[0,5,1,2,3,4].map(i=>btn(navs[i],'change('+i+')',i===pane?'on':'')).join('');
+ page.innerHTML=[workshop,empire,tax,strike,principles,cabinet][pane]();
+}
+
+let file=0, orders=[], clues=[], end=false;
+const ledgerNames=['第一封','第二封','第三封','第四封'];
+const causeNames=['客商撤单','原料滞留','旧票未兑','换装新机'];
+const acts=['暂按原约','改派采购','另找运路','清结旧票','协商短班待遇'];
+const desc=['等下月的交货和工资回执。','只用已有的公共采购份额，另一个承包方会少接一批货。','缺料时改走陆路，承办方须付额外运费。','由买方核对已验收的货款，付清到期旧账。','工会与厂方商议，把新工法节省的工资分给短班工人。'];
+const answers=[
+ '客商撤掉了五分之一的订单。改派现有采购能补上这家厂的空班，原承包方却少了同一份生意。后续要查另一城是否闲下来了。',
+ '煤到了港口，迟迟没进工场。改道能恢复生产，每期多花 120 洛朗。下一步要比较常年绕行与修复换装站的代价。',
+ '货已交付，旧票一直没兑。补付后工场能再买原料。那笔钱属于上个月的销售，收回时不能再算一次产出。',
+ '机器每个工日能多做四分之一。分出节约的工钱后，短班仍是短班，工人却付得起原本的开销。另找客户也能用上空出来的生产能力。'];
+function chooseFile(n){file=n;orders=[];clues=[];end=false;render()}
+function inquire(i){if(!clues.includes(i))clues.push(i);render()}
+function decide(i){if(orders.length<2){orders.push(i);end=orders.length===2;render();if(innerWidth<980)document.getElementById('receipt').scrollIntoView({block:'start'})}}
+function calendar(days){
+ let n=Math.round(days/24);
+ return '<svg viewBox="0 0 540 62" role="img" aria-label="每格折合二十四个工日">'+Array.from({length:100},(_,i)=>'<rect x="'+(i%25*21.7)+'" y="'+Math.floor(i/25)*16+'" width="18.5" height="12" fill="'+(i<n?'#e2d6ba':'#af4c3c')+'"/>').join('')+'</svg>';
+}
+function workshop(){
+ const id=[1,3,0,2][file], c=data.cases[id];
+ const hist=[c.first];if(orders.length)hist.push(c.steps[orders[0]].second);if(end)hist.push(c.steps[orders[0]].finish[orders[1]]);
+ const now=hist.at(-1), done=now.shortfall===0;
+ let body=head('铎林　/　工场来函　0'+(file+1),'一百名临工，少了四百八十个工日','四封来函里的班簿都一样。查一查工场的账，再选一件能办的事。你有两个月观察和改正。',tabs(ledgerNames,file,'chooseFile'));
+ body+=`<div class="layout"><div><div class="ledger">
+ <div class="spread"><div class="tag">第 ${now.month} 月　·　实际有薪工日</div><small>常月 2,400 工日</small></div>
+ <div class="spread"><div class="number">${fmt(now.days,0)} <small>工日</small></div><div>${now.days===2400?'恢复常月排班':'比常月少 20%'}</div></div>
+ ${calendar(now.days)}<div class="spread spacer"><small>每格折合 24 个工日</small><small>红色为减少的工日</small></div></div>
+ <div class="paper" style="border-top:0">
+ <div class="metrics" style="border-top:0;padding-top:0">${metric('工钱与补款',fmt(now.totalPay,0),'洛朗')}${metric('百户生活缺口',fmt(now.shortfall,0),'洛朗',done?'good':'bad')}${metric('下月日用采购',fmt(now.nextOrder,0),'洛朗')}</div>
+ ${orders.length?`<div id="receipt" class="memo ${done?'good':''}"><strong>${acts[orders.at(-1)]}　/　第 ${now.month} 月回执</strong><p>${now.receipt}</p><p>${done?'这一期，百户的基本开销已有着落。':'仍有 '+fmt(now.shortfall,0)+' 洛朗缺口。'+(end?'':'可以根据回函再作一次决定。')}</p></div>`:''}
+ <div class="spread line"><h2>调阅来件</h2><span class="note">${clues.length} / 4 份已读</span></div>
+ <div class="evidence">${['订货簿','到料单','到期票据','交货与班簿'].map((x,i)=>btn((clues.includes(i)?'✓　':'＋　')+x,'inquire('+i+')',clues.includes(i)?'on':'')).join('')}</div>
+ ${clues.length?clues.slice().reverse().map(i=>'<p class="memo">'+c.clues[i]+'</p>').join(''):'<p class="note">来件记录的是第一个月的情况。按需要查阅，不消耗处置机会。</p>'}
+ </div></div><div class="paper redline">
+ <div class="spread rubric"><h2>${end?'三个月的回执':'下个月怎么办'}</h2><span class="stamp">${end?'复核':orders.length?'再议':'待办'}</span></div>`;
+ if(!end)body+=`<p class="note">选一项推进一个月。已有安排继续执行。此处合并各方可采取的行动，正篇按人物权限办理。</p>
+ <div class="options">${[1,2,3,4,0].map((i,j)=>btn('<span class="index">0'+(j+1)+'</span><span><b>'+acts[i]+'</b><small>'+desc[i]+'</small></span>','decide('+i+')','option')).join('')}</div>
+ <div class="line note">每户靠一份临工收入生活。日薪 1 洛朗，每月原有开销 24 洛朗。此例不动用积蓄和赊欠，消费的六成用于推算下月采购。</div>`;
+ else body+=`<h3 class="bad">${causeNames[id]}</h3><p class="spacer">${answers[id]}</p>
+ <div class="spacer">${grid(['月次','交货额','工日','补款','缺口'],hist.map((h,k)=>[k===0?'起初':acts[orders[k-1]],fmt(h.delivered,0),fmt(h.days,0),fmt(h.supplement,0),fmt(h.shortfall,0)]))}</div>
+ <p class="line"><strong>这三个月还缺 ${fmt(hist.reduce((a,b)=>a+b.shortfall,0),0)} 洛朗。</strong> 已经错过的工班不会在下月自动补发。</p>
+ <div class="spread block">${btn('重新办这封','chooseFile('+file+')')}${btn('下一封来函　→','chooseFile('+((file+1)%4)+')','primary')}</div>
+ <div class="line">${btn('看二十座城市发生了什么　→','change(1)','plain')}</div>`;
+ return body+'</div></div>'+shops();
+}
+
+const stories=['平年核账','扩产与换机','全国歉收','煤船延误','工业撤单','信用收缩','缺煤又缺周转','1033 年必经危机','扩产后的秋天','信用宽松与扩产','白榆歉收与断运'];
+const storyDesc=[
+ '固定收入和年度预算，检验一百二十个月的周转。停用额外冲击与强制剧情。',
+ '七月起两座工业城获得新订单。机具和轻工业的效率提高 25%，订单只多 15%。同时假定运输招聘、住房压力和到校客运已经出现。',
+ '全国收成减少一成。粮区先满足本地，再调余粮给缺粮的城市。十月封存新收成，直至下次收获。',
+ '连续两个月有四成进口煤受阻。铎林经洛维恩换装，白榆受影响的是部分货运，家里原用的薪柴没有跟着涨价。',
+ '两个月内，工业普通订单减少两成。观察当地发薪后，商业采购怎样在下一个月跟着变。',
+ '普通信用收缩持续两月。完全托管对直接金融影响限幅。真实的订单与到货仍单独核对。',
+ '两个月同时缺煤和缺周转。若煤还没到，单靠融通贷款不能让所有机器开起来。',
+ '本次试摆在 1033 年九月。各档都要面对这次危机。这里只试算损害与接管信号，政治处置尚未编排。',
+ '七月扩产，十月粮食减产一成，煤船又晚了两个月。看提前保供和事后补助，分别让谁渡过了难关。',
+ '两城扩产后另有意向买家，短期资金宽松最多支持多接四个百分点的订单。完全托管也会压低这部分正向波动。',
+ '白榆收成减少四成，年度补运合同只能填上当地短缺的三成。其他城市还有余粮。提前安排运路可把可达份额提高至八成半。'
+];
+const policies=['保留机动费','提前保供','到户补助','预备周转','开辟销路'];
+const plans=['六万洛朗暂留国库。其余年度照常执行原预算。','在冲击前一月用六万签下备用运力和陈粮调用权。受阻煤运可补一半，全国歉收时最多调用上年余粮 2.4 万吨。','当月、次月各最多三万，按已核的现金缺口发给家庭。补助不能替代没有到货的食品。','在冲击前一月花六万购买周转保障服务。只保护事先覆盖的应收款，试算覆盖九成五的负向信用波动。','在冲击前一月花六万完成规格认证。冲击发生后次月起，两座工业城有六个月试销单，最多增加常月一成的订单。到期后再看有没有后续客户。'];
+const modes=['完全托管','宏观调控','全面管理'];
+const signals=['由后台处理','可主动查办','可选政策方向','必经接管'];
+let story=8,policy=1,mode=1,period=3,chartKey=0,viewpoint=0,purchases=new Set(),citiesOpen=false;
+const date=t=>Math.floor((t-1)/12)+1028+' 年 '+((t-1)%12+1)+' 月';
+const run=(p=policy,m=mode,st=story)=>data.samples.find(x=>x.story===st&&x.policy===p&&x.mode===m);
+function newCase(){period=3;viewpoint=0;render()}
+function goMonth(k){period=k;viewpoint=0;render()}
+function lineChart(a,b,property){
+ const series=x=>x.rows.map(v=>v[property]),y1=series(a),y2=series(b);
+ let low=Math.min(...y1,...y2),high=Math.max(...y1,...y2);
+ if(low===high){low=Math.max(0,low-1);high+=1}
+ const x=i=>68+516*(a.rows[i].shift+3)/15, y=v=>150-122*(v-low)/(high-low);
+ const path=arr=>arr.map((v,i)=>x(i)+','+y(v)).join(' ');
+ return `<svg class="chart" viewBox="0 0 616 192" role="img" aria-label="同一条件下两种安排的逐月变化">
+ ${[0,.5,1].map(r=>'<path stroke="#d4ccbc" d="M68 '+(28+r*122)+'H584"/><text x="61" y="'+(32+r*122)+'" text-anchor="end" fill="#665f55" font-size="12">'+fmt(high-(high-low)*r,high>500?0:1)+'</text>').join('')}
+ <path stroke="#bda994" stroke-dasharray="4 4" d="M${x(period)} 12 V158"/>
+ <polyline points="${path(y2)}" fill="none" stroke="#737b78" stroke-dasharray="5 4" stroke-width="2.7"/>
+ <polyline points="${path(y1)}" fill="none" stroke="#9b3028" stroke-width="2.7" stroke-linejoin="round"/>
+ ${y1.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===period?5:2.8}" fill="#9b3028"><title>${date(a.rows[i].t)}　${fmt(v)}</title></circle>
+ ${i%2===0||i===13?'<text x="'+x(i)+'" y="178" fill="#655f56" font-size="12" text-anchor="middle">'+((a.rows[i].t-1)%12+1)+'月</text>':''}`).join('')}</svg>`;
+}
+function cityRows(a){
+ const index=a.rows[period].cities?period:[3,4,5,13].filter(i=>i<=period).at(-1);
+ if(index===undefined)return '<p class="line note">本次对照从冲击当月起留存分城详表。可在时间栏选择当月、次月、第三个月或次年同月。</p>';
+ const x=a.rows[index];
+ return `<details ${citiesOpen?'open':''} ontoggle="if(this.isConnected)citiesOpen=this.open"><summary>逐城核对　/　${date(x.t)}　·　二十城详表</summary>
+ <p class="note">金额列标明单位。临工篮子按基价 100 折算。上缴是当月实付，全年应缴仍按上年实收核定。下月采购为常月的百分比。详表取已选月份或此前最近一期。</p>
+ ${grid(['辖区','实际产出 万','人均工日','求职人数','食品指数','租金指数','缺货折价 洛朗','生活缺口 洛朗','补助实收 洛朗','下月采购 %','全年应缴 万','当月已缴 万'],x.cities.map(c=>[c.n,fmt(c.r),fmt(c.w),fmt(c.seekers,0),fmt(c.f),fmt(c.h),fmt(c.qty),fmt(c.x),fmt(c.a),fmt(c.p),fmt(c.b,3),fmt(c.t,3)]))}
+ </details>`;
+}
+function empire(){
+ const a=run(), b=run(0), row=a.rows[period], base=b.rows[period], yr=Math.floor((row.t-1)/12);
+ const keys=['days','gap','shortTons','real','power'], key=keys[chartKey],titles=['铎林机械业工日','全国当月生活缺口','粮食年度缺口','全国实际产出','铎林日薪购买力'];
+ const units=['天 / 人','万洛朗','吨','万洛朗','基期 100'];
+ const change=row[key]-base[key],alternate=policy===0?'与原安排相同':'比保留机动费 '+sign(change);
+ let h=head('模拟总账　/　1028 — 1037','一笔机动费，能保住什么','每次切换场景、政策或档位，都从同一起点另开一份试算。下方是研究对照，角色只能读到自己取得的材料。');
+ h+=`<div class="filter">
+ ${select('试验条件',stories,story,'story=+this.value;newCase()')}
+ ${story===0?'<label>机动费<span>照预算执行</span></label>':select('六万洛朗的安排',policies,policy,'policy=+this.value;newCase()')}
+ ${select('金融档位',modes,mode,'mode=+this.value;newCase()')}
+ <div style="margin-left:auto;text-align:right"><small>当前查看</small><h2>${date(row.t)}</h2></div></div>
+ <div class="months">${a.rows.map((m,i)=>btn(i===13?'次年同月':(i===3?'◆ ':'')+((m.t-1)%12+1)+'月','goMonth('+i+')',i===period?'on':'')).join('')}</div>
+ <div class="layout"><section class="paper redline">
+ <div class="spread rubric"><h2>${stories[story]}</h2><span class="tag">◆　${date(a.start)}</span></div>
+ <p>${storyDesc[story]}</p>${story?'<p class="memo">'+plans[policy]+'</p>':''}
+ <div class="metrics block">${metric('累计专项实付',fmt(row.allocation),'万')}${metric('当月到户',fmt(row.aid),'万')}${metric('当月生活缺口',fmt(row.gap),'万',row.gap?'bad':'good')}</div>
+ <div class="spread line">${select('观察一项变化',titles,chartKey,'chartKey=+this.value;render()')}<div style="text-align:right"><div><span class="amount">${fmt(row[key])}</span> <small>${units[chartKey]}</small></div><small>${alternate}</small></div></div>
+ ${lineChart(a,b,key)}
+ <div class="spread note"><span><i class="key"></i>当前安排　<i class="key grey"></i>保留机动费</span><span>连续 13 个月，另列次年同月</span></div>
+ <p class="note spacer">${['这是机械业平均实做天数。换机节约工时与被迫停工分别统计。','同一家庭篮子的未满足金额。缺货折价和无力付款分别记，均不自动转为债。','十月结算收获，按本季能否运到计算年度余缺。相邻月份不能相加。','春耕和秋收的入账季节不同。用相同月份或全年比较产出。','比较一日工钱能买多少。每月实际购买力另要乘上工日变化。'][chartKey]}</p>
+ </section>
+ <section class="paper"><div class="spread rubric"><h2>从铎林到白榆</h2><span class="stamp">已结账</span></div>
+ ${grid(['这一月','保留机动费','当前安排'],[['机械业交货 / 常月',fmt(base.factory)+'%',fmt(row.factory)+'%'],['临工工日',fmt(base.days),fmt(row.days)],['临工日薪指数',fmt(base.wageIndex),fmt(row.wageIndex)],['月工钱购买力',fmt(base.before),fmt(row.before)],['熟练工月薪指数',fmt(base.skilledIndex),fmt(row.skilledIndex)],['铎林房租指数',fmt(base.rent),fmt(row.rent)],['白榆运输工日',fmt(base.work),fmt(row.work)],['白榆食品指数',fmt(base.efood),fmt(row.efood)],['白榆柴烛指数',fmt(base.heating),fmt(row.heating)],['全国粮缺 · 吨',fmt(base.shortTons,0),fmt(row.shortTons,0)],['全国余粮 · 吨',fmt(base.freeGrain,0),fmt(row.freeGrain,0)]])}
+ <p class="note spacer">${row.shortTons&&row.freeGrain?'远方的粮仓还有存粮，本地能签下的运量却有限。':row.released?'动用上年留粮 '+fmt(row.released,0)+' 吨。只在这一个月扣一次。':row.openedPlaces?'另有客运、师资和费用保障时，铎林百人试点多 '+row.openedPlaces+' 人能到校。':'价格和购买力指数以基期为 100。工日按月折算，金额按洛朗记账。'}</p></section></div>`;
+ const w=row.witness, id=[story,policy,mode,period].join('-'), bought=purchases.has(id);
+ h+=`<section class="paper block"><div class="spread rubric"><h2>同一月，四篇能看到什么</h2>${tabs(['奥斯温','伊蕾娜','卡拉','第四篇'],viewpoint,'look')}</div>`;
+ for (let n of (viewpoint===3?[3,4]:[viewpoint])){
+ const item=w.notes[n];
+ h+=`<div class="reading"><div><b>${item.who}</b><small>${item.source}</small></div><div>${item.evidence}<p class="note spacer">${item.choice}</p></div></div>`;
+ }
+ if(viewpoint===3){
+ h+=`<div class="spread spacer"><div>${w.soldOut?'这次没有现货，钱留在手里。':bought?'已经买下缎带。个人余款 '+fmt(row.purchase.personal)+' 洛朗，家庭公款没有变。':'缎带 '+fmt(w.costOfGoods)+' 洛朗。玛蒂尔德的试算钱袋里有 5 洛朗。'}</div>
+ ${w.soldOut||bought?'':btn('用自己的钱买下','buy()','primary')}</div>
+ <p class="note spacer">每份月末样本独立。这里按剧情次序读两人的片段。同月重读保留购买结果，刷新页面会重置。来访者使用三口之家原账，和温特家的钱包分开。</p>`;
+ }
+ h+=`<p class="note spacer">阅读样本只演示材料的到达顺序。地方报表落后一期，当地访谈和商店见闻取本期。人物与行动均为候选。</p></section>`;
+ h+=`<section class="block paper"><div class="spread rubric"><h2>再看预算和下一年</h2><span class="note">金额以万洛朗计　/　研究回放，可查后续年份</span></div>
+ <div class="metrics" style="border-top:0">${metric('所选年实际产出',fmt(a.annual[Math.floor((row.t-1)/12)].real))}${metric('次年中央实收',fmt(a.annual[Math.floor((row.t-1)/12)+1].rev))}${metric('扣除专款后现金',fmt(row.free))}${metric('本月缺货折价',fmt(row.physical))}</div>
+ ${grid(['当期档位对照','信用直接影响','工日 · 铎林','生活缺口 · 万','办理'],modes.map((m,i)=>{const r=run(policy,i).rows[period];return [m,sign(r.bank)+'%',fmt(r.days),fmt(r.gap),r.response===null?'照常办理':signals[r.response]]}),mode)}
+ <p class="note spacer">这是把实体政策固定后的平行比较。宏观与全面档在同一操作下可同值。完全托管限制普通信用波动的正负影响，保留真实缺货和必经剧情。</p>
+ ${row.roster?details('铎林机械业　/　同一工种里，谁排到几班',grid(['雇约','人数','人均工日','合计工日','已发合计 · 洛朗','人均实发 · 洛朗'],row.roster.map(x=>[x.temporary?'临工':'固定薪俸',fmt(x.workers,0),fmt(x.daysEach),fmt(x.workdays),fmt(x.paid),fmt(x.meanPay)]))+'<p class="note spacer">合成人数按基期薪酬份额估算。临工先按整班分配，余量计作一次折合工日。固定合同保留约定月薪。这里只拆分行业总账，未重复发钱。</p>'):''}
+ ${cityRows(a)}
+ ${delayedLevy(a,b)}
+ ${details('十年决算　/　展开核对',grid(['年','实际产出','名义产出','中央实收','实际支出','年末现金','其中专款','扣除专款','本金','欠付','累计生活缺口'],a.annual.map(x=>[x.year,...['real','nominal','rev','spend','cash','locked','free','debt','due','gap'].map(k=>fmt(x[k]))]),yr))}
+ </section>`;
+ return h;
+}
+function look(k){viewpoint=k;render()}
+function buy(){purchases.add([story,policy,mode,period].join('-'));render()}
+
+let boundary=2,statement=0,law=2,defer=0;
+function setDate(k){statement=k;render()}
+function setLaw(k){law=k;render()}
+function setBoundary(k){boundary=k;render()}
+function setDelay(k){defer=k;render()}
+function tax(){
+ let x=data.taxes[law][statement?'closing':'october'], bands=data.bands.slice(boundary*3,boundary*3+3);
+ const price=v=>fmt(v/10000), selected=bands[law], el=data.deferral[defer];
+ return head('中央议会　/　赋税与冬赈','再收一万，市库能多留多少','沿用第 06 章的两份材料。这里试算税案和经费来源，审批与核定仍由正篇办理。金额以万洛朗计。',tabs(['十月预计','年终复核'],statement,'setDate'))+
+ `<section class="paper redline"><div class="spread rubric"><h2>下一年由谁出钱</h2>${tabs(['旧法整档','甲案分段','乙案分段'],law,'setLaw')}</div>
+ <p>${data.taxes[law].terms}</p><div class="metrics block">${metric('二十城应缴合计',price(x.proposed))}${metric('较旧法少收',price(x.loss))}${metric('邮运转拨',price(x.postal))}${metric('四城承接冬赈',price(x.local))}${metric('民生仍缺',price(x.gap),'万',x.gap?'bad':'good')}</div>
+ <div class="memo ${x.gap?'bad':'good'}">${x.gap?'两处来源都用足，仍须另议民生经费。':x.loss?'已补足原有民生规模。邮运可用于扩建的款项还剩 '+price(x.postLeft)+' 万。四城接办减少中央支出，不增加中央收入。':'保留旧法。中央没有新增的补足压力，跨档的地方仍要面对陡增的缴款。'}</div>
+ ${details('二十城分别多留了多少',grid(['城市','计缴收入','整档','甲案','乙案','本案承接','扣除承接后较旧法'],x.cities.map(c=>[c.name,price(c.revenue),price(c.old),price(c.a),price(c.b),price(c.local),sign((c.afterRelief-c.oldKeep)/10000)])))}
+ </section>
+ <div class="grid2 block"><section class="paper"><div class="spread rubric"><h2>跨过一道税档</h2>${tabs(['100 万','250 万','500 万'],boundary,'setBoundary')}</div>
+ <p>计缴收入从 ${selected.edge-1} 万变为 ${selected.edge} 万。</p>
+ ${grid(['算法','原应缴','新应缴','地方留款变化'],bands.map(x=>[x.name,fmt(x.before),fmt(x.after),sign(x.change)]),law)}
+ <p class="note spacer">留款只比较基数减去次年应缴。市库现金另看到账日和支出。</p>
+ <div class="line"><h3>若把一万收入挪到明年</h3><p class="spacer">同样两年收足 ${selected.edge*2} 万。两年各收 ${selected.edge} 万，与先收 ${selected.edge-1} 万、再收 ${selected.edge+1} 万相比，按当前方案合计${selected.twoYearGain>0?'少缴':'多缴'} <b class="bad">${fmt(Math.abs(selected.twoYearGain))} 万</b>。</p>
+ <p class="note">这是制度激励的压力测试。合法缓征仍有补缴情形，账外瞒报另查。不要赋予地方能无限延期的无成本操作。</p></div></section>
+ <section class="paper"><h2 class="rubric">白榆缓征一成地税</h2>${tabs(['照征','缓征','缓征与垫款'],defer,'setDelay')}
+ <p class="note spacer">另用 1027 年原账作静态试算，沿用旧法。假定年内尚未补缴。</p>
+ ${grid(['项目','万洛朗'],[['原应征田亩地税',price(el.assessedLand)],['当年既定应缴',price(el.fixedDue)],['本年经常实收',price(el.revenue)],['中央垫付',price(el.advance)],['本年实收加垫款减应缴',price(el.after)],['农户待补',price(el.farmerOwes)],['地方待返还',price(el.cityOwes)],['次年按实收试核',fmt(el.nextDue/10000,4)]])}
+ <p class="note spacer">农户向市库补缴，市库向中央返还。垫款排除在经常收入以外。</p></section></div>
+ <section class="paper block"><h2 class="rubric">白榆冬赈　/　发放率提高，谁没领到</h2>
+ <p>市府只报告在册和实领户数。两次在册发放率分别为 ${data.rosters.map(r=>fmt(r.report,1)+'%').join(' 和 ')}。第二次清册上的人全领到了。</p>
+ ${details('展开独立复核材料　/　实际应领范围',grid(['批次','应领户','列册户','实领户','在册发放率','实际覆盖率','应领未领户'],data.rosters.map((r,i)=>[i+1,fmt(r.eligible,0),fmt(r.listed,0),fmt(r.collected,0),fmt(r.report,1)+'%',fmt(r.coverage,1)+'%',r.unserved]))+'<p class="note spacer">两次应领范围相同。地址未改、补正积压和故意删户都可能造成遗漏。查明名单之前，先救急再核实。清册本身不能证明钱被侵吞。</p>')}
+ </section>`;
+}
+let lengthIndex=2,bufferIndex=1,bypassIndex=1;
+const dayList=[2,4,8,12,16,24], stockList=[0,1,3,6], altList=[0,.1,.5,.85,1];
+function strike(){
+ const days=dayList[lengthIndex], stock=stockList[bufferIndex], alt=altList[bypassIndex];
+ const find=(name,a)=>data.walkouts.find(x=>x.kind===name&&x.days===days&&x.buffer===stock&&x.alternative===a);
+ const big=find('铎林',.85),small=find('提登明德',alt);
+ return head('工会来报　/　停工与货路','三千人停工，和三百人停工','人数与行业占比决定行动规模的参考。下游受到多少影响，还要看哪一批货只有这条路能送。')+
+ `<div class="filter">${select('停工时长',dayList.map(x=>x+' 天'),lengthIndex,'lengthIndex=+this.value;render()')}${select('两地缓冲',stockList.map(x=>x+' 天用量'),bufferIndex,'bufferIndex=+this.value;render()')}${select('港口可绕行比例',altList.map(x=>fmt(100*x,0)+'%'),bypassIndex,'bypassIndex=+this.value;render()')}</div>
+ <div class="grid2 block">${[big,small].map((x,i)=>`<section class="paper ${i?'redline':''}">
+ <div class="spread rubric"><h2>${x.kind} · ${i?'换装工段':'轻工车间'}</h2><span class="tag">${fmt(x.workers,0)} 人</span></div>
+ <p>当地行业雇员 ${fmt(x.sectorJobs,0)} 人，参与占 ${fmt(x.share*100)}%。${i?'此工段承担样本线路 75% 的换装。':'按本地行业份额供货，八成半能转给其他厂。'}</p>
+ <div class="metrics block">${metric('直接损失工日',fmt(x.lostDays,0),'天')}${metric('下游少做',fmt(x.downstreamDays,0),'工日',x.downstreamDays?'bad':'good')}</div>
+ <div class="spread"><small>尚未按期交付</small><b>${fmt(x.delayed)} 天用量</b></div><div class="track"><div class="fill warn" style="width:${100*x.delayed/days}%"></div></div>
+ ${grid(['履约情况','折合正常需求日'],[['原本受阻',fmt(x.atRisk)],['使用缓冲',fmt(x.covered)],['由替代方交付',fmt(x.diverted)],['复工首月赶交',fmt(x.caughtUp)],['仍待交付',fmt(x.remaining)]])}
+ <p class="spacer">工资少发 ${fmt(x.lostPay,0)} 洛朗，互助金实际发出 ${fmt(x.aid,0)}，可用储备余 ${fmt(x.remainingFund,0)}。</p></section>`).join('')}</div>
+ <p class="memo block">${small.downstreamDays>big.downstreamDays?'人少的换装工段牵连了更多下游工班。提高绕行比例，看看这个结果能否反转。':small.downstreamDays<big.downstreamDays?'替代运力保护了下游。换装工人自己少领的工钱仍然要处理。':'两地未及时交货造成的下游工日损失相同。直接损失仍各自入账。'}</p>
+ <p class="note block">只比较两条假设合同。两地各关联一万二千名下游雇员，复工后有两日赶工余量。日薪 1 洛朗，六成按班、四成依约保留一半。各有 9,000 洛朗可用互助金，每人每天补半洛朗，最多三天。人数不随轮次变化，不代替工会作决定。</p>`;
+}
+
+function principles(){
+ return head('研究说明　/　运行原理','工钱花出去以后，订单才回来','二十城各有行业、雇约和市库。全国汇总看增加值与人口，家庭能否照常生活还要看各自的薪酬与价格。')+
+ `<div class="belt"><b>上月订单</b><span>→</span><b>本月到料与开工</b><span>→</span><b>交货与工钱</b><span>→</span><b>家庭实际购买</b><span>→</span><b>下月进货 ↺</b></div>
+ <div class="grid3 block">${[
+ ['实物','哪些条件限制开工','把订单、设备工时、可到原料和可用周转资金换成同一工作量，取最小值。仓储和改道只能补上实际可用的那一份。'],
+ ['分配','谁得到增长的好处','按行业保留临工和固定合同两组。换机能节约工时，现有订单没跟上时，月薪和临工收入可以朝两个方向走。'],
+ ['价格','有钱能买多少','按食品、住房、取暖照明、衣物日用、服务分别调价。先算能买到的数量，再看钱够不够。有货缺钱和有钱缺货分别核对。'],
+ ['民生','哪一户先出问题','不同组分别动用储蓄、领取已核补助。未满足需要按当前篮子折价，不能拿另一组的结余抵掉，也不会自动成为借款。'],
+ ['财政','何时能收到钱','本地应税成交进入市库。按上年实收定档，常年二、五、八、十一月付款。逐城累计实缴超过基数的 5% 才归民生专款。'],
+ ['证据','人们如何知道','来报、班簿、收讫簿和店内见闻各有来源。先结算一次，再依时间和权限分发。季度核对在后台处理。']
+ ].map(([k,title,b])=>'<div class="paper"><div class="eyebrow">'+k+'</div><h2>'+title+'</h2><p class="spacer">'+b+'</p></div>').join('')}</div>
+ <div class="grid2 block"><div class="paper redline"><h2 class="rubric">怎样试出差别</h2>
+ <p>先选「扩产与换机」，对照交货量和月工钱购买力。再选「开辟销路」，对照次月和试销期满后的工日。</p>
+ <p>在「白榆歉收与断运」里切换「提前保供」与「到户补助」，分别看当月缺钱和全年缺粮。去第四篇读同一户的来访记录。</p>
+ <p>最后看「缺煤又缺周转」。提前给货款上保障，铎林能多开几班？</p><div class="block">${btn('打开二十城推演','change(1)','primary')}</div></div>
+ <div class="paper"><h2 class="rubric">这次试算的边界</h2>
+ <p>沿用第 03、20 至 27 章和冬赈的试算表。年人均产出参照为 100 洛朗，二十城人口合计 404 万。时间按月，非完整历法。</p>
+ <p>劳动分成、运力、样本工场、试销合同、危机强度与人物片段都是候选。未运行完整十年剧情、议会、法律程序、跨行清算、人口迁移或个人生涯。这里只记录必经危机接管信号。</p>
+ <p>工场来函、税案和停工为独立的受控试验，不会把额外人口和收入并入二十城。</p></div></div>`;
+}
+
+function delayedLevy(a,b){
+ const mark=a.annual.findIndex((x,i)=>i>0&&x.dDue!==b.annual[i].dDue&&Math.abs(x.dDue-b.annual[i].dDue)>50);
+ const info=grid(['年度','铎林当年实收','依上年核定','实际缴付','划入民生','年内动用授信','新增借息 · 洛朗','年末市库现金'],a.annual.map(x=>[x.year,fmt(x.dRev),fmt(x.dDue),fmt(x.dPaid),fmt(x.dWelfare),fmt(x.dDrawn),fmt(x.dInterest),fmt(x.dCash)]),mark);
+ return (mark>0?'<p class="memo block"><b>试销结束后，税单才到了。</b> '+a.annual[mark-1].year+' 年铎林市库实收从对照的 '+fmt(b.annual[mark-1].dRev)+' 万升至 '+fmt(a.annual[mark-1].dRev)+' 万。次年按旧法整档核定，应缴从 '+fmt(b.annual[mark].dDue)+' 万升至 '+fmt(a.annual[mark].dDue)+' 万。地方实际提取授信 '+fmt(a.annual[mark].dDrawn)+' 万。</p>':'')+
+ details('铎林税单　/　去年的订单，怎样影响今年的市库',info+'<p class="note spacer">除新增短借利息外均为万洛朗。年度实收是经常性收入。各城实缴超过基数 5% 的部分划入民生。专款结余不能直接拿去开新项目。</p>');
+}
+function shops(){
+ return details('另案对照　/　白榆商铺少收的八十洛朗',`<div class="paper"><h2>钱没到，货卖出去了吗？</h2>
+ <p class="sub">另取第 06 章仓场的百户样本。甲案人人足班，乙案八十人多做五天、二十人仍只有二十天。两种工资总额都为 2,400 洛朗。</p>
+ ${grid(['按洛朗折算','本月成交','本月消费实付','收回旧欠','应收余额','缺货待寻','付得起的补单'],data.shop.map(x=>[x.title,...[x.receipt.sales,x.receipt.cash,x.receipt.repaid,x.outcome.next.owed,x.outcome.sourcingRequest,x.outcome.funded].map(v=>fmt(v,0))]))}
+ <p class="note spacer">为单独检验周转，假定同一价格、全额预付进货，现金合并作对照。赊购能维持消费，进货仍可能缺钱。收回八十旧账那个月，商铺收现 2,480，新增销售仍为 2,400。缺货问询只回到对应货类。</p>
+ <h2 class="rubric block">八十洛朗到谁手里了</h2>
+ <p>沿用乙案二十户短班，先看同一批救助在不同环节的快照，再看最下一行等额普发的对照。每行单独核账，不能纵向累加。金额为洛朗。</p>
+ ${grid(['截止情况','国库已付','地方收讫','家庭实领','消费','新增储蓄','仍缺','短缺户数','能付的补单'],data.disbursements.map(x=>[x.stage,...[x.batch.dispatched,x.batch.arrived,x.batch.claimed,x.sales,x.saved,x.gap,x.shortHomes,x.nextOrder].map(v=>fmt(v,0))]))}
+ <p class="note spacer">二十户按缺口领到，百户都够过冬。若百户各拿八十赫勒，同样发出八十洛朗，另有六十四留在原本足班的人家。两种发法只作独立验算。</p>
+ </div>`);
+}
+let freight=2,sales=2,sequence=0,weather=8,completed=[],awardId=-1,assessment=false;
+const places=['两城平分','交铎林承做','交维廷根承做'];
+function signAward(i){
+ if(awardId!==-1||sequence!==4)return;
+ awardId=i;render();document.getElementById('tender').scrollIntoView({block:'center'})
+}
+function assess(){assessment=true;render();document.getElementById('tender').scrollIntoView({block:'start'})}
+function newBid(){awardId=-1;assessment=false;render();document.getElementById('tender').scrollIntoView({block:'center'})}
+function followOrder(d){
+ const n=awardId, baseline=d.awards[0], a=d.awards[n];
+ const cash=x=>fmt(x/10000), days=(x,k)=>fmt(x[k].days);
+ let h='<section id="tender" class="paper redline block"><div class="spread rubric"><h2>下一批机具交给谁</h2><span class="stamp">'+(n<0?'待议':places[n])+'</span></div>';
+ if(n<0)return h+'<div class="grid2"><div><h3>1031 年六月　·　建设部门呈件</h3><p>两地都接得下。七月至十二月每月订货 4.5 万，原拟两地平分。建设预算已经批准，半年总额 27 万，不再加钱。沿用上一份历史，六月以前的账不能重开。</p></div><div class="memo"><strong>两封来信</strong><p>铎林希望多排几班。维廷根来信说，他们的临工也要过冬。市库若跨过整档税线，明年还要按更高税率上缴。</p></div></div><div class="row block">'+places.map((p,i)=>btn(p,'signAward('+i+')',i===0?'primary':'')).join('')+'</div></section>';
+ h+='<div class="spread"><h3>1031 年八月　·　七月交货和班簿</h3><span class="note">七月按约交货。每月合计 '+cash(a.tender.dolin+a.tender.witting)+' 万洛朗</span></div>';
+ h+=grid(['地区','月合同额 · 万','半年较原案 · 万','七月工日','较原排班 · 天','不足 22 天的临工','机械业工资 · 万'],['dolin','witting'].map(k=>[a[k].city,cash(a.tender[k]),sign(a[k].moreOrders/10000),days(a,k),sign(a[k].days-baseline[k].days),fmt(a[k].short,0)+' / '+fmt(a[k].casual,0),cash(a[k].payroll)]));
+ h+='<div class="memo">'+(n===0?'两个城市都保住原定份额。':a[n===1?'dolin':'witting'].city+'多接的 13.5 万订单，从另一城的份额里扣除。')+' 这批订单十二月底结束。</div>';
+ const town=a.dolin.short?a.dolin:a.witting.short?a.witting:null;
+ h+='<div class="reading"><b>地方班簿摘报</b><div>'+(town?town.city+'的机械业临工中，有 '+fmt(town.short,0)+' 人排不满 22 天。和两城平分时相比，这座城七月少发了 '+fmt(baseline[town===a.dolin?'dolin':'witting'].payroll-town.payroll)+' 洛朗。工人还在名册上。':'两地临工都排到至少 22 天。还有人没有排满 24 天。')+'<p class="note spacer">这批试算按整班排工，余量折算。报表只在假定已获该批班簿的条件下展示，不据此推断工会态度。</p></div></div>';
+ if(!assessment)return h+'<div class="block">'+btn('查看次年决算　→','assess()','primary')+'</div></section>';
+ h+='<h3 class="line">1032 年决算　·　税单和现金是两回事</h3>';
+ h+=grid(['地区','上年经常实收','本年核定','实缴','年内提取授信','新增利息 · 洛朗','年末现金'],[a.dolin,a.witting].map(x=>[x.city,cash(x.receipts),cash(x.nextDue),cash(x.nextPaid),cash(x.nextBorrowed),fmt(x.nextInterest),cash(x.finalCash)]));
+ h+='<p class="note spacer">除新增利息外，金额为万洛朗。这里只列已收讫的税款。年末现金已经计入日常支出、当年缴款和借还情况。</p>';
+ h+='<div class="memo">'+(a.dolin.nextDue!==baseline.dolin.nextDue&&Math.abs(a.dolin.nextDue-baseline.dolin.nextDue)>500000?'这次改派改变了铎林次年的税档。':'铎林按上年实收整档核定。')+' 国库全年实收 '+cash(a.nextCentralReceipts)+' 万，扣除民生专款后年末现金 '+cash(a.nextCentralFree)+' 万。另开项目仍须有授权。</div>';
+ h+=details('研究复盘　/　三种分单，沿用同一份六月账',grid(['改派','铎林工日','维廷根工日','铎林应缴','维廷根应缴','下半年全国生活缺口','次年中央实收','年末未锁现金'],d.awards.map((v,i)=>[places[i],days(v,'dolin'),days(v,'witting'),cash(v.dolin.nextDue),cash(v.witting.nextDue),cash(v.householdGap),cash(v.nextCentralReceipts),cash(v.nextCentralFree)]),n));
+ return h+'<div class="row block">'+btn('从六月另拟采购','newBid()')+'</div></section>';
+}
+function updateDraft(which,v){
+ if(which===0){freight=v;sales=Math.min(sales,6-freight)}
+ if(which===1){sales=v;freight=Math.min(freight,6-sales)}
+ const relief=6-freight-sales;
+ for(const [id,num] of [['freight',freight],['sales',sales],['relief',relief]]){
+   const item=document.getElementById(id); if(item)item.value=num;
+   document.getElementById(id+'Value').textContent=num+' 万';
+   document.getElementById(id+'Band').style.width=(num/6*100)+'%';
+ }
+ document.querySelector('#outlay').textContent=(freight+sales)+' 万';
+}
+function step(){
+ if(sequence<4)sequence++;
+ if(sequence===4){
+    const pick=currentDraft();
+    if(!completed.includes(pick))completed.unshift(pick);
+ }
+ render()
+}
+function currentDraft(){return data.cabinet.find(x=>x.weather===weather&&x.budget.freight===freight&&x.budget.sales===sales)}
+function resetDraft(same){sequence=0;awardId=-1;assessment=false;window.scrollTo(0,0);if(!same)weather=weather===8?1:8;render()}
+function cabinet(){
+ const a=currentDraft(),relief=6-freight-sales;
+ const bar=(id,k,color)=>'<span id="'+id+'Band" style="display:block;height:11px;background:'+color+';width:'+(100*k/6)+'%"></span>';
+ let o=head('奥斯温　/　御前预算试验','今秋，六万洛朗怎么用','1030 年八月，两座工业城换了新机。工场交货多了，临工领的钱却少了。沿河商号又来问入冬前要不要多订运力。');
+ o+=`<div class="layout"><section class="paper redline"><div class="spread rubric"><h2>九月机动费</h2><span class="stamp">${sequence?'已签发':'待拟'}</span></div>
+ <div style="display:flex;margin:20px 0 10px;overflow:hidden">${bar('freight',freight,'#295d58')+bar('sales',sales,'#9c3428')+bar('relief',relief,'#b49254')}</div>
+ <div class="note">一格一万，合计不超过六万。提高一项时先动用留给救助的余款，余款用尽后再压缩另一项。</div>
+ ${[['freight','备用运力',freight,'#295d58','先订备用运力和陈粮调用权。即使船期正常，也要按约付费。'],['sales','开辟销路',sales,'#9c3428','为新规格验货、认证。十一月起可以接六个月试销单，仍要等原料到齐。'],['relief','临时补助',relief,'#95702f','余款分给十月与十一月，按已核的现金缺口实付。缺货仍需另找途径。']].map(([id,name,v,color,help],i)=>`<div class="line">
+ <div class="spread"><h3 style="color:${color}">${name}</h3><b id="${id}Value">${v} 万</b></div>
+ ${i<2?`<input aria-label="${name}" id="${id}" type="range" min="0" max="6" value="${v}" style="width:100%;accent-color:${color}" ${sequence?'disabled':''} oninput="updateDraft(${i},+this.value)">`:''}
+ <small>${help}</small></div>`).join('')}
+ <div class="spread line"><strong>九月签约支出　<span id="outlay">${freight+sales} 万</span></strong>
+ ${sequence===0?btn('签发试案　→','step()','primary'):'<span class="note">实际已付 '+fmt(a.september/10000,0)+' 万</span>'}</div></section>
+ <section class="paper"><div class="spread rubric"><h2>${['财政部呈件','九月 · 合同回执','十一月 · 收到十月报','次年一月 · 岁末来报','次年六月 · 回看这笔钱'][sequence]}</h2><span class="tag">${sequence} / 4</span></div>`;
+ const norm=weather===1;
+ if(!sequence)o+=`<p>机动费已有授权，眼前的资金足够。三项经费不可各花一遍。</p>
+ <div class="memo block"><b>工商部</b><p>两地工场的交货量比常月多一成半。新机省时，铎林临工平均只排到 22.08 天。</p></div>
+ <div class="memo block"><b>沿河来电</b><p>秋收尚未过秤。煤驳能否赶上换装，港口还没给准信。</p></div>
+ <p class="note block">这里假定预算、用途与承办方都已依法落实。次年六月还可决定下一批机具交给谁，跟到 1032 年决算。</p>`;
+ if(sequence>=1)o+=`<div class="reading"><b>九月</b><div>国库已付 ${fmt(a.september/10000,0)} 万。${a.september?'承办方收讫，尚无到站或交货凭据。':'未签备用与试销合同。'}${relief?'余下 '+relief+' 万等地方发放。':'没有为临时补助另留款项。'}</div></div>`;
+ if(sequence>=2)o+=`<div class="reading"><b>十月实况</b><div>${norm?'收成正常，煤船按时抵达。':'歉收一成，部分煤船没赶上换装。'} 铎林临工本月做了 <b>${fmt(a.octoberDays)} 天</b>，白榆运输业 ${fmt(a.localOctoberDays)} 天。${relief?'十月补助已到户 '+fmt(a.octoberRelief/10000)+' 万。':''}<p class="spacer">${a.shortage?'全国粮源还差 '+fmt(a.shortage,0)+' 吨。':'现有粮源足够。'}</p></div></div>`;
+ if(sequence>=3)o+=`<div class="reading"><b>十二月</b><div>${sales?'试销单已进厂。':'原有合同继续执行。'}铎林临工平均排到 <b>${fmt(a.decemberDays)} 天</b>。白榆食品指数 ${fmt(a.localDecemberFood)}。${relief?'十一月实发 '+fmt(a.novemberRelief/10000)+' 万。':''}</div></div>`;
+ if(sequence>=4)o+=`<div class="reading"><b>次年五月</b><div>二月中央实收 ${fmt(a.nextFebruary/10000)} 万。${sales?'四月底试销期满，五月排班回到':'五月临工排班仍为'} <b>${fmt(a.mayDays)} 天</b>。${sales?'下一个买主还没签约。':''} <b>下方还有一份机具采购呈件。</b></div></div>
+ <div class="row block">${btn('同一秋天另拟','resetDraft(true)')}${btn('换个秋天再试','resetDraft(false)','primary')}</div>`;
+ if(sequence>0&&sequence<4)o+='<div class="block">'+btn(['','收下一份来报　→','看到年末　→','看到试销结束　→'][sequence],'step()','primary')+'</div>';
+ o+='</section></div>';
+ if(sequence===4)o+=followOrder(a);
+ if(completed.length)o+=`<section class="paper block"><h2>已结清的方案</h2><p class="note spacer">金额以万洛朗计。累计数从十月到次年四月。生活缺口含缺货折价。十月的房租要当月付，十一月到的订单不能补上十月错过的消费。换一个秋天只改变收成和煤运。</p>
+ ${grid(['外部条件','运力 / 销路 / 补助','十月工日','十月生活缺口','十二月工日','七个月实际产出','七个月生活缺口','次年二月实收'],completed.map(x=>[x.weather===1?'平年扩产':'歉收与断煤',[x.budget.freight,x.budget.sales,x.budget.relief].join(' / '),fmt(x.octoberDays),fmt(x.octoberUnmet/10000),fmt(x.decemberDays),fmt(x.realThroughApril/10000),fmt(x.unmetThroughApril/10000),fmt(x.nextFebruary/10000)]))}
+ </section>`;
+ return o;
+}
+render();
+</script>
+</html>
