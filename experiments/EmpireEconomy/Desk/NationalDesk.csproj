@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Nolan.EmpireEconomy.Desk</RootNamespace>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../EmpireEconomy.csproj" />
+    <EmbeddedResource Include="Page.html;Letter.css;Paper.css;Charts.js;Desk.js" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

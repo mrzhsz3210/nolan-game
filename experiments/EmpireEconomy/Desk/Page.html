@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>诺岚帝国统计年鉴 · 二十城经济推演</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="Paper.css">
+<script src="Charts.js" defer></script>
+<script src="Desk.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="book" viewBox="0 0 52 52">
+      <g stroke="currentColor" fill="none" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M26 47Q1 36 7 14M26 47Q51 36 45 14M11 20q7 0 15 5 8-5 15-5v17q-8 0-15 5-7-5-15-5ZM26 25v17M14 24l9 3m-9 1 9 3m-9 1 9 3m15-11-9 3m9 1-9 3m9 1-9 3"/>
+        <path fill="currentColor" stroke="none" d="M26 2l2.4 8.2L36 13l-7.6 2.6L26 23l-2.4-7.4L16 13l7.6-2.8ZM13 8l1.4 3.6L18 13l-3.6 1.4L13 18l-1.4-3.6L8 13l3.6-1.4ZM39 8l1.4 3.6L44 13l-3.6 1.4L39 18l-1.4-3.6L34 13l3.6-1.4ZM7 27Q0 24 1 17q5 2 6 10m3 8Q2 32 1 27q8 2 9 8m8 8Q9 43 6 37q8 1 12 6m27-16q7-3 6-10-5 2-6 10m-3 8q8-3 9-8-8 2-9 8m-8 8q9 0 12-6-8 1-12 6"/>
+      </g>
+    </symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></symbol>
+    <symbol id="tune" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h4m4 0h10"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+    <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="end" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="etch" viewBox="0 0 530 130">
+      <defs>
+        <pattern id="hatch" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M0 5 5 0" stroke="currentColor" opacity=".6"/></pattern>
+        <pattern id="bars" patternUnits="userSpaceOnUse" width="8" height="6"><path d="M1 6V1h4v5" stroke="currentColor"/></pattern>
+        <g id="wheel" stroke="currentColor" fill="none">
+          <circle r="66" stroke-width="8" stroke-dasharray="7 5.96"/><circle r="62" stroke-width="2"/><circle r="53"/>
+          <circle r="49" stroke-width="3"/><circle r="19"/><circle r="14" stroke-width="2"/><circle r="8"/>
+          <path id="spoke" d="M-8-18Q-3-27-6-47H6Q3-27 8-18ZM-8 18Q-3 27-6 47H6Q3 27 8 18Z" fill="url(#hatch)"/>
+          <use href="#spoke" transform="rotate(45)"/><use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(135)"/>
+        </g>
+        <path id="arch" d="M0 130v-20a23 23 0 0 1 46 0v20h8v-20a31 31 0 0 0-62 0v20Z"/>
+      </defs>
+      <g stroke="currentColor" fill="none" stroke-linejoin="round">
+        <g opacity=".42">
+          <circle cx="305" cy="90" r="76"/><circle cx="305" cy="90" r="72" stroke-dasharray="1 3" stroke-width="6"/>
+          <path d="M110 34h322M86 38h290M183 22h168M80 54h120m-67 5h88M46 91h160M0 100h142M224 78l15-11 19 4 10-15 18 12 23-4 18 9 37-17 40 15 45-21 36 11"/>
+          <path d="M208 67h-62m40-3h-76m229-18h91m-65-4h131m-211-19q9-5 20 0 9-9 17-5m-60 22q8-4 13 0 4-6 10-4"/>
+        </g>
+        <g fill="url(#hatch)">
+          <path d="M154 112V88l26-16v14l26-14v14l26-14v40zM171 76l3-37h8l2 45m18-8 3-55h8l3 58m-45-38h14v-4h-14zm31-18h14v-5h-14z"/>
+          <path d="M234 106V82l26-12h49l13 12v24M258 70l12 13v27M270 83h52M334 124V90l34-16v15l32-16v51M364 76l3-39h6l3 48"/>
+        </g>
+        <path d="M157 94h73v12h-73zM274 90h44v12h-44zm65 4h56v18h-56z" fill="url(#bars)"/>
+        <path d="M27 126 247 95h143v5H247L27 130m84-15v15m32-20v20m45-27v27m48-35v35M48 121l196-30h140M108 116l-1-5m32 0-1-5m41-1-1-5m41-1-1-5"/>
+        <g transform="translate(256 35) scale(.88 .76)" fill="url(#hatch)"><use href="#arch"/><use href="#arch" x="54"/><use href="#arch" x="108"/></g>
+        <path d="M100 128h168M74 124h62m286-88h108m-42-3h42M335 130l25-10 18 2 19-9 25 4"/>
+        <use href="#wheel" transform="translate(466 99) rotate(16)" stroke-width="1.45"/>
+        <use href="#wheel" transform="translate(380 45) scale(.45) rotate(-4)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#overview"><svg aria-hidden="true"><use href="#book"/></svg><span>帝国统计年鉴<small>诺 岚　·　二 十 城</small></span></a>
+    <nav aria-label="年鉴篇目">
+      <a href="#overview">全国总览</a><a href="#regions">城市与行业</a><a href="#labor">施法劳动</a><a href="#finance">银行与财政</a><a href="#voices">五人来报</a>
+    </nav>
+    <div class="tools"><button data-do="export"><svg class="icon"><use href="#download"/></svg>导出</button>
+    <button class="gold" data-do="policy"><svg class="icon"><use href="#tune"/></svg>调整方案</button></div>
+  </div>
+</header>
+<div class="ribbon">
+  <div class="wrap time">
+    <div class="switch">
+      <button data-do="prev" title="上个月" aria-label="上个月"><svg class="icon"><use href="#prev"/></svg></button>
+      <select id="year" aria-label="年份"></select><select id="month" aria-label="月份"></select>
+      <button data-do="next" title="下个月" aria-label="下个月"><svg class="icon"><use href="#next"/></svg></button>
+    </div>
+    <div class="track"><input type="range" min="1" max="240" step="1" value="1" id="time" aria-label="定位结账月份"><div class="years"></div></div>
+    <button data-do="focus">施策月</button><button data-do="last">二十年末<svg class="icon"><use href="#end"/></svg></button>
+  </div>
+</div>
+<main class="wrap" id="content" tabindex="-1"></main>
+<footer class="wrap"><span>《道阻且长》　/　独立经济研究</span><span>模拟结果不写入正篇　·　月份按月末查阅</span></footer>
+<dialog id="modal" aria-labelledby="dialog-title"></dialog>
+<div role="status" id="toast" hidden></div>
+<div id="veil" role="status"><svg aria-hidden="true"><use href="#book"/></svg><h2>正在编印年鉴</h2><p>载入本机推演条件…</p></div>
+<noscript>请在支持 JavaScript 的本机浏览器查阅。</noscript>
+</body></html>
