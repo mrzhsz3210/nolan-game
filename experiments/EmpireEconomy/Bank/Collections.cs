@@ -4,6 +4,19 @@ public sealed partial class BankModule
 {
     private readonly record struct Collection(decimal Late,decimal CouponOwed,decimal Marked,decimal Change);
 
+    // 按同一笔合同的累计应计额取偶，再减既往已入账额。已入账但未实收的利息另记欠息。
+    // 三个月各 0.005 的合同合计应收 0.02，末月只对当月余量取偶会少收一赫勒。
+    private static decimal PostCoupon(Book b,string postedKey,string fractionKey,decimal earned,bool settled=false)
+    {
+        var prior=b.Get(postedKey);
+        var exact=prior+b.Get(fractionKey)+earned;
+        var total=Book.Round(exact);
+        if(total<prior) throw new InvalidOperationException("累计应息不能倒扣。");
+        b.Set(postedKey,settled?0:total);
+        b.Set(fractionKey,settled || exact==total?0:exact-total);
+        return total==prior ? 0 : total-prior;
+    }
+
     private static Collection Collect(Book b,Firm f)
     {
         var tag=$"{f.C}.{f.K}";
@@ -18,10 +31,7 @@ public sealed partial class BankModule
             if(balance==0)continue;
             check+=balance;
             bool matured=i==b.Month%Tenor;
-            var exact=balance*b.Get(key+".rate")/12+b.Get(key+".fraction");
-            var interest=exact>0 ? Book.Round(exact) : 0;
-            accrued+=interest;
-            b.Set(key+".fraction",matured?0:exact-interest);
+            accrued+=PostCoupon(b,key+".posted",key+".fraction",balance*b.Get(key+".rate")/12,matured);
             if(matured)
             {
                 maturing=balance;
@@ -61,10 +71,7 @@ public sealed partial class BankModule
             var living=Math.Max(0,floor-b.Balance(Acct.Home(t.Id)));
             var run=Book.Round(t.Deposit*.12m*panic);
             requests[i]=Math.Min(t.Deposit,Math.Max(b.Get($"Bank.wait.{t.Id}"),living+run));
-            // 结清后不能让半赫勒余差向下一次零余额收取负利息。
-            var exact=t.Deposit==0 ? 0 : t.Deposit*rate/12+b.Get($"Bank.saverFraction.{t.Id}");
-            var posted=exact>0 ? Book.Round(exact) : 0;
-            b.Set($"Bank.saverFraction.{t.Id}",t.Deposit==0 ? 0 : exact-posted);
+            var posted=PostCoupon(b,$"Bank.saverPosted.{t.Id}",$"Bank.saverFraction.{t.Id}",t.Deposit*rate/12);
             coupons[i]=Math.Max(0,posted+b.Get($"Bank.saverDue.{t.Id}"));
         }
 
@@ -83,6 +90,12 @@ public sealed partial class BankModule
             var t=towns[i];
             t.Withdrawn=b.Pay(Acct.Bank,Acct.Home(t.Id),cash[i],"家庭提取原存款");
             t.Deposit-=t.Withdrawn;
+            if(t.Deposit==0)
+            {
+                // 在月末可能再存钱之前结清旧存款，不能让新存款继承上笔的正负余量。
+                b.Set($"Bank.saverPosted.{t.Id}",0);
+                b.Set($"Bank.saverFraction.{t.Id}",0);
+            }
             b.Set($"Bank.wait.{t.Id}",requests[i]-t.Withdrawn);
         }
         b.Set("Bank.requests",requests.Sum());

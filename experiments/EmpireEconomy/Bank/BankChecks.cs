@@ -10,6 +10,7 @@ public sealed partial class BankModule
         CheckGovernment();
         CheckBoundaries();
         CheckPricing();
+        CheckTieRounding();
         CheckLongRun();
     }
 
@@ -119,15 +120,55 @@ public sealed partial class BankModule
         Settle(late);
         Expect(late.Get("Bank.interestOwed")==0 && late.Cities[0].DepositInterest==.16m &&
             late.Cities[0].Withdrawn==3.5m,"旧息和本期应息支付一次，原提款申请保持");
-        var tiny=Example(saving:6, family:0);
-        Step(tiny,Phase.Init);
-        NextExample(tiny);
-        Settle(tiny);
-        Expect(tiny.Cities[0].DepositInterest==.01m,"半赫勒按统一合同入账");
-        tiny.Policy=new Policy { Start=2,RateBps=-200 };
-        NextExample(tiny);
-        Settle(tiny);
-        Expect(tiny.Cities[0].DepositInterest==0,"上期负半赫勒余量不倒扣");
+    }
+
+    private void CheckTieRounding()
+    {
+        Expect(Book.Round(.005m)==0 && Book.Round(.015m)==.02m && Book.Round(-.015m)==-.02m &&
+            Book.Round(-.005m)==0 && decimal.GetBits(Book.Round(-.005m))[3]>=0,"半赫勒取偶且零值无负号");
+        var b=Example(saving:6,towns:2);
+        var low=b.Cities[0];
+        var high=b.Cities[1];
+        high.Deposit=18;
+        var first=low.Firms[0];
+        var second=high.Firms[0];
+        Step(b,Phase.Init);
+        NextExample(b);
+        first.CreditNeed=1.12m;
+        second.CreditNeed=3.34m;
+        Settle(b);
+        Expect(first.Borrowed==1 && second.Borrowed==3 && low.DepositInterest==0 && high.DepositInterest==.02m &&
+            b.Get("Bank.saverFraction.0")==.005m && b.Get("Bank.saverFraction.1")==-.005m,"0.005 与 0.015 存息留正负余量");
+        NextExample(b);
+        Settle(b);
+        Expect(low.DepositInterest==.01m && high.DepositInterest==.01m &&
+            first.Interest==0 && second.Interest==.02m,"存息余量转下月，贷款首月半赫勒分别取偶");
+        NextExample(b);
+        Settle(b);
+        Expect(first.Interest==.01m && second.Interest==.01m && low.DepositInterest==.01m &&
+            high.DepositInterest==.01m,"贷款次月补余量，存款累计 0.015 和 0.045 分别入账 0.02 和 0.04");
+        NextExample(b);
+        b.Policy=new Policy { Start=4,RateBps=-200 };
+        Settle(b);
+        Expect(first.Principal==1 && second.Principal==3 && first.Interest==.01m && second.Interest==.01m &&
+            b.Get(Tranche(first,1)+".fraction")==0 && b.Get(Tranche(second,1)+".fraction")==0 &&
+            b.Get(Tranche(first,1)+".posted")==0 && b.Get(Tranche(second,1)+".posted")==0,
+            "不同批次累计应息独立取偶，三月到期不遗留正负半赫勒");
+        Expect(low.DepositInterest==0 && high.DepositInterest==0,"零利率下旧余量不收不退");
+
+        var reset=Example(saving:6,family:0);
+        var t=reset.Cities[0];
+        t.Firms[0].BaseWage=30;
+        Step(reset,Phase.Init);
+        NextExample(reset);
+        t.SaveOffer=6;
+        Settle(reset);
+        Expect(t.Withdrawn==6 && t.Saved==6 && t.Deposit==6 && reset.Get("Bank.saverFraction.0")==0,
+            "原存款已全部提走，当月再存不能继承原存款的半赫勒");
+        NextExample(reset);
+        Settle(reset);
+        Expect(t.DepositInterest==0 && t.Deposit==0 && reset.Get("Bank.saverFraction.0")==0,
+            "新存款独立计息，取尽后清余量");
     }
 
     private void CheckBoundaries()
