@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Version.props" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>Nolan.EmpireEconomy</PackageId>
+    <Version>$(NolanPracticeVersion)</Version>
+    <Authors>CELE 杨</Authors>
+    <Title>道阻且长 · 诺岚经济推演</Title>
+    <Description>二十城、十六行业的本地月度模拟。包含施术班组、银行清算、跨城货物、分组家庭与研究存档。随 .NET 实践包离线使用。</Description>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>https://github.com/mrzhsz3210/nolan-game</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/mrzhsz3210/nolan-game/tree/empire-economy-preview-20261230/package</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>Nolan;simulation;economy</PackageTags>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EngineDir>$(MSBuildThisFileDirectory)../../experiments/EmpireEconomy</EngineDir>
+    <EngineOutput>$(EngineDir)/bin/$(Configuration)/$(TargetFramework)</EngineOutput>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(EngineDir)/EmpireEconomy.csproj" PrivateAssets="all" ReferenceOutputAssembly="false" />
+    <None Include="$(EngineOutput)/EmpireEconomy.dll;$(EngineOutput)/Nolan.Core.dll" Pack="true" PackagePath="lib/net10.0/" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

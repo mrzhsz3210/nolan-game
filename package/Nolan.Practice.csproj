@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="Version.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>$(NolanPracticeVersion)</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EngineProject>$(MSBuildThisFileDirectory)../experiments/EmpireEconomy/EmpireEconomy.csproj</EngineProject>
+    <!-- 离线包即使解压在仓库里，也只用随包给出的版本。 -->
+    <UseLocalFeed Condition="Exists('$(MSBuildThisFileDirectory)feed') Or !Exists('$(EngineProject)')">true</UseLocalFeed>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(UseLocalFeed)' == 'true'">
+    <RestoreConfigFile>$(MSBuildThisFileDirectory)NuGet.Config</RestoreConfigFile>
+    <RestoreSources>$(MSBuildThisFileDirectory)feed</RestoreSources>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)obj/local-packages</RestorePackagesPath>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs;Labs/*.cs" />
+    <PackageReference Condition="'$(UseLocalFeed)' == 'true'" Include="Nolan.EmpireEconomy" Version="[$(NolanPracticeVersion)]" />
+    <ProjectReference Condition="'$(UseLocalFeed)' != 'true'" Include="$(EngineProject)" />
+  </ItemGroup>
+</Project>
