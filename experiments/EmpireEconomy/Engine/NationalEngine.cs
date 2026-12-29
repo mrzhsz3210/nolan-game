@@ -45,10 +45,7 @@ public sealed partial class NationalEngine
         {
             if(month!=current.Month+1 || month>Horizon)
                 throw new InvalidOperationException($"月份 {month} 已关账、跳期或超出研究期限。当前已结 {current.Month} 月。");
-            var next=Duplicate(current,true);
-            next.Month=month;
-            for(int k=0;k<16;k++) next.Extra.Remove($"Engine.import.{k}");
-            AttachMarket(next);
+            var next=StartMonth(current,current.Policy,month);
             var modules=Modules();
             foreach(var (phase,role) in Sequence)
             {
@@ -57,6 +54,8 @@ public sealed partial class NationalEngine
                 try
                 {
                     modules[role].Step(next,phase);
+                    if(phase==Phase.Produce && next.Active && next.Policy.Strike>0)
+                        MeasureStoppedWork(current,next);
                     if(phase==Phase.BankClose) SettleBankOperations(current,next);
                 }
                 catch(Exception ex) when (ex is not OutOfMemoryException)
@@ -72,6 +71,36 @@ public sealed partial class NationalEngine
             return result;
         }
     }
+    private static Book StartMonth(Book prior, Policy policy, int month)
+    {
+        var next=Duplicate(prior,true);
+        next.Policy=policy;
+        next.Month=month;
+        for(int k=0;k<16;k++) next.Extra.Remove($"Engine.import.{k}");
+        next.Extra.Remove($"Engine.strikeDays.{policy.Target}");
+        AttachMarket(next);
+        return next;
+    }
+
+    // 停工遇上缺料，单看计划和人手上限，既可能多发也可能漏发。以同一月初账为准，
+    // 只撤掉本月停工，重做至实际生产。上月以前的后果保留。副本所有收付、货物和通知都丢弃。
+    private static void MeasureStoppedWork(Book prior, Book actual)
+    {
+        int city=actual.Policy.Target;
+        var firm=actual.Cities[city].Firms[6];
+        if(firm.Stop<=0 || firm.Jobs==0) return;
+        var trial=StartMonth(prior,actual.Policy with { Strike=0 },actual.Month);
+        var modules=Modules();
+        foreach(var (phase,role) in Sequence)
+        {
+            trial.Stage=phase;
+            modules[role].Step(trial,phase);
+            if(phase==Phase.Produce) break;
+        }
+        decimal lost=trial.Cities[city].Firms[6].JobDays-firm.JobDays;
+        actual.Set($"Engine.strikeDays.{city}",Math.Clamp(lost,0,24m*firm.Jobs*firm.Stop));
+    }
+
     static Purchase NoMarket(string _,int city,int k,decimal amount,string category)
         => throw new InvalidOperationException("已关账。");
 

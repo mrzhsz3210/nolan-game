@@ -89,6 +89,9 @@ public static class NationalChecks
         });
         Require(accepted==1 && conflict==2 && engine.ClosedThrough==1,"重复月结");
         var one=engine.Snapshot();
+        // 成对整局复核。第 120 期才停工，前史不得不同。下一期的间接影响不再领这笔补助。
+        var walkout=new NationalEngine(Presets.All["strike"] with { Start=120, Duration=1 });
+        walkout.Advance(1);
         var same=engine.Save();
         one.Cities[0].Firms[0].Orders=0;
         one.Cash[Acct.Bank]=0; one.Extra.Clear();one.Shipments.Clear();one.Payments.Clear();
@@ -110,6 +113,26 @@ public static class NationalChecks
             if(t<=12) year+=actual;
             if(t>=229) ending+=actual;
             peak=Math.Max(peak,actual);
+            if(t<=121)
+            {
+                var w=walkout.Advance(t);
+                if(t<120)
+                    Require(b.Payments.SequenceEqual(w.Payments) && b.Shipments.SequenceEqual(w.Shipments),
+                        "延后停工提前改变了收付或交货");
+                var stopped=w.Cities[1].Firms[6];
+                if(t==120)
+                {
+                    decimal lost=b.Cities[1].Firms[6].JobDays-stopped.JobDays;
+                    decimal due=Book.Round(Book.Round(stopped.BaseWage*lost/24m)*.25m);
+                    var cash=w.Payments.Where(x=>x.From==Acct.Union(1) && x.To==Acct.Home(1) &&
+                        x.Reason=="机械工停工互助实领").ToArray();
+                    Require(lost>0 && w.Get("Engine.strikeDays.1")==lost && w.Get("Homes.1.strikePaid")==due &&
+                        cash.Length==1 && cash[0].Amount==due,"停工与缺料并存时未按实际少做的工日补助");
+                    Console.WriteLine($"PASS 铎林第 120 月，实损 {lost:F6} 工日，补助 {due:F2} 洛朗，收付一次。");
+                }
+                else Require(w.Get("Engine.strikeDays.1")==0 && w.Get("Homes.1.strikePaid")==0,
+                    "非停工期发生停工专款");
+            }
             if(t==120)
             {
                 var checkpoint=engine.Save();

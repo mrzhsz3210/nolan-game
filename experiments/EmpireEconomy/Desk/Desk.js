@@ -8,7 +8,7 @@ const names={base:'自动托管', orders:'机械扩单',overload:'透支加班',
     tight:'收紧信贷',loose:'放宽信贷',rateUp:'上调利率',rateDown:'下调利率',blockade:'运力受阻',crisis:'银行承压',strike:'机械业停工',aid:'救济优先'};
 const topics={
     overview:['real','nominal','wages','days','jobs','idle','consumption','moneyGap','stockGap','bankCash','treasury','capital','imports'],
-    regions:['real','nominal','output','stock','sales','orders','days','jobs','wages','due','old','arrears','loan','payout','firmCash'],
+    regions:['real','nominal','output','stock','sales','orders','days','strikeDays','strikePaid','jobs','wages','due','old','arrears','loan','payout','firmCash'],
     labor:['nextFocus','nextMana','equipment','running','cost','stored','repaired','tools','trainingPaid','focus','mana','fatigue','licensed','eligible','trainees','qualified','magic','load','boost','locked','calibration','real','wages'],
     finance:['rate','request','limit','payout','interest','principal','loan','bankCash','capital','deposit','saverDue','overdue','loss','waiting','operations','treasury','restricted','otherCash','publicDebt','revenue','remitted','localCash','localDebt','aid']
 };
@@ -228,7 +228,7 @@ function regions(){
     return pickers()+analysis('regions',['real','days','wages','orders'],all?c+1:branch?catalog.firstTrade+state.trade:i,caption)+
         `<div class="sub"><h2>城内行业明细</h2><a href="#labor">查本行业的施法班组 →</a></div>
         <div class="two">${metricTable(focusName(),['real','nominal','output','orders','stock','sales','firmCash','payout','loan'],i,'订单与库存按基期价格折算。')}
-        ${metricTable('用工与工钱',['jobs','days','due','wages','old','arrears','licensed','trainees','magic'],i,'实际工资已含补发。持证者计入原行业，施法工日包含在实际工日中。')}</div>
+        ${metricTable('用工与工钱',['jobs','days','strikeDays','strikePaid','due','wages','old','arrears','licensed','trainees','magic'],i,'工资含补发，施法工日计入实际工日。停工少做只算本月停工额外压掉的工日。互助由本城工会支付，另计。')}</div>
         <div class="sub"><h2>${town}全城</h2></div>
         <div class="two">${metricTable('居民与消费',['residents','idle','movedIn','movedOut','homeCash','deposit','consumption','tradeDebt','moneyGap','stockGap'],c+1)}
         ${metricTable('市库与调运',['localCash','localRevenue','remitted','localDebt','localLimit','localBorrowed','localBuy','localAid','imports','exports'],c+1,'实领救济包括中央和地方的实际给付。')}</div>`+

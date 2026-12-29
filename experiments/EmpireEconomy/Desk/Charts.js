@@ -21,7 +21,7 @@ function compact(n,sgn=false) {
 const metrics={
     real:['实际增加值','基期洛朗'], nominal:['名义增加值'], output:['毛产出','基期洛朗'],
     orders:['下期订单','基期洛朗'], stock:['月末库存','基期洛朗'], sales:['销售实收'],
-    jobs:['月末在岗','人',0], days:['实际工日','人日'], wages:['实发工资'], due:['当月应发'],
+    jobs:['月末在岗','人',0], days:['实际工日','人日'], strikeDays:['停工少做','人日'], strikePaid:['停工互助实领'], wages:['实发工资'], due:['当月应发'],
     old:['其中补旧欠'], arrears:['仍欠工资'], licensed:['持证者','人',0], trainees:['在训人员','人',0],
     equipment:['设备存量','基准量',4], magic:['施法工日','人日'], fatigue:['月末疲劳','比值',5],
     openingJobs:['排班名册','人',0],repaired:['完成复校','基准量',4],stored:['收班储魔','基准量',4],

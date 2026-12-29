@@ -132,7 +132,13 @@ public sealed partial class HomesModule
         f.JobDays = 1400;
         Support(b, c, Rows(b, c), 0);
         Ensure(c.Mutual == 0, "有订单但已因缺料无法排满，不凭意向发停工专款");
+        // 未排满班，若同条件不停工实际能做 1440 工日，只有 40 工日属于本月停工。
+        b.Set("Engine.strikeDays.0", 40);
+        Support(b, c, Rows(b, c), 0);
+        Ensure(c.Mutual == 10 && b.Balance(Acct.Union(0)) == 90, "缺料和停工并存，只补实际少做部分");
+        b.Cash[Acct.Union(0)] = 100;
         f.JobDays = 1800;
+        b.Set("Engine.strikeDays.0", 600);
         var strikers = Rows(b, c);
         Support(b, c, strikers, 0);
         Ensure(c.Mutual == 100 && strikers[Farmer].Mutual == 0 && strikers[Professional].Mutual == 0 &&

@@ -72,6 +72,8 @@ internal sealed record Leaf(int Month, Dictionary<string, decimal[]> Values)
         Firms("sales", f=>f.Sales);
         Firms("jobs", f=>f.Jobs);
         Firms("days", f=>f.JobDays);
+        Firms("strikeDays", f=>f.K==6 ? book.Get($"Engine.strikeDays.{f.C}") : 0);
+        Firms("strikePaid", f=>f.K==6 ? book.Get($"Homes.{f.C}.strikePaid") : 0);
         Firms("due", f=>f.Payroll);
         Firms("wages", f=>f.Wages);
         Firms("old", f=>f.OldWages);

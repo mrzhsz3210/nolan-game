@@ -180,16 +180,9 @@ public sealed partial class HomesModule
             rows[i].Cash += aid[i]; // 已由财政支付，家庭这里只登记到户份额。
         }
         var f = c.Firms[Machine];
-        // 只有原计划需要、停工又确实压掉的工班才据以申请专款。不得再次扣工资。
-        decimal full = f.Normal * 1.5m * f.Boost;
-        decimal staffed = f.BaseJobs > 0 ? (decimal)f.Jobs / f.BaseJobs : 0;
-        decimal wanted = full > 0 ? Math.Min(f.Plan / full, f.Capacity) : 0;
-        // 仅当停工后的出勤上限确实用尽，才把少排部分列入停工专款。
-        // 计划量很足但实际出工连这一上限也未达到时，不能据此把缺料或停机损失归给罢工。
-        decimal limit = 24m * f.Jobs * (1 - f.Stop);
-        bool bound = f.Stop > 0 && limit > 0 && f.JobDays + .01m >= limit;
-        decimal lost = bound ? Math.Max(0, Math.Min(staffed, wanted) - staffed * (1 - f.Stop)) : 0;
-        decimal missed = R(f.BaseWage * Math.Min(lost * f.BaseJobs, Math.Max(0, f.Jobs - f.JobDays / 24)));
+        // 只按本月确实少做的工日折算，缺料造成的少排不能重复算。工资已由工场结算。
+        decimal lost = f.Stop > 0 ? b.Get($"Engine.strikeDays.{c.Id}") : 0;
+        decimal missed = R(f.BaseWage * lost / 24m);
         b.Set(Key(c.Id) + "strikeBasis", missed);
         decimal arrears = c.Firms.Sum(x => x.Arrears);
         var stress = rows.Select(g => Math.Max(0, g.Need - g.Cash)).ToArray();
