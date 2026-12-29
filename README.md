@@ -6,6 +6,10 @@
 
 **维护策划请从[分工与版本流程](docs/策划协作流程.md)开始。** 全部编号章直接在 Git 中维护，以整合后的本机 `main` 为准。仓库另含程序、工程规范、构建检查与文案技能副本。原始世界观和私人工作稿由作者另行保管。
 
+**编排国策与事件**　[下载三篇国策与文案编辑室 · Windows x64](https://github.com/mrzhsz3210/nolan-game/releases/tag/focus-studio-preview-20261229) · [使用说明](tools/FocusStudio/README.md) · [构建与检查](docs/构建与验证.md#国策与文案编辑室)
+
+完整解压，双击 `FocusStudio.exe`。在「试排 → 试排工具」里试奥斯温的「铁路第一问」、伊蕾娜的「白榆上门」或卡拉的「十月大会」。内置 693 个节点，用于编排和试算。已有私人稿件会优先打开，换包前可用「稿件 → 导出完整 JSON」留一份副本。
+
 **想玩帝国银行？** [下载两版 Windows 试演](https://github.com/mrzhsz3210/nolan-game/releases/tag/imperial-bank-preview-20261229)。想连续经营四至五年，打开[第二版](experiments/ImperialBank/Operations/README.md)。想在银行开门前决定谁先领到钱，打开[第一版](experiments/ImperialBank/README.md)。两版存档独立。
 
 [从二十城到白榆的柜台](experiments/README.md)另有宏观推演和白榆家庭账。要从源码运行微观实验，请保留完整 Git 历史。
