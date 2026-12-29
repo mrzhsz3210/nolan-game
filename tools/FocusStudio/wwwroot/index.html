@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>道阻且长 · 国策与文案编辑室</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="graph.css">
+<body>
+<header>
+<div class="brand"><b>策</b><div>道阻且长<small>国策与文案编辑室</small></div></div>
+<nav id="roles"></nav>
+<div class="spacer"></div>
+<span id="saved">正在读取本机稿件</span>
+<button id="undo" title="撤销编辑 Ctrl+Z">↶</button><button id="redo" title="重做 Ctrl+Y">↷</button>
+<button id="save">保存</button><button id="files">稿件 ▾</button><button id="help">使用说明</button>
+</header>
+<main>
+<aside><input type="search" id="search" placeholder="检索标题、编号、文案" aria-label="检索"><div id="branches"></div>
+<div id="asideFoot"></div></aside>
+<section id="workspace">
+<div id="bar"></div>
+<div id="runbar" hidden></div>
+<div class="board"><div id="graph"></div><div id="sheet" hidden></div></div>
+<div id="foot"></div>
+</section>
+<section id="inspector"><div id="intro"></div><div id="tabs"></div><div id="body"></div></section>
+</main>
+<dialog id="dialog"><div class="modalhead"><strong></strong><button id="close">关闭 ×</button></div><article></article></dialog>
+<div id="toast" role="status" hidden></div>
+<input id="import" type="file" accept=".json" hidden>
+<script type="module" src="studio.js"></script>
+</body></html>
