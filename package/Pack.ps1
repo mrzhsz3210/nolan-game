@@ -25,7 +25,10 @@ $include+='global.json'
 $dotnet=(Get-Command dotnet -CommandType Application | Select-Object -First 1).Source
 Push-Location $root
 try {
-    & $dotnet pack $pack -c Release --output $feed "-p:Version=$version" -p:NuGetAudit=false
+    # 独立编译，避免复用开发目录下带调试路径的程序集。
+    $compiler=Join-Path $work 'compiler'
+    & $dotnet pack $pack -c Release --artifacts-path $compiler --output $feed "-p:Version=$version" `
+        "-p:EngineOutput=$compiler/bin/EmpireEconomy/release" -p:DebugType=None -p:DebugSymbols=false -p:NuGetAudit=false
     if($LASTEXITCODE){throw '引擎打包失败'}
     $file="feed/Nolan.EmpireEconomy.$version.nupkg"
     $archive=[IO.Compression.ZipFile]::OpenRead((Join-Path $stage $file))
@@ -35,6 +38,17 @@ try {
             if($entry -notin $list){throw "缺少 $entry"}
         }
         if($list | Where-Object {$_ -match '(^/|\.\.|\\|[.](?:pdb|json|cs|exe)$)'}){throw 'NuGet 包内有意外路径'}
+        foreach($dll in $archive.Entries | Where-Object { $_.Name -like '*.dll' }){
+            $stream=$dll.Open()
+            $copy=[IO.MemoryStream]::new()
+            try {
+                $stream.CopyTo($copy)
+                $raw=[Text.Encoding]::UTF8.GetString($copy.ToArray())
+                if($raw.Contains($root) -or $raw.Contains($root.Replace('\','/')) -or $raw.Contains('.pdb')){
+                    throw "请检查 $($dll.Name) 的编译目录与调试引用"
+                }
+            } finally { $stream.Dispose(); $copy.Dispose() }
+        }
     } finally { $archive.Dispose() }
     $include+=$file
     $sums=foreach($entry in $include){
